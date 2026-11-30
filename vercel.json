@@ -4207,6 +4207,41 @@
       "source": "/other/z-score-calculator",
       "destination": "/math/z-score-calculator",
       "statusCode": 301
+    },
+    {
+      "source": "/lifestyle/pregnancy-weight-gain-calculator",
+      "destination": "/category/health",
+      "statusCode": 301
+    },
+    {
+      "source": "/lifestyle/speed-calculator",
+      "destination": "/science/speed-calculator",
+      "statusCode": 301
+    },
+    {
+      "source": "/lifestyle/car-loan-calculator",
+      "destination": "/finance/auto-loan-calculator",
+      "statusCode": 301
+    },
+    {
+      "source": "/lifestyle/blood-alcohol-content-calculator",
+      "destination": "/other/blood-alcohol-calculator",
+      "statusCode": 301
+    },
+    {
+      "source": "/other/bmi-calculator",
+      "destination": "/health/bmi-calculator",
+      "statusCode": 301
+    },
+    {
+      "source": "/lifestyle/salary-calculator",
+      "destination": "/finance/salary-calculator",
+      "statusCode": 301
+    },
+    {
+      "source": "/other/loan-calculator",
+      "destination": "/finance/loan-calculator",
+      "statusCode": 301
     }
   ]
 }
