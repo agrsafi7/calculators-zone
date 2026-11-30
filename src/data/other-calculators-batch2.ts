@@ -392,7 +392,7 @@ export const otherCalculatorsBatch2: CalculatorConfig[] = [
       ];
     },
     formula: { expression: "Time = Distance ÷ Speed", variables: ["Fuel = Distance ÷ MPG × Price"] },
-    howToUse: "Enter distance, average speed, MPG, and gas price.",
+    howToUse: "Enter the distance, your average speed, vehicle MPG, and gas price. The calculator shows your drive time, fuel cost, and how often to stop.",
     faqs: [{ question: "How often should I stop?", answer: "Every 2-3 hours or 150-200 miles for safety." }],
     relatedCalcs: batch2Rel("road-trip-calculator"),
   },

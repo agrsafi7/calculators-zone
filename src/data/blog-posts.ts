@@ -190,7 +190,7 @@ export const blogPosts: BlogPost[] = [
     publishDate: "2026-10-17",
     category: "Math",
     readMinutes: 8,
-    related: [{ name: "GCF Calculator", path: "/math/gcf-calculator" }],
+    related: [{ name: "Greatest Common Factor (GCF) Calculator", path: "/math/gcf-calculator" }],
     sections: [
       {
         heading: "What is the greatest common factor?",

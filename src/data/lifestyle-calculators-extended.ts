@@ -44,7 +44,7 @@ export const lifestyleCalculatorsExtended: CalculatorConfig[] = [
       { question: "Does the calculator include gates or concrete?", answer: "No. It estimates posts, rails, and pickets only. Gates, concrete, hardware, and caps are extra, so add them to your materials list separately." },
     ]
   ),
-  makeLife("deck-calculator", "Deck Calculator", "Calculate decking boards, joists, and screws for a deck.", "Free deck calculator. Enter deck length and width to estimate the decking boards, joists, and screws needed to build your deck.", "Home & Construction",
+  makeLife("deck-calculator", "Deck Board Calculator", "Work out how many deck boards, joists, and screws your deck needs — enter the length and width.", "Free deck board calculator. Enter your deck length and width to find how many decking boards, joists, and screws you need.", "Home & Construction",
     [{ id: "length", label: "Deck Length (ft)", type: "number", defaultValue: 16, step: 1 }, { id: "width", label: "Deck Width (ft)", type: "number", defaultValue: 12, step: 1 }],
     (v) => { const area = v.length * v.width; const boards = Math.ceil(area / 4); const joists = Math.ceil(v.length / 1.33) + 1; const screws = Math.ceil(area * 8); return [{ label: "Area", value: `${area} sq ft`, highlight: true }, { label: "Deck Boards (6\"×8')", value: `${boards}` }, { label: "Joists (16\" OC)", value: `${joists}` }, { label: "Screws", value: `~${screws}` }]; },
     { expression: "Boards = Area / board coverage; Joists at 16\" OC", variables: ["Add 10% for waste"] }

@@ -167,8 +167,8 @@ const _financeCalculators: CalculatorConfig[] = [
     name: "Mortgage Refinance Calculator",
     category: "Finance",
     categorySlug: "finance",
-    description: "Specifically designed for mortgage refinancing. Compare your current mortgage to a new one and calculate potential savings.",
-    metaDescription: "Free mortgage refinance calculator. Compare current and new mortgage terms to find your monthly savings and break-even timeline.",
+    description: "Refinance your home loan and compare it with your current mortgage — see your monthly savings, lifetime savings, and break-even timeline.",
+    metaDescription: "Free home loan refi calculator. Compare your current mortgage with a new one to find your monthly savings and break-even point.",
     icon: "dollar",
     inputs: [
       { id: "balance", label: "Remaining Mortgage Balance", type: "number", defaultValue: 300000, prefix: "$" },
@@ -502,7 +502,7 @@ const _financeCalculators: CalculatorConfig[] = [
     category: "Finance",
     categorySlug: "finance",
     description: "Calculate how much your savings will grow over time. Set a savings goal and see how long it takes to reach it with regular deposits.",
-    metaDescription: "Free savings calculator. Project savings growth with regular deposits and interest. Set and track savings goals.",
+    metaDescription: "Free monthly savings calculator. See how your savings grow with a monthly deposit and interest — set a goal and find how long it takes to reach it.",
     icon: "dollar",
     inputs: [
       { id: "initial", label: "Initial Savings", type: "number", defaultValue: 5000, prefix: "$" },

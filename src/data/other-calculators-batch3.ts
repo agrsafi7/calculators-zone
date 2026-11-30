@@ -313,7 +313,7 @@ export const otherCalculatorsBatch3: CalculatorConfig[] = [
   {
     slug: "closing-cost-calculator", name: "Closing Cost Calculator", category: "Other Calculators", categorySlug: "other",
     subcategory: "Real Estate",
-    description: "Estimate closing costs when buying a home.",
+    description: "Estimate the closing costs on a home purchase — lender fees, title insurance, taxes, and prepaid items — from your home price and loan amount.",
     metaDescription: "Free closing cost calculator. Enter the home price and loan amount to estimate total closing costs, including origination fees and title insurance.",
     icon: "layers",
     inputs: [
@@ -333,7 +333,7 @@ export const otherCalculatorsBatch3: CalculatorConfig[] = [
       ];
     },
     formula: { expression: "Total = Origination (1% of loan) + Title (0.5% of price) + Escrow deposit (1% of price) + $1,050 fixed fees", variables: ["Worked default: $2,800 + $1,750 + $3,500 + $1,050 = $9,100 on a $350,000 home"] },
-    howToUse: "Enter home price and loan amount.",
+    howToUse: "Enter the home price and your loan amount. The calculator estimates your total closing costs and breaks down each fee.",
     faqs: [
       { question: "How much are closing costs on a $350,000 home?", answer: "With a $280,000 loan, this calculator estimates $9,100 — 2.6% of the home price. Across the US, closing costs typically run 2% to 5% of the price, so roughly $7,000 to $17,500 on a $350,000 home." },
       { question: "What is included in closing costs?", answer: "This estimate builds in loan origination (1% of the loan), title insurance (0.5% of the price), an escrow deposit (1% of the price), and $1,050 of fixed lender and third-party fees — the category that covers items like the appraisal, credit report, and recording charges." },

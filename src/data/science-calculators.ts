@@ -207,7 +207,7 @@ const _scienceCalculators: CalculatorConfig[] = [
   {
     slug: "voltage-calculator", name: "Voltage Calculator", category: "Science", categorySlug: "science",
     description: "Calculate voltage from current and resistance using Ohm's law (V = IR).",
-    metaDescription: "Free voltage calculator. V = IR. Calculate voltage from current and resistance.",
+    metaDescription: "Free voltage calculator. Calculate voltage, current, or resistance with Ohm's law (V = I × R) — full unit support and step-by-step working.",
     icon: "flask",
     inputs: [
       { id: "current", label: "Current (A)", type: "number", defaultValue: 2, step: 0.01 },

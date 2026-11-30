@@ -676,7 +676,7 @@ export const otherCalculatorsExtended: CalculatorConfig[] = [
   },
   {
     slug: "moving-cost-calculator", name: "Moving Cost Calculator", category: "Other Calculators", categorySlug: "other",
-    description: "Estimate moving costs based on distance, home size, and services needed.",
+    description: "Estimate your moving cost from the distance, home size, and packing help you need — with a full breakdown of the price.",
     metaDescription: "Free moving cost calculator. Enter distance, number of rooms, and packing service to estimate your total moving cost with a full cost breakdown.",
     icon: "layers",
     inputs: [
@@ -702,7 +702,7 @@ export const otherCalculatorsExtended: CalculatorConfig[] = [
       ];
     },
     formula: { expression: "Cost = (Rooms × Base Rate) + Packing + Fuel", variables: ["Local: ~$500/room", "Long distance: ~$1200/room"] },
-    howToUse: "Enter distance, number of rooms, and packing service level.",
+    howToUse: "Enter how far you're moving, the number of rooms, and whether you need packing help. The calculator estimates your total moving cost with a full breakdown.",
     faqs: [
       { question: "How much does it cost to move a 3-bedroom home 500 miles?", answer: "With professional packing, this calculator estimates $3,825: $1,800 labor (3 rooms at the $600 long-distance rate), $1,125 transport, and $900 packing (3 rooms × $300). Packing yourself drops the total to $2,925." },
       { question: "How much does a local move cost?", answer: "Local moves (under 100 miles) are charged at $400 per room for labor plus a flat $500 for transport. A 2-room local move you pack yourself comes to $1,300; adding professional packing at $300 per room brings it to $1,900." },
@@ -712,8 +712,8 @@ export const otherCalculatorsExtended: CalculatorConfig[] = [
   },
   {
     slug: "shipping-cost-calculator", name: "Shipping Cost Calculator", category: "Other Calculators", categorySlug: "other",
-    description: "Estimate shipping costs based on weight, dimensions, and distance.",
-    metaDescription: "Free shipping cost calculator. Estimate package shipping costs.",
+    description: "Estimate shipping costs from package weight and dimensions — including dimensional weight — with ground and express estimates.",
+    metaDescription: "Free shipping cost calculator. Enter weight and dimensions to estimate ground and express shipping — including dimensional weight, the charge carriers use.",
     icon: "layers",
     inputs: [
       { id: "weight", label: "Weight (lbs)", type: "number", defaultValue: 10, step: 0.5 },
@@ -734,7 +734,7 @@ export const otherCalculatorsExtended: CalculatorConfig[] = [
       ];
     },
     formula: { expression: "Dim Weight = L×W×H ÷ 139", variables: ["Billable = max(Actual, Dimensional)", "Rates are estimates"] },
-    howToUse: "Enter package weight and dimensions.",
+    howToUse: "Enter your package weight and its length, width, and height. The calculator works out the dimensional weight, picks the higher of actual and dimensional weight as the billable weight, and estimates ground and express shipping costs.",
     faqs: [{ question: "What is dimensional weight?", answer: "Carriers charge by whichever is greater: actual weight or space the package takes up." }, { question: "Why does a light box sometimes cost more than a heavy one?", answer: "Carriers charge the greater of actual and dimensional weight. A 5 lb box measuring 24 x 18 x 18 inches has a dimensional weight of 55.9 lb, so it bills at 55.9 lb." }, { question: "Are these real carrier prices?", answer: "No. The calculator uses flat illustrative rates — ground $1.50/lb + $5, express $3.50/lb + $15. Real prices depend on the carrier, destination, and service; always get a live quote before shipping." }],
     relatedCalcs: otherRel("shipping-cost-calculator"),
   },

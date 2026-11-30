@@ -226,11 +226,11 @@ const _mathCalculators: CalculatorConfig[] = [
   // 4. Mixed Fraction Calculator
   {
     slug: "mixed-fraction-calculator",
-    name: "Mixed Fraction Calculator",
+    name: "Mixed Number Calculator",
     category: "Math",
     categorySlug: "math",
-    description: "Convert between mixed numbers and improper fractions, and perform arithmetic.",
-    metaDescription: "Free mixed fraction calculator. Convert mixed numbers to improper fractions and perform operations.",
+    description: "Convert mixed numbers to improper fractions and back — enter a mixed number and get the improper fraction and decimal instantly.",
+    metaDescription: "Free mixed number calculator. Convert mixed numbers to improper fractions and back — get the improper fraction and decimal instantly.",
     icon: "hash",
     inputs: [
       { id: "whole", label: "Whole Number", type: "number", defaultValue: 2 },
@@ -249,7 +249,7 @@ const _mathCalculators: CalculatorConfig[] = [
     },
     formula: { expression: "Improper = Whole × Denominator + Numerator", variables: ["Result over same denominator"] },
     howToUse: "Enter a whole number, numerator, and denominator to convert between mixed and improper fractions.",
-    faqs: [{ question: "What is a mixed number?", answer: "A mixed number combines a whole number and a proper fraction, like 2⅓." }],
+    faqs: [{ question: "What is a mixed number?", answer: "A mixed number combines a whole number and a proper fraction, like 2⅓." }, { question: "How do you add mixed numbers?", answer: "Add the whole numbers, then add the fractions. If the fraction sum is an improper fraction, convert the extra whole number and add it on. For example, 1 1/2 + 2 1/4 = 3 + 3/4 = 3 3/4." }],
     relatedCalcs: mathRelated("mixed-fraction-calculator"),
   },
   // 5. Decimal to Fraction
@@ -440,8 +440,8 @@ const _mathCalculators: CalculatorConfig[] = [
     name: "Probability Calculator",
     category: "Math",
     categorySlug: "math",
-    description: "Calculate the probability of single and combined events, including AND/OR probabilities.",
-    metaDescription: "Free probability calculator. Compute probability of single events, union, and intersection of two events.",
+    description: "Find the probability of single and combined events — P(A and B), P(A or B), P(not A) — and experimental probability from trials.",
+    metaDescription: "Free probability calculator. Find P(A and B), P(A or B), and P(not A) — plus experimental probability from trials. Step-by-step, with examples.",
     icon: "hash",
     inputs: [
       { id: "pA", label: "P(A) — Probability of A", type: "number", defaultValue: 0.5, step: 0.01, min: 0, max: 1 },
@@ -458,10 +458,12 @@ const _mathCalculators: CalculatorConfig[] = [
       ];
     },
     formula: { expression: "P(A∩B) = P(A)×P(B); P(A∪B) = P(A)+P(B)−P(A∩B)", variables: ["Assumes independent events"] },
-    howToUse: "Enter the probability of events A and B (between 0 and 1) to compute combined probabilities.",
+    howToUse: "Enter the probabilities of events A and B (between 0 and 1) to find the probability of both, either, or neither happening. For experimental probability, divide the times an event happened by the total trials.",
     faqs: [{ question: "What does independent mean?", answer: "Independent events don't affect each other. The outcome of A doesn't change the probability of B." },
       { question: "Can a probability be more than 100%?", answer: "No. Probabilities run from 0 (impossible) to 1 (certain), shown here as 0-100%. If a combined result exceeds 100%, the events are probably not independent or have been double-counted." },
-      { question: "What if the two events can never happen together?", answer: "Then they are mutually exclusive and P(A or B) is simply P(A) + P(B) — the overlap term is zero. For example, rolling a 2 or a 5 on one die is 1/6 + 1/6 = 33.33%." }],
+      { question: "What if the two events can never happen together?", answer: "Then they are mutually exclusive and P(A or B) is simply P(A) + P(B) — the overlap term is zero. For example, rolling a 2 or a 5 on one die is 1/6 + 1/6 = 33.33%." },
+      { question: "What is experimental probability?", answer: "Experimental probability is how often an event actually happened divided by the total number of trials. If you flip a coin 100 times and get heads 47 times, the experimental probability of heads is 47/100 = 47%." },
+      { question: "How do I find the probability of an event?", answer: "Divide the number of favourable outcomes by the total number of possible outcomes. For example, the probability of rolling a 4 on a die is 1/6, about 16.67%." }],
     relatedCalcs: mathRelated("probability-calculator"),
   },
   // 11. Permutation and Combination
@@ -781,11 +783,11 @@ const _mathCalculators: CalculatorConfig[] = [
   // 21. GCF
   {
     slug: "gcf-calculator",
-    name: "GCF Calculator",
+    name: "Greatest Common Factor (GCF) Calculator",
     category: "Math",
     categorySlug: "math",
     description: "Calculate the Greatest Common Factor (GCF) of two numbers using the Euclidean algorithm.",
-    metaDescription: "Free GCF/GCD calculator. Find the greatest common factor of any two numbers.",
+    metaDescription: "Free greatest common factor (GCF) calculator. Find the GCF of any two numbers using the Euclidean algorithm — fast and free.",
     icon: "hash",
     inputs: [
       { id: "a", label: "Number 1", type: "number", defaultValue: 48, min: 1 },
@@ -801,8 +803,8 @@ const _mathCalculators: CalculatorConfig[] = [
       ];
     },
     formula: { expression: "GCD via Euclidean: GCD(a,b) = GCD(b, a mod b)", variables: ["Recurse until remainder = 0"] },
-    howToUse: "Enter two numbers to find their GCF using the Euclidean algorithm.",
-    faqs: [{ question: "Is GCF the same as GCD?", answer: "Yes. GCF (Greatest Common Factor) and GCD (Greatest Common Divisor) mean the same thing." }],
+    howToUse: "Enter two numbers to find their greatest common factor (GCF). The Euclidean algorithm runs instantly.",
+    faqs: [{ question: "Is GCF the same as GCD?", answer: "Yes. GCF (Greatest Common Factor) and GCD (Greatest Common Divisor) mean the same thing." }, { question: "How do you find the GCF of three numbers?", answer: "Find the GCF of the first two numbers, then find the GCF of that result and the third number. For example, GCF(12, 18) = 6, then GCF(6, 24) = 6, so GCF(12, 18, 24) = 6." }],
     relatedCalcs: mathRelated("gcf-calculator"),
   },
   // 22. Prime Factorization
@@ -1763,8 +1765,8 @@ const _mathCalculators: CalculatorConfig[] = [
   // 50. Statistics Calculator
   {
     slug: "statistics-calculator", name: "Statistics Calculator", category: "Math", categorySlug: "math",
-    description: "Calculate comprehensive statistics: mean, median, mode, range, variance, standard deviation, and more.",
-    metaDescription: "Free statistics calculator. Compute mean, median, mode, range, variance, and standard deviation.",
+    description: "Calculate comprehensive statistics: mean, median, range, variance, standard deviation, and more.",
+    metaDescription: "Free statistics calculator. Compute mean, median, range, variance, and standard deviation.",
     icon: "hash",
     inputs: [
       { id: "v1", label: "Value 1", type: "number", defaultValue: 4 },
@@ -1793,8 +1795,8 @@ const _mathCalculators: CalculatorConfig[] = [
       ];
     },
     formula: { expression: "μ = Σx/n; σ = √(Σ(x−μ)²/n); s = √(Σ(x−μ)²/(n−1))", variables: ["Population vs sample SD"] },
-    howToUse: "Enter up to 6 data values to see comprehensive descriptive statistics.",
-    faqs: [{ question: "Population vs sample?", answer: "Use population SD (÷n) when data is the entire population. Use sample SD (÷(n−1)) when data is a subset." }],
+    howToUse: "Enter your data values — up to 6 — and get the mean, median, range, variance, and standard deviation, with each result explained.",
+    faqs: [{ question: "Population vs sample?", answer: "Use population SD (÷n) when data is the entire population. Use sample SD (÷(n−1)) when data is a subset." }, { question: "When should I use the mean and when the median?", answer: "Use the mean for data without extreme values. Use the median when a few very large or very small values would pull the mean away from the typical value — for example, incomes in a neighbourhood." }, { question: "What does standard deviation tell me?", answer: "Standard deviation tells you how spread out the values are around the mean. A small standard deviation means the values cluster close to the mean; a large one means they are widely spread." }],
     relatedCalcs: mathRelated("statistics-calculator"),
   },
 ];

@@ -52,7 +52,7 @@ const lifeRelated = (exclude: string) => [
   { name: "Age Calculator", slug: "age-calculator", icon: "smile", category: "lifestyle" },
   { name: "Sleep Calculator", slug: "sleep-calculator", icon: "smile", category: "lifestyle" },
   { name: "Pet Age Calculator", slug: "pet-age-calculator", icon: "smile", category: "lifestyle" },
-  { name: "Gas Mileage", slug: "gas-mileage-calculator", icon: "smile", category: "lifestyle" },
+  { name: "MPG Calculator", slug: "gas-mileage-calculator", icon: "smile", category: "lifestyle" },
 ].filter((c) => c.slug !== exclude);
 
 const _lifestyleCalculators: CalculatorConfig[] = [
@@ -317,9 +317,9 @@ const _lifestyleCalculators: CalculatorConfig[] = [
     relatedCalcs: lifeRelated("travel-budget-calculator"),
   },
   {
-    slug: "gas-mileage-calculator", name: "Gas Mileage Calculator", category: "Lifestyle", categorySlug: "lifestyle",
-    description: "Calculate your vehicle's fuel efficiency (MPG or km/L) from distance and fuel used.",
-    metaDescription: "Free gas mileage calculator. Calculate MPG from distance traveled and fuel consumed.",
+    slug: "gas-mileage-calculator", name: "MPG Calculator", category: "Lifestyle", categorySlug: "lifestyle",
+    description: "Calculate your car's MPG (miles per gallon) and gas mileage from distance driven and fuel used — plus cost per mile and total fuel cost.",
+    metaDescription: "Free MPG calculator. Find your miles per gallon from distance and fuel used, plus cost per mile and total fuel cost.",
     icon: "smile",
     inputs: [
       { id: "distance", label: "Distance Driven (miles)", type: "number", defaultValue: 300, step: 0.1 },
@@ -339,8 +339,8 @@ const _lifestyleCalculators: CalculatorConfig[] = [
       ];
     },
     formula: { expression: "MPG = Distance / Fuel", variables: ["Miles per gallon", "Cost = Fuel × Price"] },
-    howToUse: "Enter the distance driven and fuel consumed to calculate fuel economy.",
-    faqs: [{ question: "What is good MPG?", answer: "For gasoline cars: 25+ MPG city, 30+ highway is good. Hybrids can achieve 40-60+ MPG." }],
+    howToUse: "Enter the distance you drove and the fuel you used. The calculator shows your MPG, the cost per mile, and the total fuel cost — and converts MPG to km/L.",
+    faqs: [{ question: "What is good MPG?", answer: "For gasoline cars: 25+ MPG city, 30+ highway is good. Hybrids can achieve 40-60+ MPG." }, { question: "How do I calculate MPG?", answer: "Divide the miles driven by the gallons used: MPG = distance ÷ fuel. For example, 300 miles on 10 gallons = 30 MPG." }, { question: "How do I convert MPG to km/L?", answer: "Multiply MPG by 0.425 to get km/L. For example, 30 MPG is about 12.8 km/L." }],
     relatedCalcs: lifeRelated("gas-mileage-calculator"),
   },
   {
@@ -654,8 +654,8 @@ const _lifestyleCalculators: CalculatorConfig[] = [
   // Roman Numeral Converter
   {
     slug: "roman-numeral-converter", name: "Roman Numeral Converter", category: "Lifestyle", categorySlug: "lifestyle",
-    description: "Convert between decimal numbers and Roman numerals.",
-    metaDescription: "Free Roman numeral converter. Convert numbers to Roman numerals and vice versa.",
+    description: "Convert any number from 1 to 3999 into Roman numerals — see the result instantly with the standard symbols explained.",
+    metaDescription: "Free Roman numeral converter. Turn any number from 1 to 3999 into Roman numerals — type a number and get the Roman numeral instantly.",
     icon: "smile",
     inputs: [
       { id: "number", label: "Number (1-3999)", type: "number", defaultValue: 2025, min: 1, max: 3999 },
@@ -675,7 +675,7 @@ const _lifestyleCalculators: CalculatorConfig[] = [
     },
     formula: { expression: "Subtract largest Roman value repeatedly", variables: ["I=1, V=5, X=10, L=50, C=100, D=500, M=1000"] },
     howToUse: "Enter a number between 1 and 3999 to convert to Roman numerals.",
-    faqs: [{ question: "Why max 3999?", answer: "Standard Roman numerals can't represent 4000+. Extended notation exists but isn't commonly used." }],
+    faqs: [{ question: "Why max 3999?", answer: "Standard Roman numerals can't represent 4000+. Extended notation exists but isn't commonly used." }, { question: "What are the Roman numeral symbols?", answer: "I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M = 1000. They combine by addition and subtraction — for example, IV = 4 and IX = 9." }, { question: "How do you read a Roman numeral?", answer: "Read the symbols left to right, adding values together, except when a smaller symbol comes before a larger one — then subtract it. For example, XIV = 10 + (5 − 1) = 14." }],
     relatedCalcs: lifeRelated("roman-numeral-converter"),
   },
   // Square Footage Calculator

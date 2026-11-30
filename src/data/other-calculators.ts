@@ -354,8 +354,8 @@ export const otherCalculators: CalculatorConfig[] = [
     name: "Cooking Time Calculator",
     category: "Other Calculators",
     categorySlug: "other",
-    description: "Estimate cooking times for meat based on weight and type.",
-    metaDescription: "Free cooking time calculator. Estimate roasting and baking times by weight.",
+    description: "How long to cook meat? Enter the weight and get the exact cooking time for turkey, beef, chicken, or pork — plus the recommended rest time.",
+    metaDescription: "How long to cook meat? Enter the weight and get the exact cooking time in hours and minutes — turkey, beef, chicken, or pork — plus rest time.",
     icon: "layers",
     inputs: [
       { id: "weight", label: "Weight (lbs)", type: "number", defaultValue: 5, step: 0.5 },
@@ -375,7 +375,7 @@ export const otherCalculators: CalculatorConfig[] = [
       ];
     },
     formula: { expression: "Time = Weight × Minutes per Pound", variables: ["Weight in pounds", "Min/lb varies by meat type"] },
-    howToUse: "Enter meat weight, minutes per pound, and oven temperature.",
+    howToUse: "Enter the meat weight in pounds and the minutes per pound for your meat — turkey 13–15 min/lb at 325°F, beef roast 20–25 min/lb at 350°F, chicken 20 min/lb at 350°F — and the calculator gives you the total cooking time in hours and minutes plus the recommended rest time.",
     faqs: [{ question: "Common min/lb values?", answer: "Turkey: 13-15 at 325°F. Beef roast: 20-25 at 350°F. Chicken: 20 at 350°F." }, { question: "How long should meat rest after cooking?", answer: "At least 10 minutes, or about 3 minutes per pound — whichever is longer. A 12 lb turkey rests for 36 minutes. Resting lets juices redistribute, and the internal temperature keeps rising a few degrees while it rests." }, { question: "Does the oven temperature change the cooking time?", answer: "No. The time comes only from weight × minutes per pound; the temperature you enter is shown in °F and °C for reference. Always check doneness with a meat thermometer rather than trusting time alone." }],
     relatedCalcs: otherRelated("cooking-time-calculator"),
   },

@@ -640,8 +640,8 @@ export const healthCalculatorsExtended: CalculatorConfig[] = [
   },
   {
     slug: "weight-loss-percentage-calculator", name: "Weight Loss Percentage Calculator", category: "Health", categorySlug: "health", subcategory: "Weight Management",
-    description: "Calculate what percentage of body weight you've lost.",
-    metaDescription: "Free weight loss percentage calculator to track progress.",
+    description: "Work out what percentage of your body weight you've lost from your starting and current weight — and see what that percentage means.",
+    metaDescription: "Free weight loss percentage calculator. Enter your starting and current weight to see what percentage of body weight you have lost — and what it means.",
     icon: "heart",
     inputs: [
       { id: "startWeight", label: "Starting Weight (kg)", type: "number", defaultValue: 90, step: 0.1 },
@@ -657,8 +657,8 @@ export const healthCalculatorsExtended: CalculatorConfig[] = [
       ];
     },
     formula: { expression: "% = (Start − Current) / Start × 100", variables: [] },
-    howToUse: "Enter starting and current weight.",
-    faqs: [{ question: "What % is significant?", answer: "5-10% weight loss produces significant health benefits for overweight individuals." }],
+    howToUse: "Enter your starting weight and your current weight. The calculator shows the percentage you've lost and what that progress means.",
+    faqs: [{ question: "What % is significant?", answer: "5-10% weight loss produces significant health benefits for overweight individuals." }, { question: "How much weight loss is healthy per week?", answer: "About 0.5 to 1 kg (1 to 2 lb) per week is generally considered healthy and sustainable. Faster loss is often water weight and harder to keep off." }, { question: "What is a good weight loss percentage?", answer: "Losing 5–10% of your starting body weight is a common healthy target — for example, 5–10 kg for someone starting at 100 kg — and it already brings real health benefits." }],
     relatedCalcs: healthRelated("weight-loss-percentage-calculator"),
   },
   {

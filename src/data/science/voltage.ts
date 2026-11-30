@@ -25,7 +25,7 @@ export const voltageConfig: ScienceCalculatorConfig = {
     "Calculate voltage, current, or resistance using Ohm's law V = I × R. Switch between V/mV/kV, A/mA/μA, Ω/kΩ/MΩ with one click.",
   metaTitle: "Voltage Calculator — Ohm's Law V = I × R",
   metaDescription:
-    "Free Ohm's law calculator. Solve for voltage (V), current (I), or resistance (R) with full unit support and step-by-step working.",
+    "Free voltage calculator. Calculate voltage, current, or resistance with Ohm's law (V = I × R) — full unit support and step-by-step working.",
   keywords: "voltage calculator, ohms law calculator, V = IR, current resistance, electrical calculator",
   formulaPreview: "V = I × R",
   variables: [
@@ -109,9 +109,8 @@ export const voltageConfig: ScienceCalculatorConfig = {
     { q: "What ranges does this support?", a: "Voltage μV to kV, current μA to A, resistance Ω to MΩ — switch units inline." },
   ],
   related: [
-    { label: "Ohm's Law Calculator", href: "/science/voltage-calculator" },
-    { label: "Resistance Calculator", href: "/science/voltage-calculator" },
-    { label: "Power Calculator", href: "/science/voltage-calculator" },
+    { label: "Ohm's Law Calculator", href: "/science/ohms-law-calculator" },
+    { label: "Electrical Power Calculator", href: "/science/electricity-power-calculator" },
   ],
   seoContent: `## Ohm's law at a glance
 

@@ -183,7 +183,7 @@ const _healthCalculators: CalculatorConfig[] = [
     category: "Health",
     categorySlug: "health",
     description: "Find your ideal body weight using multiple established formulas (Devine, Robinson, Miller, Hamwi).",
-    metaDescription: "Calculate your ideal body weight using Devine, Robinson, Miller, and Hamwi formulas based on height and gender.",
+    metaDescription: "What should you weigh? Find your ideal body weight from your height and gender using four medical formulas (Devine, Robinson, Miller, Hamwi).",
     icon: "heart",
     inputs: [
       { id: "gender", label: "Gender", type: "select", defaultValue: 0, options: [{ value: 0, label: "Male" }, { value: 1, label: "Female" }] },
@@ -213,7 +213,7 @@ const _healthCalculators: CalculatorConfig[] = [
       ];
     },
     formula: { expression: "Devine: IBW = 50 + 2.3 × (inches over 60)", variables: ["For males; females start at 45.5 kg", "Multiple formulas averaged"] },
-    howToUse: "Select your gender and enter your height. The calculator shows ideal weight from four different medical formulas.",
+    howToUse: "Select your gender and enter your height to see the weight you should aim for — shown from four medical formulas so you can compare.",
     faqs: [
       { question: "Which ideal weight formula is most accurate?", answer: "No single formula is universally best. The Devine formula is most commonly used in clinical settings, but averaging multiple formulas provides a better range." },
       { question: "Why do the four formulas give different answers?", answer: "They were developed in different decades from different populations, and each adds a different amount per inch over 5 feet (from 1.41 kg for Miller to 2.7 kg for Hamwi). Treat the spread between them as a realistic range rather than an error." },
@@ -248,9 +248,11 @@ const _healthCalculators: CalculatorConfig[] = [
       ];
     },
     formula: { expression: "LBM (male) = 0.407×W + 0.267×H − 19.2", variables: ["W = Weight (kg)", "H = Height (cm)", "Boer Formula"] },
-    howToUse: "Enter your gender, weight, and height to calculate your lean body mass using the Boer formula.",
+    howToUse: "Enter your gender, weight, and height and the calculator works out your lean body mass with the Boer formula — your fat-free mass, the weight of everything except body fat.",
     faqs: [
       { question: "Why is lean body mass important?", answer: "LBM helps determine your metabolic rate, protein needs, and medication dosages. It's a better indicator of fitness than total body weight alone." },
+      { question: "How is lean body mass calculated?", answer: "With the Boer formula, which uses your weight, height, and gender. For men: LBM = 0.407 × weight (kg) + 0.267 × height (cm) − 19.2. For women: LBM = 0.252 × weight (kg) + 0.473 × height (cm) − 48.3." },
+      { question: "What is a good lean body mass?", answer: "It depends on your height and build. As a rough guide, a healthy lean body mass is usually 70–85% of total body weight for men and 60–75% for women — the rest is body fat." },
     ],
     relatedCalcs: healthRelated("lean-body-mass-calculator"),
   },

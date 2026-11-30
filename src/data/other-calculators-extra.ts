@@ -720,9 +720,9 @@ export const otherCalculatorsExtra: CalculatorConfig[] = [
     relatedCalcs: otherRel3("curtain-calculator"),
   },
   {
-    slug: "deck-calculator", name: "Deck Calculator", category: "Other Calculators", categorySlug: "other",
-    description: "Calculate decking boards, screws, and posts needed for a deck project.",
-    metaDescription: "Free deck calculator. Enter deck length and width to estimate the decking boards, joists, and screws needed to build your deck.",
+    slug: "deck-calculator", name: "Deck Board Calculator", category: "Other Calculators", categorySlug: "other",
+    description: "Work out how many deck boards, joists, and screws your deck needs — enter the length and width.",
+    metaDescription: "Free deck board calculator. Enter your deck length and width to find how many decking boards, joists, and screws you need.",
     icon: "layers",
     inputs: [
       { id: "length", label: "Deck Length (ft)", type: "number", defaultValue: 16 },
@@ -744,7 +744,7 @@ export const otherCalculatorsExtra: CalculatorConfig[] = [
       ];
     },
     formula: { expression: "Boards = (Width × 12) ÷ Board Width", variables: ["0.125 inch gap between boards", "~2.5 screws per sq ft"] },
-    howToUse: "Enter deck length, width, and board width.",
+    howToUse: "Enter your deck's length and width and the board width you plan to use. The calculator shows the boards, joists, screws, and posts needed.",
     faqs: [{ question: "Common deck board sizes?", answer: "5.5 inches (standard), 3.5 inches (narrow). Composite and wood available." }],
     relatedCalcs: otherRel3("deck-calculator"),
   },
