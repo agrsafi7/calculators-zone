@@ -1,8 +1,12 @@
 // Builds a JSON manifest of every route + its SEO meta for the prerender step.
 // Run via esbuild bundle (see scripts/prerender.mjs). Must stay side-effect free.
 //
-// The route list mirrors public/sitemap.xml exactly: both derive from
-// uniqueCalculators (deduplicated by slug, pruned slugs excluded).
+// The indexable route list mirrors public/sitemap.xml exactly: both derive
+// from uniqueCalculators (deduplicated by slug, pruned slugs excluded).
+// Embed routes (/embed/<category>/<slug>) are added on top for prerender
+// only: they are noindex, canonicalise to the main calculator page, and
+// never enter the sitemap (scripts/generate-sitemap.mjs does not read
+// this file).
 import { categories } from "../src/data/calculators";
 import { categorySEOData } from "../src/lib/seo-keywords";
 import { uniqueCalculators } from "../src/lib/calculator-utils";
@@ -47,6 +51,10 @@ interface Entry {
   // HowTo structured data: steps derived from the config formula + the
   // guide's worked example. Absent when the page has no clean steps.
   howTo?: { name: string; description: string; steps: { name: string; text: string }[] };
+  // Embed routes only: canonical points at the main calculator page and
+  // the page is noindex (meta robots + X-Robots-Tag header in vercel.json).
+  canonicalPath?: string;
+  noindex?: boolean;
 }
 
 const allConfigs = [
@@ -131,7 +139,7 @@ for (const c of allConfigs) {
 const customOverrides: Record<string, { title: string; description: string; faqs?: { question: string; answer: string }[] }> = {
   "mortgage-calculator": {
     title: "Mortgage Calculator",
-    description: "Free mortgage calculator. Estimate monthly payments, total interest, and amortization for home loans.",
+    description: "Free mortgage calculator with amortization schedule. Estimate monthly PITI payments including PMI, total interest and total cost, and see how extra monthly payments cut interest and pay the loan off sooner.",
     faqs: [
       {
         question: "What is included in PITI?",
@@ -142,6 +150,10 @@ const customOverrides: Record<string, { title: string; description: string; faqs
         answer: "Private Mortgage Insurance (PMI) is typically required on conventional mortgages when the down payment is less than 20% of the purchase price.",
       },
       {
+        question: "How much can extra monthly payments save?",
+        answer: "Extra payments go straight to principal, so the loan ends sooner and less interest builds up. For example, adding $200 a month to a $320,000 loan at 6.5% over 30 years pays it off 79 months early and saves about $105,429 in interest. Use the Extra Monthly Payment field to run your own numbers, and check with your lender that extra principal payments carry no prepayment penalty.",
+      },
+      {
         question: "Is a 15-year or 30-year loan better?",
         answer: "A 30-year loan keeps mandatory monthly payments lower, providing flexibility. A 15-year loan dramatically cuts total interest paid over the life of the loan.",
       },
@@ -149,7 +161,7 @@ const customOverrides: Record<string, { title: string; description: string; faqs
   },
   "bmi-calculator": {
     title: "BMI Calculator",
-    description: "Free BMI calculator. Calculate your Body Mass Index with imperial or metric units. Understand healthy weight ranges.",
+    description: "Free BMI calculator for adults. Calculate your Body Mass Index, CDC weight category, healthy weight range for your height, BMI Prime and ponderal index — imperial or metric.",
     faqs: [
       {
         question: "How is BMI calculated?",
@@ -160,6 +172,14 @@ const customOverrides: Record<string, { title: string; description: string; faqs
         answer: "A BMI between 18.5 and 24.9 is considered normal weight for most adults.",
       },
       {
+        question: "Can I use this BMI calculator for a child or teen?",
+        answer: "No. The adult categories on this page apply to people aged 20 and older. For children and teens aged 2 through 19, BMI is interpreted as a BMI-for-age percentile compared with others of the same sex and age — use the CDC Child and Teen BMI Calculator linked on this page instead.",
+      },
+      {
+        question: "What are BMI Prime and the ponderal index?",
+        answer: "BMI Prime is your BMI divided by 25, the top of the healthy range: below 1.00 is under the overweight threshold, 1.00 or above is over it. The ponderal (Rohrer) index is weight in kilograms divided by height in meters cubed; because it scales with height cubed rather than squared, it can be a useful cross-check for very tall or short adults. Neither replaces the CDC categories.",
+      },
+      {
         question: "Is BMI accurate for everyone?",
         answer: "BMI doesn't account for muscle mass, bone density, or body composition, so very muscular people may read as overweight. It remains a useful screening tool for most adults.",
       },
@@ -167,7 +187,7 @@ const customOverrides: Record<string, { title: string; description: string; faqs
   },
   "percentage-calculator": {
     title: "Percentage Calculator",
-    description: "Free percentage calculator. Calculate percentages, percentage of a number, and percentage change. Quick and accurate.",
+    description: "Free percentage calculator with five modes: X% of Y, X is what percent of Y, percentage change, percentage difference, and reverse percentage — with worked examples.",
     faqs: [
       {
         question: "How do I calculate what percent one number is of another?",
@@ -176,6 +196,14 @@ const customOverrides: Record<string, { title: string; description: string; faqs
       {
         question: "How do I find X percent of a number?",
         answer: "Convert the percent to a decimal and multiply. For example, 25% of 200 = 0.25 × 200 = 50.",
+      },
+      {
+        question: "What is the difference between percentage change and percentage difference?",
+        answer: "Percentage change compares a new value with an old value: (new − old) ÷ old × 100, so direction matters — 80 to 100 is +25%, but 100 to 80 is −20%. Percentage difference compares two values with neither treated as the starting point: |a − b| divided by their average, times 100. The percentage difference between 80 and 100 is 22.22% either way round.",
+      },
+      {
+        question: "How do I reverse a percentage increase or decrease?",
+        answer: "Divide the final value by the multiplier. After a 20% decrease, divide by 0.80: 80 ÷ 0.80 = 100, the original value. After a 20% increase, divide by 1.20: 120 ÷ 1.20 = 100. Subtracting 20% from 80 would give 64, which is wrong — the percentage was taken from the larger original amount.",
       },
       {
         question: "How do I calculate percentage change?",
@@ -292,6 +320,21 @@ for (const u of uniqueCalculators) {
           override?.description ?? cfg?.metaDescription ?? u.description,
           u.slug
         ),
+  });
+}
+
+// Embed routes — one compact calculator-only twin per calculator page.
+// Prerendered so the iframe HTML carries the real tool + attribution, but
+// noindex with a canonical to the main page and excluded from the sitemap.
+for (const u of uniqueCalculators) {
+  const cfg = configBySlug.get(u.slug);
+  const override = customOverrides[u.slug];
+  entries.push({
+    path: `/embed/${u.categorySlug}/${u.slug}`,
+    title: `${override?.title ?? cfg?.seoTitle ?? cfg?.name ?? u.name} | TheCalculator.us`,
+    description: override?.description ?? cfg?.metaDescription ?? u.description,
+    canonicalPath: `/${u.categorySlug}/${u.slug}`,
+    noindex: true,
   });
 }
 

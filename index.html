@@ -73,6 +73,8 @@
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/jetbrains-mono-latin.woff2" />
     <script>
   (function () {
+    // Embed views (/embed/*) are calculator-only: no ads inside iframes.
+    if (window.location.pathname.indexOf("/embed/") === 0) return;
     var LOADED = false;
     function loadAds() {
       if (LOADED) return;
@@ -167,6 +169,12 @@
     </div>
     <script>
       (function () {
+        // Embed views (/embed/*): no cookie banner / analytics in iframes.
+        if (window.location.pathname.indexOf("/embed/") === 0) {
+          var b = document.getElementById("tc-cookie-banner");
+          if (b) b.remove();
+          return;
+        }
         var KEY = "tc-cookie-consent";
         function loadGA() {
           if (window.__tcGaLoaded) return;

@@ -3,6 +3,9 @@ import { Link } from "react-router-dom";
 import SEO from "@/components/SEO";
 import LazyGuideSections from "@/components/LazyGuideSections";
 import { addRecentCalculator, uniqueCalculators } from "@/lib/calculator-utils";
+import EmbedSnippet from "@/components/EmbedSnippet";
+import { percentageSentence } from "@/components/EmbedCalculator";
+import type { PctMode } from "@/components/EmbedCalculator";
 import { Calculator, ChevronRight, LayoutGrid } from "lucide-react";
 
 const RELATED = [
@@ -23,15 +26,22 @@ const FAQS = [
     answer: "Convert the percent to a decimal and multiply. For example, 25% of 200 = 0.25 × 200 = 50.",
   },
   {
+    question: "What is the difference between percentage change and percentage difference?",
+    answer: "Percentage change compares a new value with an old value: (new − old) ÷ old × 100, so direction matters — 80 to 100 is +25%, but 100 to 80 is −20%. Percentage difference compares two values with neither treated as the starting point: |a − b| divided by their average, times 100. The percentage difference between 80 and 100 is 22.22% either way round.",
+  },
+  {
+    question: "How do I reverse a percentage increase or decrease?",
+    answer: "Divide the final value by the multiplier. After a 20% decrease, divide by 0.80: 80 ÷ 0.80 = 100, the original value. After a 20% increase, divide by 1.20: 120 ÷ 1.20 = 100. Subtracting 20% from 80 would give 64, which is wrong — the percentage was taken from the larger original amount.",
+  },
+  {
     question: "How do I calculate percentage change?",
     answer: "Subtract the old value from the new value, divide by the old value, and multiply by 100. A positive result is an increase; negative is a decrease.",
   },
 ];
 
-type CalcMode = "whatPercent" | "percentOf" | "change";
-
 const PercentageCalculator = () => {
-  const [mode, setMode] = useState<CalcMode>("whatPercent");
+  const [mode, setMode] = useState<PctMode>("whatPercent");
+  const [direction, setDirection] = useState<"increase" | "decrease">("decrease");
   const [val1, setVal1] = useState(25);
   const [val2, setVal2] = useState(200);
 
@@ -44,40 +54,22 @@ const PercentageCalculator = () => {
     });
   }, []);
 
-  const computed = useMemo(() => {
-    if (mode === "whatPercent") {
-      const pct = val2 !== 0 ? (val1 / val2) * 100 : 0;
-      return {
-        center: `${pct.toFixed(2)}%`,
-        descriptor: `${val1} of ${val2}`,
-        sentence: `${val1} is ${pct.toFixed(2)}% of ${val2}`,
-      };
-    }
-    if (mode === "percentOf") {
-      const result = (val1 / 100) * val2;
-      return {
-        center: result.toFixed(2),
-        descriptor: `${val1}% of ${val2}`,
-        sentence: `${val1}% of ${val2} = ${result.toFixed(2)}`,
-      };
-    }
-    const change = val1 !== 0 ? ((val2 - val1) / val1) * 100 : 0;
-    return {
-      center: `${change >= 0 ? "+" : ""}${change.toFixed(2)}%`,
-      descriptor: `${val1} → ${val2}`,
-      sentence: `Change from ${val1} to ${val2} = ${change >= 0 ? "+" : ""}${change.toFixed(2)}%`,
-    };
-  }, [mode, val1, val2]);
+  const computed = useMemo(
+    () => percentageSentence(mode, val1, val2, direction),
+    [mode, val1, val2, direction]
+  );
 
   const handleReset = () => {
     setVal1(25);
     setVal2(200);
   };
 
-  const modeLabels: Record<CalcMode, { label: string; input1: string; input2: string }> = {
-    whatPercent: { label: "What % is X of Y?", input1: "Value (X)", input2: "Total (Y)" },
+  const modeLabels: Record<PctMode, { label: string; input1: string; input2: string }> = {
     percentOf: { label: "X% of Y", input1: "Percentage (X)", input2: "Value (Y)" },
+    whatPercent: { label: "X is what % of Y?", input1: "Value (X)", input2: "Total (Y)" },
     change: { label: "% Change", input1: "From Value", input2: "To Value" },
+    difference: { label: "% Difference", input1: "First Value", input2: "Second Value" },
+    reverse: { label: "Reverse %", input1: "Final Value", input2: "Percentage (%)" },
   };
   const current = modeLabels[mode];
 
@@ -100,7 +92,7 @@ const PercentageCalculator = () => {
     <div className="w-full bg-background min-h-[calc(100vh-144px)]">
       <SEO
         title="Percentage Calculator"
-        description="Free percentage calculator. Find what percent X is of Y, calculate X% of Y, and percentage increase or decrease."
+        description="Free percentage calculator with five modes: X% of Y, X is what percent of Y, percentage change, percentage difference, and reverse percentage — with worked examples."
         canonical="/math/percentage-calculator"
         breadcrumbs={[
           { name: "Home", url: "/" },
@@ -123,8 +115,10 @@ const PercentageCalculator = () => {
             <h1 className="font-display text-[24px] font-semibold text-ink tracking-tight mt-1">Percentage Calculator</h1>
             <div className="mt-2 bg-surface-lowest rounded-xl px-4 py-3 shadow-sm">
               <p className="text-[14px] text-ink-soft">
-                <strong className="text-ink">Quick answer:</strong> Calculate percentages three
-                ways: what percent X is of Y, X percent of Y, and percentage change.
+                <strong className="text-ink">Quick answer:</strong> Calculate percentages five
+                ways in one tool: X percent of Y, X is what percent of Y, percentage change,
+                percentage difference, and reverse percentage (find the original value before
+                an increase or decrease).
               </p>
               <p className="text-[13px] mt-1.5">
                 <Link to="/blog/how-to-calculate-percentage-complete-guide" className="text-link hover:underline font-medium">
@@ -138,10 +132,10 @@ const PercentageCalculator = () => {
             <div className="lg:col-span-7">
               <div className="bg-surface-lowest rounded-xl p-6 shadow-sm">
                 <form className="space-y-3" onSubmit={(e) => e.preventDefault()}>
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                  <div className="flex flex-col gap-1.5">
                     <label className="text-[13px] font-medium text-ink">Calculation Type</label>
-                    <div className="grid grid-cols-3 gap-1 bg-surface-low p-1 rounded-lg w-full sm:w-80">
-                      {(Object.keys(modeLabels) as CalcMode[]).map((m) => (
+                    <div className="grid grid-cols-2 sm:grid-cols-5 gap-1 bg-surface-low p-1 rounded-lg w-full">
+                      {(Object.keys(modeLabels) as PctMode[]).map((m) => (
                         <button
                           key={m} type="button" onClick={() => setMode(m)}
                           className={`py-1.5 px-1 text-center rounded text-[12px] font-medium transition-colors ${
@@ -170,6 +164,24 @@ const PercentageCalculator = () => {
                     </div>
                   </div>
 
+                  {mode === "reverse" && (
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                      <label className="text-[13px] font-medium text-ink">The final value is after a</label>
+                      <div className="grid grid-cols-2 gap-1 bg-surface-low p-1 rounded-lg w-full sm:w-64">
+                        {(["increase", "decrease"] as const).map((d) => (
+                          <button
+                            key={d} type="button" onClick={() => setDirection(d)}
+                            className={`py-1.5 text-center rounded text-[13px] font-medium capitalize transition-colors ${
+                              direction === d ? "bg-surface-lowest text-primary font-semibold shadow-sm" : "text-ink-soft hover:text-ink"
+                            }`}
+                          >
+                            {d}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
                   <div className="flex items-center gap-3 pt-1">
                     <button type="submit"
                       className="flex-1 bg-primary text-white font-display text-[15px] font-semibold py-1.5 px-6 rounded-lg hover:bg-tealbright transition-all flex items-center justify-center gap-1.5 shadow-sm">
@@ -192,7 +204,7 @@ const PercentageCalculator = () => {
                   <span className="text-[11px] text-primary px-1.5 py-0.5 rounded bg-surface-low font-medium">{current.label}</span>
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-[11px] uppercase tracking-wider text-ink-soft mb-1">{computed.descriptor}</span>
+                  <span className="text-[11px] uppercase tracking-wider text-ink-soft mb-1">{current.label}</span>
                   <div className="flex items-baseline gap-1.5">
                     <span className="font-numeric text-[32px] font-semibold text-primary tracking-tight">{computed.center}</span>
                   </div>
@@ -232,16 +244,61 @@ const PercentageCalculator = () => {
             </div>
           </div>
 
+          {/* Worked examples for all five modes */}
+          <div className="mt-6 bg-surface-lowest rounded-xl p-6 shadow-sm">
+            <h2 className="font-display text-[18px] font-semibold text-ink mb-1">Worked Examples</h2>
+            <p className="text-[14px] text-ink-soft mb-4">
+              One checked example for each mode — try the same numbers in the calculator above.
+            </p>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-[12px]">
+                <thead className="bg-surface-container text-[13px] font-medium text-ink">
+                  <tr>
+                    <th className="py-1.5 px-4 rounded-l">Mode</th>
+                    <th className="py-1.5 px-4">Question</th>
+                    <th className="py-1.5 px-4">Working</th>
+                    <th className="py-1.5 px-4 text-right rounded-r">Answer</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-surface-container font-numeric text-[14px]">
+                  {[
+                    ["X% of Y", "What is 15% of 240?", "0.15 × 240", "36"],
+                    ["X is what % of Y?", "45 is what percent of 180?", "(45 ÷ 180) × 100", "25%"],
+                    ["% Change", "A price rises from 80 to 100", "((100 − 80) ÷ 80) × 100", "+25%"],
+                    ["% Difference", "Difference between 80 and 100", "|80 − 100| ÷ 90 × 100", "22.22%"],
+                    ["Reverse %", "90 after a 10% decrease — original?", "90 ÷ (1 − 0.10)", "100"],
+                  ].map(([modeName, q, working, answer]) => (
+                    <tr key={modeName}>
+                      <td className="py-1.5 px-4 font-medium text-ink">{modeName}</td>
+                      <td className="py-1.5 px-4 text-ink-soft">{q}</td>
+                      <td className="py-1.5 px-4 text-ink-soft">{working}</td>
+                      <td className="py-1.5 px-4 text-right font-semibold text-ink">{answer}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="text-[12px] text-ink-soft mt-3">
+              Notice the change and difference rows use the same two numbers but answer
+              different questions: change is measured from the starting value (80), difference
+              from the average of the two (90).
+            </p>
+          </div>
+
+          <EmbedSnippet name="Percentage Calculator" categorySlug="math" slug="percentage-calculator" defaultHeight={560} />
+
           <div className="mt-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
             <div className="md:col-span-7 bg-surface-lowest rounded-xl p-6 shadow-sm">
               <h2 className="font-display text-[18px] font-semibold text-ink mb-1">Percentage Formula Mechanics</h2>
               <p className="text-[14px] text-ink-soft mb-4">
-                Percentages express a ratio as parts per hundred. The three core formulas:
+                Percentages express a ratio as parts per hundred. The five formulas this tool uses:
               </p>
               <div className="bg-surface-low p-4 rounded-lg font-numeric text-[14px] text-ink text-center mb-4 space-y-1">
-                <div>P = (X ÷ Y) × 100</div>
                 <div>X% of Y = (X ÷ 100) × Y</div>
+                <div>P = (X ÷ Y) × 100</div>
                 <div>Change % = ((New − Old) ÷ Old) × 100</div>
+                <div>Difference % = |A − B| ÷ ((A + B) ÷ 2) × 100</div>
+                <div>Original = Final ÷ (1 ± P ÷ 100)</div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[12px]">
                 <div className="flex gap-1.5"><strong className="font-numeric text-primary">P:</strong><span className="text-ink-soft">Resulting percentage</span></div>

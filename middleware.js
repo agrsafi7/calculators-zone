@@ -19,6 +19,9 @@
 //  - /<valid-category>/<anything> — unknown calculator slugs under a valid
 //    category fall through to the SPA, which renders the noindexed NotFound
 //    page (GenericCalculatorPage renders NotFound for unknown slugs).
+//  - /embed/<valid-category>/<anything> — compact embed twins of the
+//    calculator pages (prerendered for known slugs, noindexed, canonical
+//    to the main page; unknown slugs fall through to the SPA NotFound).
 // Everything else (unknown single segments, unknown categories, 3+ segment
 // paths, unknown two-segment prefixes) gets a 404 response.
 
@@ -86,6 +89,9 @@ export default function middleware(request) {
 
   // /blog/<slug> — always pass through (publish gating is client-side).
   if (parts[0] === "blog") return;
+
+  // /embed/<category>/<calculator-slug>
+  if (parts.length === 3 && parts[0] === "embed" && CATEGORIES.has(parts[1])) return;
 
   // /<category>/<calculator-slug>
   if (parts.length === 2 && CATEGORIES.has(parts[0])) return;

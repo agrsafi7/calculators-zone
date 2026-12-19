@@ -28,6 +28,7 @@ const AboutPage = lazy(() => import("./pages/AboutPage"));
 const BlogIndex = lazy(() => import("./pages/BlogIndex"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
 const NotFound = lazy(() => import("./pages/NotFound"));
+const EmbedPage = lazy(() => import("./pages/EmbedPage"));
 
 // No global providers: the app shell used to mount QueryClientProvider,
 // Sonner, the Radix Toaster and TooltipProvider here, but all four were
@@ -85,9 +86,26 @@ const ClientRoutes = () => (
 
 const App = () => (
   <BrowserRouter>
-    <AppShell>
-      <ClientRoutes />
-    </AppShell>
+    <Routes>
+      {/* Embed views render calculator-only: no header, footer or ads,
+          so other sites can iframe them (see src/lib/embed.ts). */}
+      <Route
+        path="/embed/:categorySlug/:slug"
+        element={
+          <Suspense fallback={null}>
+            <EmbedPage />
+          </Suspense>
+        }
+      />
+      <Route
+        path="*"
+        element={
+          <AppShell>
+            <ClientRoutes />
+          </AppShell>
+        }
+      />
+    </Routes>
   </BrowserRouter>
 );
 

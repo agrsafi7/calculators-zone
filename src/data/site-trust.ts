@@ -33,6 +33,10 @@ const CDC_BMI: TrustSource = {
   label: "CDC — Adult BMI Categories",
   url: "https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html",
 };
+const CDC_CHILD_BMI: TrustSource = {
+  label: "CDC — Child and Teen BMI Calculator (BMI-for-age percentiles)",
+  url: "https://www.cdc.gov/bmi/child-teen-calculator/index.html",
+};
 const WHO_BMI: TrustSource = {
   label: "WHO — Malnutrition fact sheet (BMI definitions)",
   url: "https://www.who.int/news-room/fact-sheets/detail/malnutrition",
@@ -167,7 +171,7 @@ export const CATEGORY_SOURCES: Record<string, TrustSource[]> = {
 };
 
 const MORTGAGE_SOURCES = [CFPB_PITI, CFPB_DTI, CFPB_MORTGAGE_TERMS];
-const BMI_SOURCES = [CDC_BMI, WHO_BMI];
+const BMI_SOURCES = [CDC_BMI, CDC_CHILD_BMI, WHO_BMI];
 const NUTRITION_SOURCES = [DIETARY_GUIDELINES];
 const HEART_RATE_SOURCES = [AHA_TARGET_HEART_RATES];
 

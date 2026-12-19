@@ -42,6 +42,13 @@ import {
   expansionMathCalculators,
 } from "./data/expansion-calculators";
 import NotFound from "./pages/NotFound";
+import {
+  BmiEmbed,
+  GenericEmbed,
+  MortgageEmbed,
+  PercentageEmbed,
+  ScienceEmbed,
+} from "./components/EmbedCalculator";
 
 const allCalculatorConfigs = [
   ...financeCalculators,
@@ -127,14 +134,43 @@ const ServerRoutes = () => (
   </Routes>
 );
 
+// Server twin of EmbedPage: resolves the config synchronously so the
+// prerendered /embed/ HTML contains the real compact calculator (with
+// attribution) instead of a loading skeleton. Unknown slugs render the
+// noindexed NotFound page; the middleware + X-Robots-Tag header keep
+// them out of the index either way.
+const ServerEmbedPage = () => {
+  const { categorySlug, slug } = useParams<{ categorySlug: string; slug: string }>();
+  if (!categorySlug || !slug || DELETED_REDIRECTS[slug] || MERGED_REDIRECTS[slug]) {
+    return <NotFound />;
+  }
+  if (categorySlug === "finance" && slug === "mortgage-calculator") return <MortgageEmbed />;
+  if (categorySlug === "health" && slug === "bmi-calculator") return <BmiEmbed />;
+  if (categorySlug === "math" && slug === "percentage-calculator") return <PercentageEmbed />;
+  if (categorySlug === "science" && scienceTemplateBySlug[slug]) {
+    return <ScienceEmbed config={scienceTemplateBySlug[slug]} />;
+  }
+  const config = configByPath.get(`${categorySlug}/${slug}`);
+  if (!config) return <NotFound />;
+  return <GenericEmbed key={slug} config={config} />;
+};
+
 export function render(url: string): string {
   const helmetContext: Record<string, unknown> = {};
+  const isEmbed = url.startsWith("/embed/");
   const html = renderToString(
     <HelmetProvider context={helmetContext}>
       <StaticRouter location={url}>
-        <AppShell>
-          <ServerRoutes />
-        </AppShell>
+        {isEmbed ? (
+          <Routes>
+            <Route path="/embed/:categorySlug/:slug" element={<ServerEmbedPage />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        ) : (
+          <AppShell>
+            <ServerRoutes />
+          </AppShell>
+        )}
       </StaticRouter>
     </HelmetProvider>
   );

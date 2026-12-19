@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import SEO from "@/components/SEO";
 import LazyGuideSections from "@/components/LazyGuideSections";
 import TrustBlock from "@/components/TrustBlock";
+import EmbedSnippet from "@/components/EmbedSnippet";
+import { monthlyPrincipalAndInterest, simulateMortgage } from "@/lib/flagship-math";
 import { SITE_AUTHOR, CONTENT_UPDATED_ISO, CONTENT_UPDATED_LABEL, sourcesForCalculator } from "@/data/site-trust";
 import { addRecentCalculator, uniqueCalculators } from "@/lib/calculator-utils";
 import { Calculator, ChevronRight, Info, Landmark, LayoutGrid, Table, X } from "lucide-react";
@@ -23,6 +25,10 @@ const FAQS = [
   {
     question: "How can I avoid paying PMI?",
     answer: "Private Mortgage Insurance (PMI) is typically required on conventional mortgages when the down payment is less than 20% of the purchase price.",
+  },
+  {
+    question: "How much can extra monthly payments save?",
+    answer: "Extra payments go straight to principal, so the loan ends sooner and less interest builds up. For example, adding $200 a month to a $320,000 loan at 6.5% over 30 years pays it off 79 months early and saves about $105,429 in interest. Use the Extra Monthly Payment field to run your own numbers, and check with your lender that extra principal payments carry no prepayment penalty.",
   },
   {
     question: "Is a 15-year or 30-year loan better?",
@@ -47,7 +53,8 @@ const MortgageCalculator = () => {
   const [pmiRate, setPmiRate] = useState(0.5);
   const [startMonth, setStartMonth] = useState(() => new Date().getMonth());
   const [startYear, setStartYear] = useState(() => new Date().getFullYear());
-  const [showAmort, setShowAmort] = useState(false);
+  const [extraPayment, setExtraPayment] = useState(200);
+  const [showAmort, setShowAmort] = useState(true);
   const [amortView, setAmortView] = useState<"annual" | "monthly">("annual");
 
   useEffect(() => {
@@ -63,12 +70,7 @@ const MortgageCalculator = () => {
     const principal = Math.max(0, homePrice - downPayment);
     const monthlyRate = interestRate / 100 / 12;
     const n = loanTerm * 12;
-    let monthlyPI = 0;
-    if (monthlyRate > 0 && n > 0 && principal > 0) {
-      monthlyPI = (principal * (monthlyRate * Math.pow(1 + monthlyRate, n))) / (Math.pow(1 + monthlyRate, n) - 1);
-    } else if (n > 0) {
-      monthlyPI = principal / n;
-    }
+    const monthlyPI = monthlyPrincipalAndInterest(principal, interestRate, n);
     const monthlyTax = propertyTax / 12;
     const monthlyIns = homeInsurance / 12;
     const downPctExact = homePrice > 0 ? Math.min(100, (downPayment / homePrice) * 100) : 0;
@@ -136,6 +138,26 @@ const MortgageCalculator = () => {
   const totalCost =
     calc.principal + calc.totalInterest + calc.totalTax + calc.totalIns + calc.totalHoa + schedule.totalPmi;
 
+  // Extra-payment comparison: same loan, with `extraPayment` added to
+  // principal every month. Interest saved and the earlier payoff date are
+  // the headline numbers; taxes/insurance/HOA/PMI are unchanged.
+  const extraSim = useMemo(
+    () =>
+      simulateMortgage({
+        principal: calc.principal,
+        annualRatePct: interestRate,
+        termMonths: calc.n,
+        extraMonthly: extraPayment,
+      }),
+    [calc.principal, calc.n, interestRate, extraPayment]
+  );
+  const monthLabel = (offsetMonths: number) => {
+    const idx = startMonth + Math.max(0, offsetMonths);
+    return `${MONTHS[idx % 12]} ${calc.startY + Math.floor(idx / 12)}`;
+  };
+  const monthsSaved = Math.max(0, calc.n - extraSim.months);
+  const interestSaved = Math.max(0, calc.totalInterest - extraSim.totalInterest);
+
   const syncDownFromPrice = (price: number) => {
     setHomePrice(price);
     setDownPayment(Math.round(price * (downPaymentPct / 100)));
@@ -151,7 +173,7 @@ const MortgageCalculator = () => {
   const reset = () => {
     setHomePrice(400000); setDownPayment(80000); setDownPaymentPct(20);
     setLoanTerm(30); setInterestRate(6.5); setPropertyTax(4200);
-    setHomeInsurance(1200); setHoaFee(0); setPmiRate(0.5);
+    setHomeInsurance(1200); setHoaFee(0); setPmiRate(0.5); setExtraPayment(200);
     setStartMonth(new Date().getMonth()); setStartYear(new Date().getFullYear());
   };
 
@@ -177,7 +199,7 @@ const MortgageCalculator = () => {
     <div className="w-full bg-background min-h-[calc(100vh-144px)]">
       <SEO
         title="Mortgage Calculator"
-        description="Free mortgage calculator. Estimate monthly PITI payments including PMI, total interest, and view the full amortization schedule for home loans."
+        description="Free mortgage calculator with amortization schedule. Estimate monthly PITI payments including PMI, total interest and total cost, and see how extra monthly payments cut interest and pay the loan off sooner."
         canonical="/finance/mortgage-calculator"
         breadcrumbs={[
           { name: "Home", url: "/" },
@@ -211,7 +233,8 @@ const MortgageCalculator = () => {
               <p className="text-[14px] text-ink-soft">
                 <strong className="text-ink">Quick answer:</strong> Estimate your total monthly
                 mortgage payment including principal, interest, taxes, and insurance (PITI), PMI
-                when it applies, total interest, and the full amortization schedule.
+                when it applies, total interest and total cost, the full amortization schedule
+                (yearly or monthly), and how much an extra monthly payment saves.
               </p>
               <p className="text-[13px] mt-1.5">
                 <Link to="/blog/mortgage-amortization-explained-where-payment-goes" className="text-link hover:underline font-medium">
@@ -363,6 +386,17 @@ const MortgageCalculator = () => {
                     </div>
                   </div>
 
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                    <label className="text-[13px] font-medium text-ink" htmlFor="mc-extra">Extra Monthly Payment</label>
+                    <div className={wrap}>
+                      <span className={affix}>$</span>
+                      <input id="mc-extra" type="number" min={0} step={25} value={extraPayment}
+                        onChange={(e) => setExtraPayment(Math.max(0, Number(e.target.value)))} className={numInput} />
+                      <span className="px-2 text-[11px] text-ink-soft bg-surface-container py-1.5">/mo</span>
+                    </div>
+                  </div>
+                  <p className="text-[11px] text-ink-soft text-right -mt-1">Optional — applied to principal. See the comparison below the results.</p>
+
                   <div className="flex items-center gap-3 pt-1">
                     <button type="submit"
                       className="flex-1 bg-primary text-white font-display text-[15px] font-semibold py-1.5 px-6 rounded-lg hover:bg-tealbright transition-all flex items-center justify-center gap-1.5 shadow-sm">
@@ -477,6 +511,73 @@ const MortgageCalculator = () => {
             </div>
           </div>
 
+          {/* Extra-payment comparison + total cost breakdown */}
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+            <div className="bg-surface-lowest rounded-xl p-6 shadow-sm">
+              <h2 className="font-display text-[18px] font-semibold text-ink mb-1">Extra Payment Comparison</h2>
+              <p className="text-[14px] text-ink-soft mb-4">
+                Paying an extra {fmt(extraPayment, 0)} a month toward principal, on top of the
+                required payment:
+              </p>
+              <div className="flex flex-col divide-y divide-surface-container text-[12px]">
+                <div className="flex justify-between py-1.5"><span className="text-ink-soft">Payoff without extra payments</span><span className="font-numeric text-[14px] text-ink font-semibold">{calc.payoff}</span></div>
+                <div className="flex justify-between py-1.5"><span className="text-ink-soft">Payoff with extra {fmt(extraPayment, 0)}/month</span><span className="font-numeric text-[14px] text-ink font-semibold">{extraPayment > 0 ? monthLabel(extraSim.months - 1) : calc.payoff}</span></div>
+                <div className="flex justify-between py-1.5"><span className="text-ink-soft">Time saved</span><span className="font-numeric text-[14px] text-ink font-semibold">{monthsSaved > 0 ? `${Math.floor(monthsSaved / 12)} years ${monthsSaved % 12} months (${monthsSaved} payments)` : "—"}</span></div>
+                <div className="flex justify-between py-1.5"><span className="text-ink-soft">Total interest without extra payments</span><span className="font-numeric text-[14px] text-ink font-semibold">{fmt(calc.totalInterest, 0)}</span></div>
+                <div className="flex justify-between py-1.5"><span className="text-ink-soft">Total interest with extra payments</span><span className="font-numeric text-[14px] text-ink font-semibold">{fmt(extraSim.totalInterest, 0)}</span></div>
+                <div className="flex justify-between py-1.5"><span className="text-ink-soft">Interest saved</span><span className="font-numeric text-[14px] text-primary font-semibold">{fmt(interestSaved, 0)}</span></div>
+              </div>
+              <p className="text-[12px] text-ink-soft mt-3">
+                Assumes the extra amount is applied to principal every month from the first
+                payment, with no prepayment penalty. Property taxes, insurance and HOA dues
+                continue after payoff and are not counted as saved.
+              </p>
+            </div>
+            <div className="bg-surface-lowest rounded-xl p-6 shadow-sm">
+              <h2 className="font-display text-[18px] font-semibold text-ink mb-1">Total Cost Breakdown</h2>
+              <p className="text-[14px] text-ink-soft mb-4">
+                What the loan costs over the full {loanTerm}-year term, without extra payments.
+                Taxes and insurance are held at today&apos;s amounts.
+              </p>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-[12px]">
+                  <thead className="bg-surface-container text-[13px] font-medium text-ink">
+                    <tr>
+                      <th className="py-1.5 px-4 rounded-l">Item</th>
+                      <th className="py-1.5 px-4 text-right">Total</th>
+                      <th className="py-1.5 px-4 text-right rounded-r">Share</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-surface-container font-numeric text-[14px]">
+                    {[
+                      ["Principal (loan amount)", calc.principal],
+                      ["Interest", calc.totalInterest],
+                      ["Property taxes", calc.totalTax],
+                      ["Homeowners insurance", calc.totalIns],
+                      ...(calc.pmiApplies ? [["PMI", schedule.totalPmi] as [string, number]] : []),
+                      ...(calc.totalHoa > 0 ? [["HOA dues", calc.totalHoa] as [string, number]] : []),
+                    ].map(([label, value]) => (
+                      <tr key={label as string}>
+                        <td className="py-1.5 px-4 font-medium text-ink">{label}</td>
+                        <td className="py-1.5 px-4 text-right text-ink-soft">{fmt(value as number, 0)}</td>
+                        <td className="py-1.5 px-4 text-right text-ink-soft">{totalCost > 0 ? (((value as number) / totalCost) * 100).toFixed(1) + "%" : "—"}</td>
+                      </tr>
+                    ))}
+                    <tr className="bg-surface-low font-semibold">
+                      <td className="py-1.5 px-4 text-ink">Total cost of loan</td>
+                      <td className="py-1.5 px-4 text-right text-ink">{fmt(totalCost, 0)}</td>
+                      <td className="py-1.5 px-4 text-right text-ink">100%</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p className="text-[12px] text-ink-soft mt-3">
+                The down payment ({fmt(downPayment, 0)}) is not included — this is the cost of
+                borrowing, not the price of the home.
+              </p>
+            </div>
+          </div>
+
           {showAmort && (
             <div className="mt-6 bg-surface-lowest rounded-xl p-6 shadow-sm">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
@@ -526,6 +627,8 @@ const MortgageCalculator = () => {
               </div>
             </div>
           )}
+
+          <EmbedSnippet name="Mortgage Calculator" categorySlug="finance" slug="mortgage-calculator" defaultHeight={760} />
 
           <div className="mt-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-start" id="formula-section">
             <div className="md:col-span-7 bg-surface-lowest rounded-xl p-6 shadow-sm">

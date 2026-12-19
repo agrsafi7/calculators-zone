@@ -11,6 +11,7 @@ import {
   Check,
 } from "lucide-react";
 import SEO from "@/components/SEO";
+import EmbedSnippet from "@/components/EmbedSnippet";
 import { uniqueCalculators } from "@/lib/calculator-utils";
 import { Button } from "@/components/ui/button";
 import {
@@ -351,6 +352,10 @@ const ScienceCalculator = ({ config }: Props) => {
             </div>
           </div>
         </section>
+
+        <div className="mb-8 -mt-8">
+          <EmbedSnippet name={config.title} categorySlug="science" slug={config.slug} defaultHeight={640} />
+        </div>
 
         {/* CHART */}
         {config.chart && result && (

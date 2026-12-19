@@ -93,6 +93,7 @@ const pageForPath = (p) => {
   if (p.startsWith("/blog/")) return "src/pages/BlogPost.tsx";
   if (["/privacy-policy", "/terms-of-service", "/disclaimer", "/contact"].includes(p))
     return "src/pages/LegalPages.tsx";
+  if (p.startsWith("/embed/")) return "src/pages/EmbedPage.tsx";
   if (/^\/[^/]+\/[^/]+$/.test(p)) return "src/pages/GenericCalculatorPage.tsx";
   return null;
 };
@@ -110,13 +111,19 @@ const template = readFileSync(templatePath, "utf-8");
 const buildHtml = (entry) => {
   const title = esc(entry.title);
   const desc = esc(entry.description);
-  const canonical = `${BASE}${entry.path === "/" ? "/" : entry.path}`;
+  const canonical = `${BASE}${entry.canonicalPath ?? (entry.path === "/" ? "/" : entry.path)}`;
   let html = template;
   html = html.replace(/<title>.*?<\/title>/s, `<title>${title}</title>`);
   html = html.replace(
     /<meta name="description" content=".*?"\s*\/?>/,
     `<meta name="description" content="${desc}" />`
   );
+  if (entry.noindex) {
+    html = html.replace(
+      /<meta name="robots" content=".*?"\s*\/?>/,
+      `<meta name="robots" content="noindex, follow" />`
+    );
+  }
   html = html.replace(
     /<link rel="canonical" href=".*?"\s*\/?>/,
     `<link rel="canonical" href="${canonical}" />`
@@ -267,6 +274,11 @@ const critters = new Critters({
 });
 let crittersDone = 0;
 for (const entry of entries) {
+  // Embed pages skip critical-CSS inlining: they load inside someone
+  // else's iframe, where the normal stylesheet link is fine, and there
+  // are as many of them as calculator pages — inlining all of them
+  // would roughly double this step for no ranking benefit (noindex).
+  if (entry.path.startsWith("/embed/")) continue;
   const file =
     entry.path === "/"
       ? templatePath

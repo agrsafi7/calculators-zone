@@ -7,6 +7,7 @@ import { DELETED_SLUGS } from "@/data/deleted-slugs";
 import { getMetaKeywords } from "@/lib/seo-keywords";
 import ScientificNotationExplanation from "@/components/calculator-explanations/ScientificNotationExplanation";
 import TrustBlock from "@/components/TrustBlock";
+import EmbedSnippet from "@/components/EmbedSnippet";
 import { GUIDES_BY_CALCULATOR } from "@/data/guide-by-calculator";
 import { SITE_AUTHOR, CONTENT_UPDATED_ISO, CONTENT_UPDATED_LABEL, sourcesForCalculator } from "@/data/site-trust";
 import { Calculator, ChevronRight, LayoutGrid } from "lucide-react";
@@ -431,6 +432,12 @@ const CalculatorTemplate = ({ config }: { config: CalculatorConfig }) => {
           </Suspense>
 
           {config.longExplanation === "scientific-notation" && <ScientificNotationExplanation />}
+
+          <EmbedSnippet
+            name={config.name}
+            categorySlug={config.categorySlug}
+            slug={config.slug}
+          />
 
           {/* Formula + FAQ */}
           <div className="mt-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
