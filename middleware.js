@@ -58,6 +58,17 @@ export default function middleware(request) {
   const url = new URL(request.url);
   const path = url.pathname;
 
+  // Canonical host: www and non-www both earned impressions separately in
+  // Search Console (19 Dec 2026). 301 every www page URL to the non-www
+  // host that canonicals/sitemap already use. (vercel.json carries the
+  // same host redirect; this is the belt-and-braces copy.)
+  if (url.hostname === "www.thecalculator.us") {
+    return Response.redirect(
+      `https://thecalculator.us${path}${url.search}`,
+      301
+    );
+  }
+
   // Never interfere with Vercel internals or file-like paths.
   if (path.startsWith("/_")) return;
   const lastSegment = path.split("/").pop() || "";
