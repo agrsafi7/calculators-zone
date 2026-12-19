@@ -331,7 +331,7 @@ const statics: Entry[] = [
       {
         question: "How accurate are the calculators?",
         answer:
-          "Each calculator is coded individually and put through numerical verification against industry-standard benchmarks. Results are still estimates — for major financial, tax, or health decisions, confirm the numbers with a qualified professional.",
+          "Results are checked against known reference values and worked examples before a calculator is published, and health and finance pages cite the source behind their formulas. Even so, a calculator gives an estimate based on the numbers you enter — for a major financial, tax or health decision, confirm the result with a qualified professional.",
       },
       {
         question: "Do I need to create an account or share personal information?",
