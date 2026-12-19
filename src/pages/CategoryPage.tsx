@@ -228,13 +228,13 @@ const CategoryPage = () => {
             <h2 className="font-display text-[18px] font-semibold text-ink mb-3">About {catTitle(category.name)}</h2>
             <div className="text-[12px] text-ink-soft space-y-3 leading-relaxed">
               <p>
-                TheCalculator.us's <strong>{category.name.toLowerCase()} calculators</strong> are designed for users in the United States,
+                TheCalculator.us's <strong>{category.name.toLowerCase().endsWith("calculators") ? category.name.toLowerCase() : `${category.name.toLowerCase()} calculators`}</strong> are designed for users in the United States,
                 United Kingdom, Canada, and Australia. All tools are free, require no registration, and work on any device —
                 desktop, tablet, or mobile.
               </p>
               <p>
                 Each calculator uses established formulas and provides instant results directly in your browser.
-                Whether you're a student, professional, or simply curious, our {allCalcs.length} {category.name.toLowerCase()} tools
+                Whether you're a student, professional, or simply curious, our {allCalcs.length} {category.name.toLowerCase().replace(/ calculators$/, "")} tools
                 are here to help. <Link to="/categories" className="text-link hover:underline font-medium">Browse all calculator categories</Link>
               </p>
             </div>

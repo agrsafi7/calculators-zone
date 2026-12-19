@@ -498,7 +498,7 @@ const CalculatorTemplate = ({ config }: { config: CalculatorConfig }) => {
             <div className="text-[12px] text-ink-soft space-y-3 leading-relaxed">
               <p>
                 The <strong>{config.name}</strong> is a free online calculator from TheCalculator.us. {descText}{" "}
-                It is part of our <Link to={`/category/${config.categorySlug}`} className="text-link hover:underline font-medium">{config.category} calculators</Link> collection,
+                It is part of our <Link to={`/category/${config.categorySlug}`} className="text-link hover:underline font-medium">{config.category.endsWith("Calculators") ? config.category : `${config.category} calculators`}</Link> collection,
                 which covers {CATEGORY_BLURBS[config.categorySlug] ?? "a wide range of everyday calculations"}.
               </p>
               <p>
