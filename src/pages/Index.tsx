@@ -34,7 +34,7 @@ const HOME_FAQS = [
   {
     question: "How accurate are the calculators?",
     answer:
-      "Each calculator is coded individually and put through numerical verification against industry-standard benchmarks. Results are still estimates — for major financial, tax, or health decisions, confirm the numbers with a qualified professional.",
+      "Results are checked against known reference values and worked examples before a calculator is published, and health and finance pages cite the source behind their formulas. Even so, a calculator gives an estimate based on the numbers you enter — for a major financial, tax or health decision, confirm the result with a qualified professional.",
   },
   {
     question: "Do I need to create an account or share personal information?",
@@ -222,22 +222,19 @@ const Index = () => {
             <h2 className="font-display text-[18px] font-semibold text-ink mb-3">About TheCalculator.us</h2>
             <div className="space-y-3">
               <p className="text-[14px] leading-relaxed">
-                TheCalculator.us's sole focus is to provide fast, comprehensive, convenient, free online calculators in a plethora of areas.
-                Currently, we have around {totalCalcs} calculators to help you "do the math" quickly in fields such as finance, fitness, health, math,
-                and others, with new calculators added as we research and build them. Our goal is to become the one-stop, go-to destination for people who need
-                to make rapid, dependable calculations without intrusive interstitial ads or registration walls.
+                TheCalculator.us is a free library of {totalCalcs} calculators for money, health, maths, science, dates and everyday jobs — from a
+                mortgage payment or a BMI check to a percentage change or a pool volume. Every tool opens straight in your browser: no account, no
+                sign-up, and your numbers are worked out on your own device.
               </p>
               <p className="text-[14px] leading-relaxed">
-                We coded and developed each calculator individually and put each one through strict, comprehensive numerical verification against
-                industry-standard benchmarks. However, please inform us if you notice even the slightest error — your input is valuable to our
-                mathematical standards. Additionally, while most calculators on TheCalculator.us are designed to be universally applicable for worldwide
-                usage, some are tailored for specific countries; for example, the <em>Income Tax Calculator</em> is calibrated specifically for
-                United States federal and state tax codes.
+                A calculator is only useful if you can trust the answer, so our tools show their working. Pages explain the formula behind the
+                result, walk through a worked example, and — on health and finance topics — name the source the formula comes from, such as the CDC,
+                WHO or CFPB. Where a tool is built for one country's rules, for example United States income tax, the page says so.
               </p>
               <p className="text-[14px] leading-relaxed">
-                Every calculator shows the formula it uses, and every calculation runs on your own device — your numbers never leave your browser, and
-                there's no account to create. Each tool also comes with a plain-language guide that explains the formula and walks through a worked
-                example, so you can see exactly how the answer was reached.
+                The site is published by Yousuf Safi and is being improved in the open: duplicate tools are merged into one stronger page, guides are
+                linked to the calculators they explain, and errors readers report get fixed. If a result ever looks wrong, tell us — a correction
+                from a reader is worth more than a claim on a homepage.
               </p>
               <p className="text-[14px] leading-relaxed">
                 You can read more about who runs the site, how the calculators are built and tested, and how the site stays free on our{" "}
