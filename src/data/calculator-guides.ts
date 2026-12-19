@@ -3352,7 +3352,7 @@ export const calculatorGuides: Record<string, GuideSection[]> = {
       heading: "How is profit margin calculated?",
       paragraphs: [
         "Profit margin is the share of revenue left as profit after costs. It is calculated as **(revenue − cost) ÷ revenue × 100**. Margin is measured against revenue; markup — profit as a share of cost — is a different number for the same sale.",
-        "This calculator works from **revenue (the selling price) and cost of goods**, so the margin it reports is a **gross margin**. It does not subtract operating expenses such as rent, salaries, or marketing, so your net margin — profit after all expenses — would be lower.",
+        "This calculator works from **revenue (the selling price), cost of goods, and operating expenses**. Gross margin uses revenue and cost of goods only; net margin also subtracts operating expenses such as rent, salaries, and marketing, so it is always the lower of the two. With the default values — $100 revenue, $60 cost of goods, $15 operating expenses — gross margin is **40%** and net margin is **25%**.",
         "The distinction between margin and markup trips up many sellers: a **50% markup** (adding half the cost on top) equals only a **33.33% margin**, because the profit is measured against the larger revenue figure. When you set prices from a target margin, always work from revenue, not cost.",
       ],
     },
