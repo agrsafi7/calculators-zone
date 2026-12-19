@@ -120,13 +120,18 @@ const PercentageCalculator = () => {
               <span className="opacity-50">/</span>
               <span className="text-ink font-medium">Percentage Calculator</span>
             </div>
-            <div className="flex flex-wrap items-baseline justify-between gap-2 mt-1">
-              <h1 className="font-display text-[24px] font-semibold text-ink tracking-tight">Percentage Calculator</h1>
-              <span className="text-[12px] text-ink-soft">Instant percentage computation</span>
+            <h1 className="font-display text-[24px] font-semibold text-ink tracking-tight mt-1">Percentage Calculator</h1>
+            <div className="mt-2 bg-surface-lowest rounded-xl px-4 py-3 shadow-sm">
+              <p className="text-[14px] text-ink-soft">
+                <strong className="text-ink">Quick answer:</strong> Calculate percentages three
+                ways: what percent X is of Y, X percent of Y, and percentage change.
+              </p>
+              <p className="text-[13px] mt-1.5">
+                <Link to="/blog/how-to-calculate-percentage-complete-guide" className="text-link hover:underline font-medium">
+                  Read the guide: How to Calculate Percentage: The Complete Guide (With Shortcuts)
+                </Link>
+              </p>
             </div>
-            <p className="text-[14px] text-ink-soft mt-1">
-              Calculate percentages three ways: what percent X is of Y, X percent of Y, and percentage change.
-            </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">

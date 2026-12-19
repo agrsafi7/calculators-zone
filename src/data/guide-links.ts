@@ -76,4 +76,16 @@ export const GUIDE_LINKS: GuideLinkEntry[] = [
   { href: "/other/quit-smoking-calculator", phrases: ["Quit Smoking Savings Calculator", "Quit Smoking Calculator"] },
   { href: "/science/voltage-calculator", phrases: ["Voltage Calculator", "Voltage"] },
   { href: "/science/acceleration-calculator", phrases: ["Acceleration Calculator", "Acceleration"] },
+  // Keeper pages from the Dec 2026 duplicate consolidation — specific
+  // phrases only, same rule as above (no generic "average"/"margin").
+  { href: "/finance/house-affordability-calculator", phrases: ["House Affordability Calculator", "Home Affordability Calculator", "how much house you can afford"] },
+  { href: "/finance/profit-margin-calculator", phrases: ["Profit Margin Calculator", "profit margin"] },
+  { href: "/math/log-calculator", phrases: ["Log Calculator", "Logarithm Calculator"] },
+  { href: "/math/modulus-calculator", phrases: ["Modulus Calculator", "Modulo Calculator"] },
+  { href: "/health/bac-calculator", phrases: ["BAC Calculator", "Blood Alcohol Calculator", "blood alcohol content"] },
+  { href: "/health/water-intake-calculator", phrases: ["Water Intake Calculator", "daily water intake"] },
+  { href: "/conversions/currency-converter", phrases: ["Currency Converter", "Currency Exchange Calculator"] },
+  { href: "/lifestyle/electricity-calculator", phrases: ["Electricity Cost Calculator", "Electricity Bill Calculator", "electricity bill"] },
+  { href: "/math/mean-median-mode-calculator", phrases: ["Mean, Median and Mode Calculator", "Median Calculator"] },
+  { href: "/math/average-calculator", phrases: ["Average Calculator"] },
 ];

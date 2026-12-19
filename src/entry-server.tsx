@@ -10,7 +10,7 @@ import { AppShell } from "./App";
 import CalculatorTemplate from "./components/CalculatorTemplate";
 import ScienceCalculator from "./components/science/ScienceCalculator";
 import { scienceTemplateBySlug } from "./data/science";
-import { DELETED_REDIRECTS } from "./data/deleted-slugs";
+import { DELETED_REDIRECTS, MERGED_REDIRECTS } from "./data/deleted-slugs";
 // Server-side synchronous calculator registry. All configs are imported
 // directly here (build-time only — the client still lazy-loads per category)
 // so template calculator pages render real content instead of a skeleton.
@@ -79,7 +79,7 @@ const configByPath = new Map(
 // the same config asynchronously on navigation and hydrates this markup).
 const ServerGenericCalculatorPage = () => {
   const { categorySlug, slug } = useParams<{ categorySlug: string; slug: string }>();
-  if (!categorySlug || !slug || DELETED_REDIRECTS[slug]) return null;
+  if (!categorySlug || !slug || DELETED_REDIRECTS[slug] || MERGED_REDIRECTS[slug]) return null;
   if (categorySlug === "science" && slug && scienceTemplateBySlug[slug]) {
     return <ScienceCalculator config={scienceTemplateBySlug[slug]} />;
   }

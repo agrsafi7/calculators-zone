@@ -819,7 +819,6 @@ export const otherCalculatorsBatch3: CalculatorConfig[] = [
     ],
     relatedCalcs: [
       { name: "Cost of Alcohol Calculator", slug: "cost-of-alcohol-calculator", icon: "layers", category: "other" },
-      { name: "Blood Alcohol Calculator", slug: "blood-alcohol-calculator", icon: "layers", category: "other" },
       { name: "Savings Calculator", slug: "savings-calculator", icon: "dollar", category: "finance" },
       { name: "Caffeine Calculator", slug: "caffeine-calculator", icon: "layers", category: "other" },
     ],
@@ -858,7 +857,6 @@ export const otherCalculatorsBatch3: CalculatorConfig[] = [
     ],
     relatedCalcs: [
       { name: "Quit Smoking Savings Calculator", slug: "quit-smoking-calculator", icon: "layers", category: "other" },
-      { name: "Blood Alcohol Calculator", slug: "blood-alcohol-calculator", icon: "layers", category: "other" },
       { name: "Savings Calculator", slug: "savings-calculator", icon: "dollar", category: "finance" },
       { name: "Caffeine Calculator", slug: "caffeine-calculator", icon: "layers", category: "other" },
     ],

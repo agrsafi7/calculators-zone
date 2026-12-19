@@ -1,6 +1,6 @@
 import { useEffect, useState, lazy, Suspense } from "react";
 import { useParams, Navigate } from "react-router-dom";
-import { DELETED_REDIRECTS } from "@/data/deleted-slugs";
+import { DELETED_REDIRECTS, MERGED_REDIRECTS } from "@/data/deleted-slugs";
 import type { CalculatorConfig } from "@/components/CalculatorTemplate";
 import CalculatorTemplate from "@/components/CalculatorTemplate";
 import { scienceTemplateBySlug } from "@/data/science";
@@ -98,7 +98,7 @@ const GenericCalculatorPage = () => {
   const [config, setConfig] = useState<CalculatorConfig | null | undefined>(undefined);
 
   useEffect(() => {
-    if (!categorySlug || !slug || DELETED_REDIRECTS[slug]) return;
+    if (!categorySlug || !slug || DELETED_REDIRECTS[slug] || MERGED_REDIRECTS[slug]) return;
     let alive = true;
     setConfig(undefined);
     const loader = categoryLoaders[categorySlug];
@@ -118,6 +118,12 @@ const GenericCalculatorPage = () => {
       alive = false;
     };
   }, [categorySlug, slug]);
+
+  // Merged duplicates: client-side redirect to the keeper calculator.
+  // (vercel.json handles the 301 at the edge for crawlers.)
+  if (slug && MERGED_REDIRECTS[slug]) {
+    return <Navigate to={MERGED_REDIRECTS[slug]} replace />;
+  }
 
   // Pruned calculators: client-side redirect to their category page.
   // (vercel.json handles the 301 at the edge for crawlers.)

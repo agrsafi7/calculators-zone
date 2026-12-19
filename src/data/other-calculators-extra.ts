@@ -398,7 +398,7 @@ export const otherCalculatorsExtra: CalculatorConfig[] = [
   },
   {
     slug: "weighted-average-calculator", name: "Weighted Average Calculator", category: "Other Calculators", categorySlug: "other",
-    description: "Calculate weighted averages for grades, scores, or any weighted data.",
+    description: "Calculate a weighted average where each value counts by its weight — for course grades, portfolios, and surveys. For a plain average of equal values, use the Average Calculator.",
     metaDescription: "Free weighted average calculator. Compute weighted means for grades and scores.",
     icon: "layers",
     inputs: [

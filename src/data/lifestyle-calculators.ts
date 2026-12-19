@@ -506,13 +506,15 @@ const _lifestyleCalculators: CalculatorConfig[] = [
   // Electricity Cost Calculator
   {
     slug: "electricity-calculator", name: "Electricity Cost Calculator", category: "Lifestyle", categorySlug: "lifestyle",
-    description: "Calculate the electricity cost of running an appliance based on wattage, usage, and rate.",
-    metaDescription: "Free electricity cost calculator. Estimate daily, monthly, and yearly electricity costs for any appliance.",
+    description: "Calculate the electricity cost of running an appliance based on wattage, usage, and rate — and estimate your monthly electricity bill from total kWh usage.",
+    metaDescription: "Free electricity cost calculator. Estimate appliance running costs and your monthly electricity bill from kWh usage, rate, and fixed charges.",
     icon: "smile",
     inputs: [
       { id: "watts", label: "Wattage (W)", type: "number", defaultValue: 100, step: 1 },
       { id: "hoursPerDay", label: "Hours Used per Day", type: "number", defaultValue: 8, step: 0.5 },
       { id: "rate", label: "Electricity Rate ($/kWh)", type: "number", defaultValue: 0.12, step: 0.01 },
+      { id: "monthlyKwh", label: "Total Monthly Usage (kWh)", type: "number", defaultValue: 900, step: 1 },
+      { id: "fixedCharge", label: "Fixed Monthly Charge ($)", type: "number", defaultValue: 15, step: 0.01 },
     ],
     calculate: (v) => {
       const dailyKwh = (v.watts * v.hoursPerDay) / 1000;
@@ -522,10 +524,11 @@ const _lifestyleCalculators: CalculatorConfig[] = [
         { label: "Daily Cost", value: `$${dailyCost.toFixed(2)}` },
         { label: "Annual Cost", value: `$${(dailyCost * 365).toFixed(2)}` },
         { label: "Daily kWh", value: `${dailyKwh.toFixed(2)} kWh` },
+        { label: "Estimated Monthly Bill", value: `$${(v.monthlyKwh * v.rate + v.fixedCharge).toFixed(2)}` },
       ];
     },
     formula: { expression: "Cost = (Watts × Hours / 1000) × Rate", variables: ["kWh = kilowatt-hours"] },
-    howToUse: "Enter the appliance wattage, daily usage hours, and your electricity rate.",
+    howToUse: "Enter the appliance wattage, daily usage hours, and your electricity rate for running costs. For a whole-home bill estimate, enter your total monthly usage in kWh (shown on your bill) and any fixed monthly charge: bill = kWh × rate + fixed charge.",
     faqs: [{ question: "How do I find wattage?", answer: "Check the label on your appliance or its manual. Common: LED bulb 10W, laptop 50W, AC unit 1000-3500W." }, { question: "Why does the monthly cost times 12 not equal the annual cost?", answer: "The monthly figure assumes a 30-day month and the annual figure assumes 365 days, so they differ slightly. With the default values, the monthly cost is $2.88 and the annual cost is $35.04 — twelve months of $2.88 is $34.56." }, { question: "What is a kilowatt-hour (kWh)?", answer: "The energy used by a 1,000-watt appliance running for one hour. A 100-watt bulb running for 10 hours uses 1 kWh." }],
     relatedCalcs: lifeRelated("electricity-calculator"),
   },

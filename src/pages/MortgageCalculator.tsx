@@ -2,6 +2,8 @@ import { useState, useMemo, useEffect } from "react";
 import { Link } from "react-router-dom";
 import SEO from "@/components/SEO";
 import LazyGuideSections from "@/components/LazyGuideSections";
+import TrustBlock from "@/components/TrustBlock";
+import { SITE_AUTHOR, CONTENT_UPDATED_ISO, CONTENT_UPDATED_LABEL, sourcesForCalculator } from "@/data/site-trust";
 import { addRecentCalculator, uniqueCalculators } from "@/lib/calculator-utils";
 import { Calculator, ChevronRight, Info, Landmark, LayoutGrid, Table, X } from "lucide-react";
 
@@ -196,13 +198,27 @@ const MortgageCalculator = () => {
               <span className="opacity-50">/</span>
               <span className="text-ink font-medium">Mortgage Calculator</span>
             </div>
-            <div className="flex flex-wrap items-baseline justify-between gap-2 mt-1">
-              <h1 className="font-display text-[24px] font-semibold text-ink tracking-tight">Mortgage Calculator</h1>
-              <span className="text-[12px] text-ink-soft">Instant amortization & monthly PITI computation</span>
-            </div>
-            <p className="text-[14px] text-ink-soft mt-1">
-              Estimate your total monthly mortgage payment including principal, interest, taxes, and insurance (PITI), and view total loan cost.
+            <h1 className="font-display text-[24px] font-semibold text-ink tracking-tight mt-1">Mortgage Calculator</h1>
+            <p className="text-[12px] text-ink-soft mt-1">
+              By{" "}
+              <Link to={SITE_AUTHOR.aboutPath} className="text-link hover:underline font-medium">
+                {SITE_AUTHOR.name}
+              </Link>
+              , {SITE_AUTHOR.role} · Updated{" "}
+              <time dateTime={CONTENT_UPDATED_ISO}>{CONTENT_UPDATED_LABEL}</time>
             </p>
+            <div className="mt-2 bg-surface-lowest rounded-xl px-4 py-3 shadow-sm">
+              <p className="text-[14px] text-ink-soft">
+                <strong className="text-ink">Quick answer:</strong> Estimate your total monthly
+                mortgage payment including principal, interest, taxes, and insurance (PITI), PMI
+                when it applies, total interest, and the full amortization schedule.
+              </p>
+              <p className="text-[13px] mt-1.5">
+                <Link to="/blog/mortgage-amortization-explained-where-payment-goes" className="text-link hover:underline font-medium">
+                  Read the guide: Mortgage Amortization Explained: Where Every Dollar of Your Payment Goes
+                </Link>
+              </p>
+            </div>
           </div>
 
           {/* Workspace */}
@@ -542,6 +558,11 @@ const MortgageCalculator = () => {
 
           {/* In-depth guide (same position as in CalculatorTemplate) */}
           <LazyGuideSections slug="mortgage-calculator" />
+
+          <TrustBlock
+            sources={sourcesForCalculator("mortgage-calculator", "finance")}
+            disclaimer="This calculator is an educational estimate, not a loan offer or financial advice. Confirm rates, taxes, insurance, and PMI with your lender before borrowing."
+          />
 
           <div className="mt-8 pt-6 border-t border-surface-container">
             <h3 className="font-display text-[18px] font-semibold text-ink mb-4">More Financial Tools on TheCalculator.us</h3>

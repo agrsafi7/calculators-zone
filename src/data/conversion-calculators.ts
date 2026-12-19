@@ -404,6 +404,8 @@ const _conversionCalculators: CalculatorConfig[] = [
     inputs: [
       { id: "amount", label: "Amount", type: "number", defaultValue: 100, step: 0.01 },
       { id: "from", label: "From", type: "select", defaultValue: 0, options: [{ value: 0, label: "USD" }, { value: 1, label: "EUR" }, { value: 2, label: "GBP" }, { value: 3, label: "JPY" }, { value: 4, label: "CAD" }] },
+      { id: "customRate", label: "Custom Exchange Rate (optional)", type: "number", defaultValue: 0.85, step: 0.0001 },
+      { id: "fee", label: "Service Fee (%)", type: "number", defaultValue: 2, suffix: "%", step: 0.1 },
     ],
     calculate: (v) => {
       const toUSD = [1, 1.08, 1.27, 0.0067, 0.74];
@@ -414,10 +416,12 @@ const _conversionCalculators: CalculatorConfig[] = [
         { label: "GBP", value: `£${(usd / 1.27).toFixed(2)}` },
         { label: "JPY", value: `¥${(usd / 0.0067).toFixed(0)}` },
         { label: "CAD", value: `C$${(usd / 0.74).toFixed(2)}` },
+        { label: "At Your Custom Rate", value: (v.amount * v.customRate).toFixed(2) },
+        { label: "Custom Rate After Fee", value: (v.amount * v.customRate * (1 - v.fee / 100)).toFixed(2) },
       ];
     },
     formula: { expression: "Amount × Exchange Rate", variables: ["⚠️ Rates are approximate / static", "Use a live API for real-time rates"] },
-    howToUse: "Enter an amount and currency. Note: exchange rates are approximate and not live.",
+    howToUse: "Enter an amount and currency to convert between USD, EUR, GBP, JPY, and CAD at approximate built-in rates. Or enter your own exchange rate and service fee to see what you would actually receive — the fee is a percentage of the converted amount, so $1,000 at a 0.85 rate with a 2% fee converts to 850 and pays out 833. Note: built-in rates are approximate and not live.",
     faqs: [
       { question: "Are these rates live?", answer: "No. These are approximate static rates. For actual trading, use a live exchange rate service." },
       { question: "Which currencies does this converter support?", answer: "Five major currencies: US dollars (USD), euros (EUR), British pounds (GBP), Japanese yen (JPY), and Canadian dollars (CAD). Every conversion goes through US dollars, so all five results appear at once." },

@@ -118,7 +118,7 @@ const CategoryPage = () => {
                   {seoData.topCalcLinks.map((link, i) => (
                     <span key={link.calcSlug}>
                       <Link to={`/${link.slug}/${link.calcSlug}`} className="text-link hover:underline font-medium">
-                        {link.name}
+                        {link.anchor || link.name}
                       </Link>
                       {i < seoData.topCalcLinks.length - 1 ? ", " : "."}
                     </span>

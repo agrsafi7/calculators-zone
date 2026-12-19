@@ -1599,21 +1599,26 @@ const _financeCalculators: CalculatorConfig[] = [
     name: "Profit Margin Calculator",
     category: "Finance",
     categorySlug: "finance",
-    description: "Calculate gross profit margin and markup for your business. Understand the profitability of your products or services.",
-    metaDescription: "Free profit margin calculator. Calculate gross margin and markup percentage from cost and revenue.",
+    description: "Calculate gross and net profit margin and markup for your business. Understand the profitability of your products or services.",
+    metaDescription: "Free profit margin calculator. Calculate gross margin, net margin, and markup percentage from revenue, cost of goods, and operating expenses.",
     icon: "dollar",
     inputs: [
       { id: "revenue", label: "Revenue / Selling Price", type: "number", defaultValue: 100, prefix: "$" },
       { id: "cost", label: "Cost of Goods", type: "number", defaultValue: 60, prefix: "$" },
+      { id: "expenses", label: "Operating Expenses", type: "number", defaultValue: 15, prefix: "$" },
     ],
     calculate: (v) => {
       const profit = v.revenue - v.cost;
       const margin = v.revenue !== 0 ? (profit / v.revenue) * 100 : NaN;
       const markup = v.cost !== 0 ? (profit / v.cost) * 100 : NaN;
       const costPct = v.revenue !== 0 ? (v.cost / v.revenue) * 100 : NaN;
+      const netProfit = profit - (v.expenses || 0);
+      const netMargin = v.revenue !== 0 ? (netProfit / v.revenue) * 100 : NaN;
       return [
-        { label: "Profit", value: fmt(profit), highlight: true },
-        { label: "Profit Margin", value: Number.isFinite(margin) ? pct(margin) : "—" },
+        { label: "Gross Profit", value: fmt(profit), highlight: true },
+        { label: "Gross Profit Margin", value: Number.isFinite(margin) ? pct(margin) : "—" },
+        { label: "Net Profit (after expenses)", value: fmt(netProfit) },
+        { label: "Net Profit Margin", value: Number.isFinite(netMargin) ? pct(netMargin) : "—" },
         { label: "Markup", value: Number.isFinite(markup) ? pct(markup) : "—" },
         { label: "Cost as % of Revenue", value: Number.isFinite(costPct) ? pct(costPct) : "—" },
       ];
@@ -1623,7 +1628,7 @@ const _financeCalculators: CalculatorConfig[] = [
     faqs: [
       { question: "What is a good profit margin?", answer: "Varies by industry. Software/tech: 60-90%. Retail: 2-5%. Manufacturing: 5-10%. Services: 15-30%. Compare to industry benchmarks for context." },
       { question: "Margin vs markup — what's the difference?", answer: "Margin is profit as a percentage of revenue. Markup is profit as a percentage of cost. A 50% markup equals a 33.3% margin." },
-      { question: "Is this gross margin or net margin?", answer: "Gross margin. It uses revenue minus cost of goods only, and does not subtract operating expenses like rent, salaries, or marketing — so your net margin would be lower." },
+      { question: "What is the difference between gross margin and net margin?", answer: "Gross margin is (revenue minus cost of goods) divided by revenue; net margin also subtracts operating expenses like rent, salaries, and marketing. With the default values — $100 revenue, $60 cost of goods, $15 operating expenses — gross margin is 40% and net margin is 25%." },
       { question: "Can profit margin be negative?", answer: "Yes. If your cost is higher than your selling price, you lose money on every sale and the margin is negative. A negative margin means the price does not cover the cost of goods." },
     ],
     relatedCalcs: financeRelated("profit-margin-calculator"),
@@ -1840,7 +1845,8 @@ const _financeCalculators: CalculatorConfig[] = [
     howToUse: "Enter your income, existing debts, down payment, and expected mortgage rate. See the maximum home price you can afford.",
     faqs: [{ question: "What is the 28/36 rule?", answer: "Housing costs should be ≤28% of gross income, and total debt ≤36%. Some lenders allow up to 43%." },
       { question: "Does the maximum payment include taxes and insurance?", answer: "No. The result is principal and interest only. Property taxes, homeowner's insurance, HOA dues, and PMI (usually required with less than 20% down) come on top, so a comfortably affordable price is usually lower than the maximum shown." },
-      { question: "How much house can I afford on $85,000 a year?", answer: "With $500/month of other debts, $50,000 down, a 6.5% rate and a 30-year term, the 28/36 rule gives a maximum payment of $1,983.33 — a loan of about $313,785 and a maximum home price of about $363,785, before taxes and insurance." }],
+      { question: "How much house can I afford on $85,000 a year?", answer: "With $500/month of other debts, $50,000 down, a 6.5% rate and a 30-year term, the 28/36 rule gives a maximum payment of $1,983.33 — a loan of about $313,785 and a maximum home price of about $363,785, before taxes and insurance." },
+      { question: "How does the down payment affect affordability?", answer: "The down payment is added directly to the maximum loan: max home price = max loan + down payment. A larger down payment raises the price you can afford dollar for dollar, and it also lowers the loan amount you need." }],
     relatedCalcs: financeRelated("house-affordability-calculator"),
   },
   // 49. Down Payment Calculator

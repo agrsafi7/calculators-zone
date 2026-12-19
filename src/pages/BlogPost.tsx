@@ -4,6 +4,13 @@ import SEO from "@/components/SEO";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import BlogBody from "@/components/BlogBody";
 import { getPublishedPosts } from "@/data/blog-posts";
+import TrustBlock from "@/components/TrustBlock";
+import {
+  SITE_AUTHOR,
+  CONTENT_UPDATED_ISO,
+  CONTENT_UPDATED_LABEL,
+  BLOG_CATEGORY_SOURCES,
+} from "@/data/site-trust";
 
 const formatDate = (iso: string) =>
   new Date(iso + "T00:00:00").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
@@ -26,7 +33,8 @@ const BlogPost = () => {
     headline: post.title,
     description: post.description,
     datePublished: post.date,
-    author: { "@type": "Organization", name: "TheCalculator.us" },
+    dateModified: CONTENT_UPDATED_ISO,
+    author: { "@type": "Person", name: SITE_AUTHOR.name },
     publisher: { "@type": "Organization", name: "TheCalculator.us" },
     mainEntityOfPage: `https://thecalculator.us/blog/${post.slug}`,
   };
@@ -45,17 +53,43 @@ const BlogPost = () => {
         <h1 className="text-3xl md:text-4xl font-bold text-ink mt-2 mb-3 leading-tight">{post.title}</h1>
         <div className="flex items-center gap-4 text-sm text-ink-soft mb-8">
           <span className="inline-flex items-center gap-1.5">
-            <User className="w-4 h-4" /> By TheCalculator.us
+            <User className="w-4 h-4" /> By{" "}
+            <Link to={SITE_AUTHOR.aboutPath} className="hover:underline font-medium">
+              {SITE_AUTHOR.name}
+            </Link>
+            , {SITE_AUTHOR.role}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <CalendarDays className="w-4 h-4" /> {formatDate(post.date)}
+            <CalendarDays className="w-4 h-4" /> Published {formatDate(post.date)} · Updated{" "}
+            <time dateTime={CONTENT_UPDATED_ISO}>{CONTENT_UPDATED_LABEL}</time>
           </span>
           <span className="inline-flex items-center gap-1.5">
             <Clock3 className="w-4 h-4" /> {post.readMinutes} min read
           </span>
         </div>
 
+        {/* Direct answer + calculator link up top, so a reader who only
+            needs the tool is one click away (the full funnel repeats at
+            the end of the article). */}
+        <div className="mb-8 bg-primary/5 border border-primary/20 rounded-xl p-5">
+          <p className="text-sm text-ink-soft">
+            <strong className="text-ink">In short:</strong> {post.description}
+          </p>
+          {post.related.length > 0 && (
+            <p className="text-sm mt-3">
+              <Link
+                to={post.related[0].path}
+                className="inline-flex items-center gap-2 bg-primary text-white text-sm font-semibold px-4 py-2.5 rounded-lg hover:bg-primary-dark transition-colors"
+              >
+                Open the {post.related[0].name} <ArrowRight className="w-4 h-4" />
+              </Link>
+            </p>
+          )}
+        </div>
+
         <BlogBody sections={post.sections} />
+
+        <TrustBlock sources={BLOG_CATEGORY_SOURCES[post.category] ?? []} />
 
         {/* Related calculators funnel */}
         <div className="mt-10 bg-primary/5 border border-primary/20 rounded-xl p-6">

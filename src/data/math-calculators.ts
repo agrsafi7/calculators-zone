@@ -432,7 +432,11 @@ const _mathCalculators: CalculatorConfig[] = [
       { question: "When is the median better than the mean?", answer: "When the data has outliers. A single very large value pulls the mean up but barely moves the median, which is why house prices and incomes are usually reported as medians. If the mean and median are far apart, the data is skewed." },
       { question: "What does 'No mode' mean?", answer: "Every value in your set appears exactly once, so no value is most frequent. A set can also have two or more modes (bimodal or multimodal) when several values tie for the highest frequency - this calculator lists all of them." },
     ],
-    relatedCalcs: mathRelated("mean-median-mode-calculator"),
+    relatedCalcs: [
+      { name: "Average Calculator", slug: "average-calculator", icon: "hash", category: "math" },
+      { name: "Weighted Average Calculator", slug: "weighted-average-calculator", icon: "hash", category: "other" },
+      ...mathRelated("mean-median-mode-calculator"),
+    ],
   },
   // 10. Probability
   {
@@ -648,6 +652,7 @@ const _mathCalculators: CalculatorConfig[] = [
         { label: `log₍${v.base}₎(${v.value})`, value: result.toFixed(6), highlight: true },
         { label: "log₁₀", value: Math.log10(v.value).toFixed(6) },
         { label: "ln (natural)", value: Math.log(v.value).toFixed(6) },
+        { label: "log₂", value: Math.log2(v.value).toFixed(6) },
       ];
     },
     formula: { expression: "logₐ(x) = ln(x) / ln(a)", variables: ["Change of base formula", "a = base, x = value"] },
@@ -656,6 +661,7 @@ const _mathCalculators: CalculatorConfig[] = [
       { question: "What is the natural log?", answer: "ln is the logarithm base e (≈2.71828). It's fundamental in calculus and appears naturally in growth/decay processes." },
       { question: "What is log base 2 used for?", answer: "Base-2 logs count doublings and halvings. They appear in computing (bits and binary search), music (octaves), and any process that doubles — for example, log₂(32) = 5 means 32 is 2 doubled 5 times." },
       { question: "Why can't I take the log of 0 or a negative number?", answer: "Because no power of a positive base ever equals 0 or a negative number. 10ʸ is always positive, however large or small y is, so log₁₀(0) and log₁₀(−5) have no real-number answer and the calculator returns an error." },
+      { question: "What is log base 2 of 64?", answer: "6, because 2⁶ = 64. The same number's other logarithms are ln(64) = 4.158883 and log₁₀(64) = 1.806180 — all three appear in the results above." },
     ],
     relatedCalcs: mathRelated("log-calculator"),
   },
@@ -1433,7 +1439,11 @@ const _mathCalculators: CalculatorConfig[] = [
       { question: "Why are the three means different?", answer: "Each weights the data differently. For 10, 20, 30, 40, 50 the arithmetic mean is 30, the geometric mean is 26.05, and the harmonic mean is 21.90. The geometric mean is always less than or equal to the arithmetic mean, and the harmonic mean is the smallest of the three." },
       { question: "Can I use zero or negative numbers?", answer: "The arithmetic mean handles any numbers, but the geometric mean needs positive values - a zero makes it 0, and negatives give no real result. The harmonic mean also breaks with a zero (division by zero). For data with zeros or negatives, stick to the arithmetic mean." },
     ],
-    relatedCalcs: mathRelated("average-calculator"),
+    relatedCalcs: [
+      { name: "Mean, Median & Mode Calculator", slug: "mean-median-mode-calculator", icon: "hash", category: "math" },
+      { name: "Weighted Average Calculator", slug: "weighted-average-calculator", icon: "hash", category: "other" },
+      ...mathRelated("average-calculator"),
+    ],
   },
   // 40. Right Triangle Calculator
   {

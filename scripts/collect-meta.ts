@@ -401,7 +401,10 @@ for (const p of blogPosts) {
       headline: p.title,
       description: p.description,
       datePublished: p.publishDate,
-      author: { "@type": "Organization", name: "TheCalculator.us" },
+      // Keep in sync with src/data/site-trust.ts CONTENT_UPDATED_ISO and
+      // the visible byline in src/pages/BlogPost.tsx.
+      dateModified: "2026-12-19",
+      author: { "@type": "Person", name: "Yousuf Safi" },
       publisher: { "@type": "Organization", name: "TheCalculator.us" },
       mainEntityOfPage: `https://thecalculator.us/blog/${p.slug}`,
       articleBody,

@@ -92,20 +92,11 @@ export const calculatorManifest: (CalculatorInfo & { subcategory?: string })[] =
     "subcategory": "Loan Calculators"
   },
   {
-    "slug": "refinance-calculator",
-    "name": "Refinance Calculator",
-    "category": "Finance",
-    "categorySlug": "finance",
-    "description": "Compare your current loan to a refinanced loan. See how much you could save monthly and over the life of your loan by refinancing.",
-    "icon": "dollar",
-    "subcategory": "Loan Calculators"
-  },
-  {
     "slug": "mortgage-refinance-calculator",
     "name": "Mortgage Refinance Calculator",
     "category": "Finance",
     "categorySlug": "finance",
-    "description": "Specifically designed for mortgage refinancing. Compare your current mortgage to a new one and calculate potential savings.",
+    "description": "Refinance your home loan and compare it with your current mortgage — see your monthly savings, lifetime savings, and break-even timeline.",
     "icon": "dollar",
     "subcategory": "Loan Calculators"
   },
@@ -402,7 +393,7 @@ export const calculatorManifest: (CalculatorInfo & { subcategory?: string })[] =
     "name": "Profit Margin Calculator",
     "category": "Finance",
     "categorySlug": "finance",
-    "description": "Calculate gross and net profit margins for your business. Understand the profitability of your products or services.",
+    "description": "Calculate gross and net profit margin and markup for your business. Understand the profitability of your products or services.",
     "icon": "dollar",
     "subcategory": "Business Calculators"
   },
@@ -722,15 +713,6 @@ export const calculatorManifest: (CalculatorInfo & { subcategory?: string })[] =
     "subcategory": "Nutrition"
   },
   {
-    "slug": "daily-calorie-needs-calculator",
-    "name": "Daily Calorie Needs Calculator",
-    "category": "Health",
-    "categorySlug": "health",
-    "description": "Determine your daily caloric requirements based on your personal metrics and fitness goals.",
-    "icon": "heart",
-    "subcategory": "Nutrition"
-  },
-  {
     "slug": "ideal-weight-calculator",
     "name": "Ideal Weight Calculator",
     "category": "Health",
@@ -956,15 +938,6 @@ export const calculatorManifest: (CalculatorInfo & { subcategory?: string })[] =
     "subcategory": "Body Composition"
   },
   {
-    "slug": "daily-water-intake-calculator",
-    "name": "Daily Water Intake Calculator",
-    "category": "Health",
-    "categorySlug": "health",
-    "description": "Calculate your recommended daily water intake based on weight, activity, and climate.",
-    "icon": "heart",
-    "subcategory": "Nutrition"
-  },
-  {
     "slug": "weight-loss-target-calculator",
     "name": "Weight Loss Target Calculator",
     "category": "Health",
@@ -987,7 +960,7 @@ export const calculatorManifest: (CalculatorInfo & { subcategory?: string })[] =
     "name": "Weight Loss Percentage Calculator",
     "category": "Health",
     "categorySlug": "health",
-    "description": "Calculate what percentage of body weight you've lost.",
+    "description": "Work out what percentage of your body weight you've lost from your starting and current weight — and see what that percentage means.",
     "icon": "heart",
     "subcategory": "Weight Management"
   },
@@ -1101,10 +1074,10 @@ export const calculatorManifest: (CalculatorInfo & { subcategory?: string })[] =
   },
   {
     "slug": "mixed-fraction-calculator",
-    "name": "Mixed Fraction Calculator",
+    "name": "Mixed Number Calculator",
     "category": "Math",
     "categorySlug": "math",
-    "description": "Convert between mixed numbers and improper fractions, and perform arithmetic.",
+    "description": "Convert mixed numbers to improper fractions and back — enter a mixed number and get the improper fraction and decimal instantly.",
     "icon": "hash",
     "subcategory": "Algebra"
   },
@@ -1158,7 +1131,7 @@ export const calculatorManifest: (CalculatorInfo & { subcategory?: string })[] =
     "name": "Probability Calculator",
     "category": "Math",
     "categorySlug": "math",
-    "description": "Calculate the probability of single and combined events, including AND/OR probabilities.",
+    "description": "Find the probability of single and combined events — P(A and B), P(A or B), P(not A) — and experimental probability from trials.",
     "icon": "hash",
     "subcategory": "Statistics"
   },
@@ -1227,7 +1200,7 @@ export const calculatorManifest: (CalculatorInfo & { subcategory?: string })[] =
   },
   {
     "slug": "gcf-calculator",
-    "name": "GCF Calculator",
+    "name": "Greatest Common Factor (GCF) Calculator",
     "category": "Math",
     "categorySlug": "math",
     "description": "Calculate the Greatest Common Factor (GCF) of two numbers using the Euclidean algorithm.",
@@ -1491,7 +1464,7 @@ export const calculatorManifest: (CalculatorInfo & { subcategory?: string })[] =
     "name": "Statistics Calculator",
     "category": "Math",
     "categorySlug": "math",
-    "description": "Calculate comprehensive statistics: mean, median, mode, range, variance, standard deviation, and more.",
+    "description": "Calculate comprehensive statistics: mean, median, range, variance, standard deviation, and more.",
     "icon": "hash",
     "subcategory": "Statistics"
   },
@@ -1554,16 +1527,7 @@ export const calculatorManifest: (CalculatorInfo & { subcategory?: string })[] =
     "name": "Weight Converter",
     "category": "Units",
     "categorySlug": "conversions",
-    "description": "Convert between kilograms, pounds, ounces, grams, and stones.",
-    "icon": "convert",
-    "subcategory": "Mass & Weight"
-  },
-  {
-    "slug": "mass-converter",
-    "name": "Mass Converter",
-    "category": "Units",
-    "categorySlug": "conversions",
-    "description": "Convert between mass units including milligrams, grams, kilograms, metric tons, and more.",
+    "description": "Convert between kilograms, pounds, ounces, grams, milligrams, metric tons, and stones — weight and mass units in one converter.",
     "icon": "convert",
     "subcategory": "Mass & Weight"
   },
@@ -1802,6 +1766,15 @@ export const calculatorManifest: (CalculatorInfo & { subcategory?: string })[] =
     "subcategory": "Date Calculators"
   },
   {
+    "slug": "date-calculator",
+    "name": "Date Calculator",
+    "category": "Date & Time",
+    "categorySlug": "datetime",
+    "description": "Calculate the days between two dates, or add/subtract days from any date.",
+    "icon": "calendar",
+    "subcategory": "Date Calculators"
+  },
+  {
     "slug": "add-subtract-days-calculator",
     "name": "Add/Subtract Days Calculator",
     "category": "Date & Time",
@@ -1932,7 +1905,7 @@ export const calculatorManifest: (CalculatorInfo & { subcategory?: string })[] =
     "name": "Ideal Gas Law Calculator",
     "category": "Science",
     "categorySlug": "science",
-    "description": "Calculate pressure, volume, temperature, or moles using PV = nRT.",
+    "description": "Calculate temperature from pressure, volume, and moles using PV = nRT.",
     "icon": "flask",
     "subcategory": "Chemistry"
   },
@@ -2019,10 +1992,10 @@ export const calculatorManifest: (CalculatorInfo & { subcategory?: string })[] =
   },
   {
     "slug": "gas-mileage-calculator",
-    "name": "Gas Mileage Calculator",
+    "name": "MPG Calculator",
     "category": "Lifestyle",
     "categorySlug": "lifestyle",
-    "description": "Calculate your vehicle's fuel efficiency (MPG or km/L) from distance and fuel used.",
+    "description": "Calculate your car's MPG (miles per gallon) and gas mileage from distance driven and fuel used — plus cost per mile and total fuel cost.",
     "icon": "smile",
     "subcategory": "Travel & Auto"
   },
@@ -2076,7 +2049,7 @@ export const calculatorManifest: (CalculatorInfo & { subcategory?: string })[] =
     "name": "Electricity Cost Calculator",
     "category": "Lifestyle",
     "categorySlug": "lifestyle",
-    "description": "Calculate the electricity cost of running an appliance based on wattage, usage, and rate.",
+    "description": "Calculate the electricity cost of running an appliance based on wattage, usage, and rate — and estimate your monthly electricity bill from total kWh usage.",
     "icon": "smile",
     "subcategory": "Home & Construction"
   },
@@ -2121,7 +2094,7 @@ export const calculatorManifest: (CalculatorInfo & { subcategory?: string })[] =
     "name": "Roman Numeral Converter",
     "category": "Lifestyle",
     "categorySlug": "lifestyle",
-    "description": "Convert between decimal numbers and Roman numerals.",
+    "description": "Convert any number from 1 to 3999 into Roman numerals — see the result instantly with the standard symbols explained.",
     "icon": "smile",
     "subcategory": "Fun & Entertainment"
   },
@@ -2181,10 +2154,10 @@ export const calculatorManifest: (CalculatorInfo & { subcategory?: string })[] =
   },
   {
     "slug": "shoe-size-converter",
-    "name": "Shoe Size Converter",
+    "name": "Shoe Size Calculator",
     "category": "Lifestyle",
     "categorySlug": "lifestyle",
-    "description": "Convert shoe sizes between US, UK, EU, and centimeter measurements.",
+    "description": "Convert shoe sizes between US men's, US women's, UK, EU, and Mondo/JP centimeter measurements.",
     "icon": "smile",
     "subcategory": "Fashion & Shopping"
   },
@@ -2334,10 +2307,10 @@ export const calculatorManifest: (CalculatorInfo & { subcategory?: string })[] =
   },
   {
     "slug": "deck-calculator",
-    "name": "Deck Calculator",
+    "name": "Deck Board Calculator",
     "category": "Lifestyle",
     "categorySlug": "lifestyle",
-    "description": "Calculate decking boards, joists, and screws for a deck.",
+    "description": "Work out how many deck boards, joists, and screws your deck needs — enter the length and width.",
     "icon": "smile",
     "subcategory": "Home & Construction"
   },
@@ -2378,28 +2351,11 @@ export const calculatorManifest: (CalculatorInfo & { subcategory?: string })[] =
     "subcategory": "Relationships"
   },
   {
-    "slug": "electricity-bill-calculator",
-    "name": "Electricity Bill Calculator",
-    "category": "Lifestyle",
-    "categorySlug": "lifestyle",
-    "description": "Estimate monthly electricity bill from usage.",
-    "icon": "smile",
-    "subcategory": "Home & Household"
-  },
-  {
     "slug": "car-depreciation-calculator",
     "name": "Car Depreciation Calculator",
     "category": "Other Calculators",
     "categorySlug": "other",
     "description": "Estimate your car's value over time based on purchase price, age, and depreciation rate.",
-    "icon": "layers"
-  },
-  {
-    "slug": "mpg-calculator",
-    "name": "MPG Calculator",
-    "category": "Other Calculators",
-    "categorySlug": "other",
-    "description": "Calculate your vehicle's miles per gallon fuel efficiency.",
     "icon": "layers"
   },
   {
@@ -2431,7 +2387,7 @@ export const calculatorManifest: (CalculatorInfo & { subcategory?: string })[] =
     "name": "Cooking Time Calculator",
     "category": "Other Calculators",
     "categorySlug": "other",
-    "description": "Estimate cooking times for meat based on weight and type.",
+    "description": "How long to cook meat? Enter the weight and get the exact cooking time for turkey, beef, chicken, or pork — plus the recommended rest time.",
     "icon": "layers"
   },
   {
@@ -2440,22 +2396,6 @@ export const calculatorManifest: (CalculatorInfo & { subcategory?: string })[] =
     "category": "Other Calculators",
     "categorySlug": "other",
     "description": "Convert between cups, tablespoons, teaspoons, milliliters, and more.",
-    "icon": "layers"
-  },
-  {
-    "slug": "electricity-cost-calculator",
-    "name": "Electricity Cost Calculator",
-    "category": "Other Calculators",
-    "categorySlug": "other",
-    "description": "Calculate electricity costs for appliances based on wattage and usage hours.",
-    "icon": "layers"
-  },
-  {
-    "slug": "margin-calculator",
-    "name": "Profit Margin Calculator",
-    "category": "Other Calculators",
-    "categorySlug": "other",
-    "description": "Calculate profit margin, gross profit, and net margin from revenue and costs.",
     "icon": "layers"
   },
   {
@@ -2511,7 +2451,7 @@ export const calculatorManifest: (CalculatorInfo & { subcategory?: string })[] =
     "name": "Hex to Decimal Calculator",
     "category": "Other Calculators",
     "categorySlug": "other",
-    "description": "Convert hexadecimal values to decimal. Enter hex as a decimal approximation.",
+    "description": "Convert hexadecimal values to decimal. Enter hex digits (0-9, A-F) with or without a 0x prefix.",
     "icon": "layers"
   },
   {
@@ -2559,7 +2499,7 @@ export const calculatorManifest: (CalculatorInfo & { subcategory?: string })[] =
     "name": "Moving Cost Calculator",
     "category": "Other Calculators",
     "categorySlug": "other",
-    "description": "Estimate moving costs based on distance, home size, and services needed.",
+    "description": "Estimate your moving cost from the distance, home size, and packing help you need — with a full breakdown of the price.",
     "icon": "layers"
   },
   {
@@ -2567,7 +2507,7 @@ export const calculatorManifest: (CalculatorInfo & { subcategory?: string })[] =
     "name": "Shipping Cost Calculator",
     "category": "Other Calculators",
     "categorySlug": "other",
-    "description": "Estimate shipping costs based on weight, dimensions, and distance.",
+    "description": "Estimate shipping costs from package weight and dimensions — including dimensional weight — with ground and express estimates.",
     "icon": "layers"
   },
   {
@@ -2587,27 +2527,11 @@ export const calculatorManifest: (CalculatorInfo & { subcategory?: string })[] =
     "icon": "layers"
   },
   {
-    "slug": "logarithm-calculator",
-    "name": "Logarithm Calculator",
-    "category": "Other Calculators",
-    "categorySlug": "other",
-    "description": "Calculate logarithms with any base — natural log, log base 10, or custom.",
-    "icon": "layers"
-  },
-  {
     "slug": "proportion-calculator",
     "name": "Proportion Calculator",
     "category": "Other Calculators",
     "categorySlug": "other",
     "description": "Solve proportions — find the missing value in A/B = C/D.",
-    "icon": "layers"
-  },
-  {
-    "slug": "modulo-calculator",
-    "name": "Modulo Calculator",
-    "category": "Other Calculators",
-    "categorySlug": "other",
-    "description": "Calculate the remainder of division (modulo operation).",
     "icon": "layers"
   },
   {
@@ -2647,15 +2571,7 @@ export const calculatorManifest: (CalculatorInfo & { subcategory?: string })[] =
     "name": "Weighted Average Calculator",
     "category": "Other Calculators",
     "categorySlug": "other",
-    "description": "Calculate weighted averages for grades, scores, or any weighted data.",
-    "icon": "layers"
-  },
-  {
-    "slug": "median-calculator",
-    "name": "Median Calculator",
-    "category": "Other Calculators",
-    "categorySlug": "other",
-    "description": "Find the median (middle value) of a number set.",
+    "description": "Calculate a weighted average where each value counts by its weight — for course grades, portfolios, and surveys. For a plain average of equal values, use the Average Calculator.",
     "icon": "layers"
   },
   {
@@ -2689,15 +2605,6 @@ export const calculatorManifest: (CalculatorInfo & { subcategory?: string })[] =
     "categorySlug": "other",
     "description": "Calculate word count, character count, sentences, and reading time.",
     "icon": "layers"
-  },
-  {
-    "slug": "blood-alcohol-calculator",
-    "name": "Blood Alcohol Calculator",
-    "category": "Other Calculators",
-    "categorySlug": "other",
-    "description": "Estimate blood alcohol content (BAC) based on drinks, weight, and time.",
-    "icon": "layers",
-    "subcategory": "Health & Safety"
   },
   {
     "slug": "blood-pressure-calculator",
@@ -2734,15 +2641,6 @@ export const calculatorManifest: (CalculatorInfo & { subcategory?: string })[] =
     "description": "Calculate insulation needed based on area and desired R-value.",
     "icon": "layers",
     "subcategory": "Construction & Home"
-  },
-  {
-    "slug": "currency-exchange-calculator",
-    "name": "Currency Exchange Calculator",
-    "category": "Other Calculators",
-    "categorySlug": "other",
-    "description": "Convert between currencies using a custom exchange rate.",
-    "icon": "layers",
-    "subcategory": "Finance & Shopping"
   },
   {
     "slug": "savings-goal-calculator",
@@ -2808,20 +2706,11 @@ export const calculatorManifest: (CalculatorInfo & { subcategory?: string })[] =
     "subcategory": "Automotive"
   },
   {
-    "slug": "home-affordability-calculator",
-    "name": "Home Affordability Calculator",
-    "category": "Other Calculators",
-    "categorySlug": "other",
-    "description": "Determine how much home you can afford.",
-    "icon": "layers",
-    "subcategory": "Real Estate"
-  },
-  {
     "slug": "closing-cost-calculator",
     "name": "Closing Cost Calculator",
     "category": "Other Calculators",
     "categorySlug": "other",
-    "description": "Estimate closing costs when buying a home.",
+    "description": "Estimate the closing costs on a home purchase — lender fees, title insurance, taxes, and prepaid items — from your home price and loan amount.",
     "icon": "layers",
     "subcategory": "Real Estate"
   },
@@ -2878,6 +2767,24 @@ export const calculatorManifest: (CalculatorInfo & { subcategory?: string })[] =
     "description": "Calculate screen dimensions from diagonal and aspect ratio.",
     "icon": "layers",
     "subcategory": "Technology"
+  },
+  {
+    "slug": "quit-smoking-calculator",
+    "name": "Quit Smoking Savings Calculator",
+    "category": "Other Calculators",
+    "categorySlug": "other",
+    "description": "Calculate how much money you save by quitting smoking, plus the cigarettes and packs you have not smoked since your quit day.",
+    "icon": "layers",
+    "subcategory": "Health & Safety"
+  },
+  {
+    "slug": "cost-of-alcohol-calculator",
+    "name": "Cost of Alcohol Calculator",
+    "category": "Other Calculators",
+    "categorySlug": "other",
+    "description": "Calculate how much you spend on alcohol per week, month, and year, and what the same money could grow to if it was invested instead.",
+    "icon": "layers",
+    "subcategory": "Health & Safety"
   },
   {
     "slug": "financial-calculator",

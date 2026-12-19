@@ -2,6 +2,8 @@ import { useState, useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
 import SEO from "@/components/SEO";
 import LazyGuideSections from "@/components/LazyGuideSections";
+import TrustBlock from "@/components/TrustBlock";
+import { SITE_AUTHOR, CONTENT_UPDATED_ISO, CONTENT_UPDATED_LABEL, sourcesForCalculator } from "@/data/site-trust";
 import { addRecentCalculator, uniqueCalculators } from "@/lib/calculator-utils";
 import { Calculator, ChevronRight, LayoutGrid } from "lucide-react";
 
@@ -123,13 +125,28 @@ const BmiCalculator = () => {
               <span className="opacity-50">/</span>
               <span className="text-ink font-medium">BMI Calculator</span>
             </div>
-            <div className="flex flex-wrap items-baseline justify-between gap-2 mt-1">
-              <h1 className="font-display text-[24px] font-semibold text-ink tracking-tight">BMI Calculator</h1>
-              <span className="text-[12px] text-ink-soft">Instant body mass index computation</span>
-            </div>
-            <p className="text-[14px] text-ink-soft mt-1">
-              Calculate your Body Mass Index to understand if your weight is healthy for your height.
+            <h1 className="font-display text-[24px] font-semibold text-ink tracking-tight mt-1">BMI Calculator</h1>
+            <p className="text-[12px] text-ink-soft mt-1">
+              By{" "}
+              <Link to={SITE_AUTHOR.aboutPath} className="text-link hover:underline font-medium">
+                {SITE_AUTHOR.name}
+              </Link>
+              , {SITE_AUTHOR.role} · Updated{" "}
+              <time dateTime={CONTENT_UPDATED_ISO}>{CONTENT_UPDATED_LABEL}</time>
             </p>
+            <div className="mt-2 bg-surface-lowest rounded-xl px-4 py-3 shadow-sm">
+              <p className="text-[14px] text-ink-soft">
+                <strong className="text-ink">Quick answer:</strong> BMI is your weight in
+                kilograms divided by the square of your height in meters. For adults, 18.5–24.9
+                is the healthy range, 25–29.9 is overweight, and 30 or above is obesity (CDC
+                categories).
+              </p>
+              <p className="text-[13px] mt-1.5">
+                <Link to="/blog/bmi-explained-what-number-means" className="text-link hover:underline font-medium">
+                  Read the guide: BMI Explained: What the Number Means (and What It Doesn't)
+                </Link>
+              </p>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -310,6 +327,11 @@ const BmiCalculator = () => {
 
           {/* In-depth guide (same position as in CalculatorTemplate) */}
           <LazyGuideSections slug="bmi-calculator" />
+
+          <TrustBlock
+            sources={sourcesForCalculator("bmi-calculator", "health")}
+            disclaimer="BMI is a screening measure, not a diagnosis. This calculator is an educational estimate, not medical advice."
+          />
 
           <div className="mt-8 pt-6 border-t border-surface-container">
             <h3 className="font-display text-[18px] font-semibold text-ink mb-4">More Health Tools on TheCalculator.us</h3>

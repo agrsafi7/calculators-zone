@@ -782,4 +782,27 @@ export const DELETED_REDIRECTS: Record<string, string> = {
   "work-calculator": "science",
 };
 
-export const DELETED_SLUGS: Set<string> = new Set(Object.keys(DELETED_REDIRECTS));
+// Duplicate calculator pages merged into a keeper page (SEO Step 1,
+// 19 Dec 2026). Unlike DELETED_REDIRECTS above (pruned tools that 301 to
+// their category page), each retired slug here 301s to the specific
+// calculator that now covers the same intent — see vercel.json for the
+// edge redirects; GenericCalculatorPage uses this map for client-side
+// navigation. The retired configs remain in the data files as dead code,
+// same convention as the pruned calculators above.
+export const MERGED_REDIRECTS: Record<string, string> = {
+  "home-affordability-calculator": "/finance/house-affordability-calculator",
+  "margin-calculator": "/finance/profit-margin-calculator",
+  "logarithm-calculator": "/math/log-calculator",
+  "modulo-calculator": "/math/modulus-calculator",
+  "blood-alcohol-calculator": "/health/bac-calculator",
+  "daily-water-intake-calculator": "/health/water-intake-calculator",
+  "currency-exchange-calculator": "/conversions/currency-converter",
+  "daily-calorie-needs-calculator": "/health/calorie-calculator",
+  "electricity-bill-calculator": "/lifestyle/electricity-calculator",
+  "median-calculator": "/math/mean-median-mode-calculator",
+};
+
+export const DELETED_SLUGS: Set<string> = new Set([
+  ...Object.keys(DELETED_REDIRECTS),
+  ...Object.keys(MERGED_REDIRECTS),
+]);

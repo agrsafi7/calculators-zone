@@ -127,6 +127,8 @@ const _healthCalculators: CalculatorConfig[] = [
         { label: "Weight Loss (0.5 kg/wk)", value: `${Math.round(tdee - 500)} cal/day` },
         { label: "Weight Loss (1 kg/wk)", value: `${Math.round(tdee - 1000)} cal/day` },
         { label: "Weight Gain (0.5 kg/wk)", value: `${Math.round(tdee + 500)} cal/day` },
+        { label: "BMR (calories at rest)", value: `${Math.round(bmr)} cal/day` },
+        { label: "Protein Target (30% of maintenance)", value: `${Math.round((tdee * 0.3) / 4)} g/day` },
       ];
     },
     formula: { expression: "TDEE = BMR × Activity Factor", variables: ["BMR = Mifflin-St Jeor", "Sedentary = ×1.2", "Moderate = ×1.55", "Very Active = ×1.725"] },
@@ -134,6 +136,7 @@ const _healthCalculators: CalculatorConfig[] = [
     faqs: [
       { question: "How many calories should I eat to lose weight?", answer: "A deficit of 500 calories per day typically results in about 0.5 kg (1 lb) of weight loss per week, which is considered a healthy and sustainable rate." },
       { question: "Should I eat below my BMR?", answer: "Generally, it's not recommended to eat below your BMR for extended periods as it can slow your metabolism and lead to nutrient deficiencies." },
+      { question: "What is the difference between BMR and TDEE?", answer: "BMR is the energy your body burns at complete rest. TDEE is BMR multiplied by your activity factor (1.2–1.9), giving your total daily burn including movement and exercise. The calculator shows both so you can see how much your activity adds." },
     ],
     relatedCalcs: healthRelated("calorie-calculator"),
   },
@@ -611,6 +614,7 @@ const _healthCalculators: CalculatorConfig[] = [
       { question: "What is the legal BAC limit?", answer: "In most U.S. states, the legal limit is 0.08%. However, impairment can begin at much lower levels. Never drive if you feel impaired." },
       { question: "Why does the same number of drinks affect people differently?", answer: "BAC depends on body weight, sex, and time. The formula uses a body-water factor of 0.68 for men and 0.55 for women, so a lighter person or a woman reaches a higher BAC from the same drinks. Food, medication, and tolerance also change the result." },
       { question: "How long does it take to sober up?", answer: "The body clears alcohol at roughly 0.015% BAC per hour, and nothing speeds that up — not coffee, food, or cold air. At a BAC of 0.073%, expect about 4.9 hours before reaching zero. Sleep helps you feel rested, not sober faster." },
+      { question: "What is a standard drink?", answer: "In the United States, one standard drink contains about 14 grams of pure alcohol: 12 oz of 5% beer, 5 oz of 12% wine, or 1.5 oz of 40% spirits (CDC standard drink sizes). Larger or stronger servings count as more than one standard drink." },
     ],
     relatedCalcs: healthRelated("bac-calculator"),
   },

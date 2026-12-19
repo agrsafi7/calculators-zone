@@ -6,8 +6,6 @@ const fmt0 = (n: number) => new Intl.NumberFormat("en-US", { style: "currency", 
 const batch2Rel = (exclude: string) => [
   { name: "Wind Chill", slug: "wind-chill-calculator", icon: "layers", category: "other" },
   { name: "Rainfall Calculator", slug: "rainfall-calculator", icon: "layers", category: "other" },
-  { name: "Blood Alcohol", slug: "blood-alcohol-calculator", icon: "layers", category: "other" },
-  { name: "Electricity Bill", slug: "electricity-bill-calculator", icon: "layers", category: "other" },
 ].filter(c => c.slug !== exclude);
 
 export const otherCalculatorsBatch2: CalculatorConfig[] = [

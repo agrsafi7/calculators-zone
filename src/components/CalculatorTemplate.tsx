@@ -6,6 +6,9 @@ import { addRecentCalculator, uniqueCalculators } from "@/lib/calculator-utils";
 import { DELETED_SLUGS } from "@/data/deleted-slugs";
 import { getMetaKeywords } from "@/lib/seo-keywords";
 import ScientificNotationExplanation from "@/components/calculator-explanations/ScientificNotationExplanation";
+import TrustBlock from "@/components/TrustBlock";
+import { GUIDES_BY_CALCULATOR } from "@/data/guide-by-calculator";
+import { SITE_AUTHOR, CONTENT_UPDATED_ISO, CONTENT_UPDATED_LABEL, sourcesForCalculator } from "@/data/site-trust";
 import { Calculator, ChevronRight, LayoutGrid } from "lucide-react";
 
 // recharts (~400KB) loads on demand — only when a results chart renders.
@@ -172,6 +175,27 @@ const CalculatorTemplate = ({ config }: { config: CalculatorConfig }) => {
       seen.add(c.slug);
       out.push({ name: c.name, slug: c.slug, categorySlug: live.categorySlug });
     }
+    // Housing/loan finance pages link to the mortgage calculator with a
+    // descriptive anchor (it is the flagship finance tool and was
+    // crawled-but-not-indexed in Search Console, Dec 2026).
+    const MORTGAGE_RELATED = new Set([
+      "house-affordability-calculator", "mortgage-refinance-calculator",
+      "down-payment-calculator", "property-tax-calculator",
+      "rent-vs-buy-calculator", "loan-calculator", "amortization-calculator",
+      "closing-cost-calculator", "mortgage-payoff-calculator",
+      "mortgage-amortization-schedule-calculator", "debt-to-income-ratio-calculator",
+      "auto-loan-calculator", "home-equity-loan-calculator",
+    ]);
+    if (MORTGAGE_RELATED.has(config.slug)) {
+      const existing = out.findIndex((c) => c.slug === "mortgage-calculator");
+      if (existing >= 0) out.splice(existing, 1);
+      seen.add("mortgage-calculator");
+      out.unshift({
+        name: "Mortgage Calculator — monthly PITI payment",
+        slug: "mortgage-calculator",
+        categorySlug: "finance",
+      });
+    }
     if (out.length < 5) {
       const pool = uniqueCalculators.filter(
         (u) => u.categorySlug === config.categorySlug && !seen.has(u.slug)
@@ -225,11 +249,33 @@ const CalculatorTemplate = ({ config }: { config: CalculatorConfig }) => {
               <span className="opacity-50">/</span>
               <span className="text-ink font-medium">{config.name}</span>
             </div>
-            <div className="flex flex-wrap items-baseline justify-between gap-2 mt-1">
-              <h1 className="font-display text-[24px] font-semibold text-ink tracking-tight">{config.name}</h1>
-              <span className="text-[12px] text-ink-soft">Instant {config.category.toLowerCase()} computation</span>
+            <h1 className="font-display text-[24px] font-semibold text-ink tracking-tight mt-1">{config.name}</h1>
+            {(config.categorySlug === "health" || config.categorySlug === "finance") && (
+              <p className="text-[12px] text-ink-soft mt-1">
+                By{" "}
+                <Link to={SITE_AUTHOR.aboutPath} className="text-link hover:underline font-medium">
+                  {SITE_AUTHOR.name}
+                </Link>
+                , {SITE_AUTHOR.role} · Updated{" "}
+                <time dateTime={CONTENT_UPDATED_ISO}>{CONTENT_UPDATED_LABEL}</time>
+              </p>
+            )}
+            {/* Direct-answer block: what the tool does and the formula it
+                uses, before the inputs — no templated filler. */}
+            <div className="mt-2 bg-surface-lowest rounded-xl px-4 py-3 shadow-sm">
+              <p className="text-[14px] text-ink-soft">
+                <strong className="text-ink">Quick answer:</strong> {descText}{" "}
+                It uses the formula{" "}
+                <span className="font-numeric text-ink">{config.formula.expression}</span>.
+              </p>
+              {(GUIDES_BY_CALCULATOR[`/${config.categorySlug}/${config.slug}`] ?? []).map((g) => (
+                <p key={g.slug} className="text-[13px] mt-1.5">
+                  <Link to={`/blog/${g.slug}`} className="text-link hover:underline font-medium">
+                    Read the guide: {g.title}
+                  </Link>
+                </p>
+              ))}
             </div>
-            <p className="text-[14px] text-ink-soft mt-1">{config.description}</p>
           </div>
 
           {/* Primary workspace: 7 / 5 split */}
@@ -458,6 +504,17 @@ const CalculatorTemplate = ({ config }: { config: CalculatorConfig }) => {
               </p>
             </div>
           </section>
+
+          {(config.categorySlug === "health" || config.categorySlug === "finance") && (
+            <TrustBlock
+              sources={sourcesForCalculator(config.slug, config.categorySlug)}
+              disclaimer={
+                config.categorySlug === "health"
+                  ? "This calculator is an educational estimate, not medical advice. For personal health decisions, talk to a qualified clinician."
+                  : "This calculator is an educational estimate, not financial advice. Confirm major borrowing, tax, or investment decisions with a qualified professional."
+              }
+            />
+          )}
         </div>
       </div>
     </div>

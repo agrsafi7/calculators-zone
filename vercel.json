@@ -84,6 +84,56 @@
   ],
   "redirects": [
     {
+      "source": "/other/home-affordability-calculator",
+      "destination": "/finance/house-affordability-calculator",
+      "statusCode": 301
+    },
+    {
+      "source": "/other/margin-calculator",
+      "destination": "/finance/profit-margin-calculator",
+      "statusCode": 301
+    },
+    {
+      "source": "/other/logarithm-calculator",
+      "destination": "/math/log-calculator",
+      "statusCode": 301
+    },
+    {
+      "source": "/other/modulo-calculator",
+      "destination": "/math/modulus-calculator",
+      "statusCode": 301
+    },
+    {
+      "source": "/other/blood-alcohol-calculator",
+      "destination": "/health/bac-calculator",
+      "statusCode": 301
+    },
+    {
+      "source": "/health/daily-water-intake-calculator",
+      "destination": "/health/water-intake-calculator",
+      "statusCode": 301
+    },
+    {
+      "source": "/other/currency-exchange-calculator",
+      "destination": "/conversions/currency-converter",
+      "statusCode": 301
+    },
+    {
+      "source": "/health/daily-calorie-needs-calculator",
+      "destination": "/health/calorie-calculator",
+      "statusCode": 301
+    },
+    {
+      "source": "/lifestyle/electricity-bill-calculator",
+      "destination": "/lifestyle/electricity-calculator",
+      "statusCode": 301
+    },
+    {
+      "source": "/other/median-calculator",
+      "destination": "/math/mean-median-mode-calculator",
+      "statusCode": 301
+    },
+    {
       "source": "/other/electricity-cost-calculator",
       "destination": "/lifestyle/electricity-calculator",
       "permanent": true
@@ -4025,7 +4075,7 @@
     },
     {
       "source": "/other/electricity-bill-calculator",
-      "destination": "/lifestyle/electricity-bill-calculator",
+      "destination": "/lifestyle/electricity-calculator",
       "statusCode": 301
     },
     {
