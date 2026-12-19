@@ -173,7 +173,37 @@ const HEART_RATE_SOURCES = [AHA_TARGET_HEART_RATES];
 
 // Per-calculator sources matched to the tool's actual topic. Slugs absent
 // here (and outside conversions) intentionally show no source list.
-export const CALCULATOR_SOURCES: Record<string, TrustSource[]> = {
+export 
+const USDA_FSIS_TEMPS: TrustSource = {
+  label: "USDA FSIS — Safe Minimum Internal Temperature Chart",
+  url: "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+};
+const USDA_FSIS_TURKEY: TrustSource = {
+  label: "USDA FSIS — Let's Talk Turkey: safely roasting a turkey",
+  url: "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/poultry/lets-talk-turkey-roasting",
+};
+const USDA_FSIS_CHICKEN: TrustSource = {
+  label: "USDA FSIS — Chicken from Farm to Table",
+  url: "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/poultry/chicken-farm-table",
+};
+const FUELECONOMY_MPG: TrustSource = {
+  label: "FuelEconomy.gov (DOE/EPA) — Calculating Your MPG",
+  url: "https://www.fueleconomy.gov/mpg/MPG.do?action=calcMPG",
+};
+const USPS_DIM_WEIGHT: TrustSource = {
+  label: "USPS — Mail & Shipping Services (dimensional weight)",
+  url: "https://www.usps.com/ship/mail-shipping-services.htm",
+};
+const UPS_DIM_WEIGHT: TrustSource = {
+  label: "UPS — Shipping Package Dimensions and Weight Limits",
+  url: "https://ua.ups.com/us/en/support/shipping-support/shipping-dimensions-weight",
+};
+const NIST_BINARY_PREFIXES: TrustSource = {
+  label: "NIST — Definitions of the SI units: the binary prefixes",
+  url: "https://pml.nist.gov/cuu/Units/binary.html",
+};
+
+const CALCULATOR_SOURCES: Record<string, TrustSource[]> = {
   // Finance — housing and mortgages (U.S. sources; UK/Canadian mortgage
   // pages are deliberately unmapped rather than citing the CFPB)
   "mortgage-calculator": MORTGAGE_SOURCES,
@@ -276,6 +306,11 @@ export const CALCULATOR_SOURCES: Record<string, TrustSource[]> = {
   // Science / other — explicit sources also switch on the trust block
   "half-life-calculator": [CDC_RADIATION, CDC_RADIATION_DICTIONARY, USGS_RADIOMETRIC],
   "pool-volume-calculator": [OSU_WATER_UNITS],
+  // Near-page-1 batch (19 Dec 2026): sources fetched and verified same day
+  "cooking-time-calculator": [USDA_FSIS_TEMPS, USDA_FSIS_TURKEY, USDA_FSIS_CHICKEN],
+  "gas-mileage-calculator": [FUELECONOMY_MPG],
+  "shipping-cost-calculator": [USPS_DIM_WEIGHT, UPS_DIM_WEIGHT],
+  "data-storage-converter": [NIST_BINARY_PREFIXES],
 };
 
 export const sourcesForCalculator = (

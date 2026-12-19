@@ -746,31 +746,45 @@ export const otherCalculatorsExtended: CalculatorConfig[] = [
   },
   {
     slug: "shipping-cost-calculator", name: "Shipping Cost Calculator", category: "Other Calculators", categorySlug: "other",
-    description: "Estimate shipping costs from package weight and dimensions — including dimensional weight — with ground and express estimates.",
-    metaDescription: "Free shipping cost calculator. Enter weight and dimensions to estimate ground and express shipping — including dimensional weight, the charge carriers use.",
+    description: "Estimate shipping costs from package weight and dimensions, including dimensional (DIM) weight — the charge carriers apply to large, light boxes — with ground and express estimates.",
+    metaDescription: "Free shipping cost calculator with dimensional weight: enter weight and box dimensions to estimate ground and express shipping and see your billable weight.",
+    seoTitle: "Shipping Cost Calculator — Dimensional Weight & Billable Weight",
     icon: "layers",
     inputs: [
-      { id: "weight", label: "Weight (lbs)", type: "number", defaultValue: 10, step: 0.5 },
-      { id: "length", label: "Length (in)", type: "number", defaultValue: 12 },
-      { id: "width", label: "Width (in)", type: "number", defaultValue: 10 },
-      { id: "height", label: "Height (in)", type: "number", defaultValue: 8 },
+      { id: "weight", label: "Weight (lbs)", type: "number", defaultValue: 5, step: 0.5 },
+      { id: "length", label: "Length (in)", type: "number", defaultValue: 16 },
+      { id: "width", label: "Width (in)", type: "number", defaultValue: 12 },
+      { id: "height", label: "Height (in)", type: "number", defaultValue: 10 },
+      { id: "divisor", label: "DIM Divisor", type: "select", defaultValue: 139, options: [
+        { value: 139, label: "139 — USPS & UPS Daily Rates" },
+        { value: 166, label: "166 — UPS Retail Rates" },
+      ]},
     ],
     calculate: (v) => {
-      const dimWeight = (v.length * v.width * v.height) / 139;
-      const billableWeight = Math.max(v.weight, dimWeight);
+      const divisor = v.divisor === 166 ? 166 : 139;
+      // Carriers round each dimension up to the next whole inch (USPS).
+      const volume = Math.ceil(v.length) * Math.ceil(v.width) * Math.ceil(v.height);
+      const dimWeight = volume / divisor;
+      const billableWeight = Math.ceil(Math.max(v.weight, dimWeight));
       const groundCost = billableWeight * 1.5 + 5;
       const expressCost = billableWeight * 3.5 + 15;
       return [
         { label: "Ground (est)", value: fmt(groundCost), highlight: true },
         { label: "Express (est)", value: fmt(expressCost) },
-        { label: "Billable Weight", value: billableWeight.toFixed(1) + " lbs" },
-        { label: "Dimensional Weight", value: dimWeight.toFixed(1) + " lbs" },
+        { label: "Billable Weight", value: billableWeight + " lbs (rounded up)" },
+        { label: "Dimensional Weight", value: dimWeight.toFixed(2) + " lbs" },
+        { label: "Package Volume", value: volume.toLocaleString() + " in³ (" + (volume / 1728).toFixed(2) + " ft³)" },
       ];
     },
-    formula: { expression: "Dim Weight = L×W×H ÷ 139", variables: ["Billable = max(Actual, Dimensional)", "Rates are estimates"] },
-    howToUse: "Enter your package weight and its length, width, and height. The calculator works out the dimensional weight, picks the higher of actual and dimensional weight as the billable weight, and estimates ground and express shipping costs.",
-    faqs: [{ question: "What is dimensional weight?", answer: "Carriers charge by whichever is greater: actual weight or space the package takes up." }, { question: "Why does a light box sometimes cost more than a heavy one?", answer: "Carriers charge the greater of actual and dimensional weight. A 5 lb box measuring 24 x 18 x 18 inches has a dimensional weight of 55.9 lb, so it bills at 55.9 lb." }, { question: "Are these real carrier prices?", answer: "No. The calculator uses flat illustrative rates — ground $1.50/lb + $5, express $3.50/lb + $15. Real prices depend on the carrier, destination, and service; always get a live quote before shipping." }],
-    relatedCalcs: otherRel("shipping-cost-calculator"),
+    formula: { expression: "Dim Weight = L×W×H ÷ Divisor", variables: ["Divisor 139 (USPS, UPS Daily) or 166 (UPS Retail)", "Billable = greater of actual and dimensional weight, rounded up to the next lb", "Cost rates are illustrative estimates"] },
+    howToUse: "Weigh your package and measure its length, width, and height in inches (fractions round up). Pick the DIM divisor for your carrier rate, and the calculator shows the dimensional weight, the billable weight carriers will charge for, and estimated ground and express costs.",
+    faqs: [{ question: "What is dimensional weight?", answer: "Dimensional (DIM) weight prices the space a package takes up: length × width × height ÷ divisor. Carriers charge whichever is greater, actual weight or DIM weight. USPS applies DIM weight to packages over 1 cubic foot (1,728 cubic inches) and divides by 139; UPS uses 139 for Daily Rates and 166 for Retail Rates." }, { question: "How is billable weight rounded?", answer: "Dimensions round up to the next whole inch and the billable weight rounds up to the next whole pound. USPS's own example: a 16 × 12 × 10 inch box weighing 5 lb has a DIM weight of 1,920 ÷ 139 = 13.81 lb, so it bills at 14 lb." }, { question: "Why does a light box sometimes cost more than a heavy one?", answer: "Because space costs money in a truck or plane. A 5 lb box measuring 24 × 18 × 18 inches has a dimensional weight of 7,776 ÷ 139 = 55.9 lb, so it bills at 56 lb — more than ten times its actual weight. A smaller box is the cheapest fix." }, { question: "Are these real carrier prices?", answer: "No. The cost figures use flat illustrative rates — ground $1.50/lb + $5, express $3.50/lb + $15 — so you can compare box sizes. The DIM and billable weights follow carrier rules, but real prices depend on carrier, destination zone, and service; always get a live quote before shipping." }],
+    relatedCalcs: [
+      { name: "Discount Calculator", slug: "discount-calculator", icon: "layers", category: "other" },
+      { name: "Profit Margin Calculator", slug: "profit-margin-calculator", icon: "layers", category: "finance" },
+      { name: "Weight Converter", slug: "weight-converter", icon: "layers", category: "conversions" },
+      { name: "Length Converter", slug: "length-converter", icon: "layers", category: "conversions" },
+    ],
   },
   {
     slug: "gold-price-calculator", name: "Gold Price Calculator", category: "Other Calculators", categorySlug: "other",

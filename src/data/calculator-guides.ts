@@ -806,6 +806,24 @@ export const calculatorGuides: Record<string, GuideSection[]> = {
         "Track your real-world MPG here rather than trusting the window sticker: short trips, winter fuel blends, and city traffic routinely cut EPA figures by 10–20%.",
       ],
     },
+    {
+      heading: "Worked example",
+      paragraphs: [
+        "FuelEconomy.gov's fill-up example: odometer **32,645.1** at a full tank, then **33,001.3** at the next fill, with **13.5 gallons** added. Distance is 356.2 miles, so MPG = 356.2 ÷ 13.5 = **26.4 MPG**. At $3.50/gallon that is 3.50 ÷ 26.4 = **13.3¢ per mile**, and 12,000 miles a year would burn about 455 gallons, roughly **$1,591**.",
+      ],
+      table: {
+        caption: "MPG, cost per mile, and annual fuel cost at $3.50/gallon, 12,000 miles/year",
+        headers: ["MPG", "km/L", "L/100km", "Cost per mile", "Annual fuel cost"],
+        rows: [
+          ["20", "8.5", "11.8", "17.5¢", "$2,100"],
+          ["25", "10.6", "9.4", "14.0¢", "$1,680"],
+          ["30", "12.8", "7.8", "11.7¢", "$1,400"],
+          ["35", "14.9", "6.7", "10.0¢", "$1,200"],
+          ["40", "17.0", "5.9", "8.8¢", "$1,050"],
+          ["50", "21.3", "4.7", "7.0¢", "$840"],
+        ],
+      },
+    },
   ],
 
   "road-trip-calculator": [
@@ -943,6 +961,26 @@ export const calculatorGuides: Record<string, GuideSection[]> = {
       paragraphs: [
         "Astronomy (a light-year ≈ 9.46 × 10¹⁵ meters), chemistry (Avogadro's number 6.022 × 10²³), computing (a terabyte = 10¹² bytes), and finance (national debts in the 10¹²s). Any time a number has more digits than you can comfortably read, scientific notation is the right tool.",
       ],
+    },
+    {
+      heading: "Worked example",
+      paragraphs: [
+        "Convert **9,460,000,000,000,000** (about a light-year in metres): move the decimal point left until one digit sits before it — **9.46** — and count the moves: 15. So it is **9.46 × 10¹⁵**, E notation **9.4600E15**, engineering notation **9.4600 × 10¹⁵** (15 is already a multiple of 3).",
+        "Multiply **(6.022 × 10²³) × (1.6 × 10¹⁹)**: coefficients 6.022 × 1.6 = 9.6352, exponents 23 + 19 = 42, giving **9.6352 × 10⁴²**. Divide instead and the exponents subtract: 23 − 19 = 4, so (6.022 × 10²³) ÷ (1.6 × 10¹⁹) = **3.7637 × 10⁴**.",
+      ],
+      table: {
+        caption: "Powers of ten and SI prefixes",
+        headers: ["Power", "Prefix", "Example"],
+        rows: [
+          ["10³", "kilo (k)", "1 km = 1,000 m"],
+          ["10⁶", "mega (M)", "1 MW = 1,000,000 W"],
+          ["10⁹", "giga (G)", "1 GB = 1,000,000,000 bytes (decimal)"],
+          ["10¹²", "tera (T)", "1 TB = 10¹² bytes (decimal)"],
+          ["10⁻³", "milli (m)", "1 mm = 0.001 m"],
+          ["10⁻⁶", "micro (µ)", "1 µm = 0.000001 m"],
+          ["10⁻⁹", "nano (n)", "1 nm = 0.000000001 m"],
+        ],
+      },
     },
   ],
 
@@ -5509,6 +5547,23 @@ export const calculatorGuides: Record<string, GuideSection[]> = {
         "Leave headroom: drives slow down and wear faster when nearly full, and operating systems need free space for updates and temporary files. A drive that is 80% full is effectively full — plan your next size up from what the arithmetic says.",
       ],
     },
+    {
+      heading: "Binary vs decimal units at a glance",
+      paragraphs: [
+        "NIST gives the binary prefixes their own names — kibi (Ki), mebi (Mi), gibi (Gi), tebi (Ti) — precisely so the two systems stop colliding: **1 GiB = 1,073,741,824 bytes** while **1 GB = 1,000,000,000 bytes**. Drive makers use the decimal GB; your operating system reports GiB-sized steps but labels them GB, which is the whole 931 GB mystery.",
+      ],
+      table: {
+        caption: "Binary (1024) vs decimal (1000) storage units",
+        headers: ["Unit", "Binary (this converter)", "Decimal (SI)"],
+        rows: [
+          ["KB / KiB", "1,024 bytes", "1,000 bytes"],
+          ["MB / MiB", "1,048,576 bytes", "1,000,000 bytes"],
+          ["GB / GiB", "1,073,741,824 bytes", "1,000,000,000 bytes"],
+          ["TB / TiB", "1,099,511,627,776 bytes", "1,000,000,000,000 bytes"],
+          ["PB / PiB", "1,125,899,906,842,624 bytes", "1,000,000,000,000,000 bytes"],
+        ],
+      },
+    },
   ],
 
   "fuel-consumption-converter": [
@@ -6033,6 +6088,23 @@ export const calculatorGuides: Record<string, GuideSection[]> = {
         "The same averaging idea extends: the centre of a triangle is the average of its three vertices, and the centre of any set of points is the average of their coordinates. That average point is the centroid, and it is the same calculation with more terms.",
         "In three dimensions, just average the z-coordinates too. The formula stays the same shape no matter how many dimensions you add — the midpoint is always the coordinate-wise average.",
       ],
+    },
+    {
+      heading: "Midpoint examples",
+      paragraphs: [
+        "Negative coordinates and fractions work exactly the same way — average each pair, keeping the signs.",
+      ],
+      table: {
+        caption: "Midpoints of common point pairs",
+        headers: ["Point A", "Point B", "Midpoint"],
+        rows: [
+          ["(2, 3)", "(8, 7)", "(5, 5)"],
+          ["(0, 0)", "(10, 6)", "(5, 3)"],
+          ["(-4, 2)", "(6, -8)", "(1, -3)"],
+          ["(1, 1)", "(2, 2)", "(1.5, 1.5)"],
+          ["(-3, -5)", "(-9, 7)", "(-6, 1)"],
+        ],
+      },
     },
   ],
 
@@ -7291,26 +7363,53 @@ export const calculatorGuides: Record<string, GuideSection[]> = {
 
   "cooking-time-calculator": [
     {
-      heading: "How is cooking time calculated?",
+      heading: "How long to cook meat: minutes per pound",
       paragraphs: [
-        "Roasting time for meat is estimated from its weight: **total cooking time = weight in pounds × minutes per pound**. The minutes-per-pound figure depends on the meat and the oven temperature, so this calculator asks you to enter it — common values are listed in the FAQ below, and the tool also converts your oven temperature between Fahrenheit and Celsius.",
-        "The calculator also suggests a **rest time** after cooking: at least 10 minutes, or about 3 minutes per pound of meat, whichever is longer. Resting lets the juices redistribute through the meat instead of running out when it is cut, and the internal temperature keeps rising a few degrees while it rests.",
-        "One honest limitation: the **oven temperature you enter is shown for reference only** — it does not change the cooking time. The time comes entirely from weight × minutes per pound, so if you roast hotter or cooler than the standard for that minutes-per-pound figure, the estimate will be off. Always check the internal temperature with a meat thermometer rather than trusting time alone.",
+        "Roasting time is mostly **weight × minutes per pound**, but the rate depends on the meat and the oven temperature. The presets in this calculator come from USDA FSIS roasting guidance: a whole unstuffed turkey at 325°F takes about **15 min/lb** (FSIS gives 3–3¾ hours for 12–14 lb), a bone-in beef rib roast **23–25 min/lb** at 325°F, a whole chicken about **20 min/lb** at 350°F, and a fresh ham leg **22–26 min/lb** at 325°F. Choose Custom to use your own rate.",
+        "Treat every time as an estimate for planning when to start. Ovens run hot or cold, birds and roasts vary in shape, and a stuffed turkey takes longer than an unstuffed one of the same weight. The thermometer, not the clock, decides when meat is done.",
       ],
+      table: {
+        caption: "USDA FSIS roasting times (approximate)",
+        headers: ["Meat", "Oven", "Time"],
+        rows: [
+          ["Turkey, whole unstuffed, 8–12 lb", "325°F", "2¾–3 hours"],
+          ["Turkey, whole unstuffed, 12–14 lb", "325°F", "3–3¾ hours"],
+          ["Turkey, whole unstuffed, 14–18 lb", "325°F", "3¾–4¼ hours"],
+          ["Turkey, whole unstuffed, 20–24 lb", "325°F", "4½–5 hours"],
+          ["Chicken, whole broiler-fryer, 3–4 lb", "350°F", "1¼–1½ hours"],
+          ["Chicken, whole roasting hen, 5–7 lb", "350°F", "2–2¼ hours"],
+          ["Beef rib roast, bone-in, 4–6 lb", "325°F", "23–25 min/lb"],
+          ["Beef round/rump roast, 2½–4 lb", "325°F", "30–35 min/lb"],
+          ["Fresh ham leg, bone-in, 12–16 lb", "325°F", "22–26 min/lb"],
+          ["Smoked ham, cooked, whole bone-in, 10–14 lb", "325°F", "15–18 min/lb"],
+        ],
+      },
     },
     {
       heading: "Worked example",
       paragraphs: [
-        "Roast a **12 lb turkey at 14 minutes per pound** in a **325°F** oven. Total time = 12 × 14 = **168 minutes**, or **2 hours 48 minutes**. The recommended rest is 12 × 3 = **36 minutes** (well above the 10-minute minimum), and 325°F converts to **163°C**.",
-        "A smaller example: a **5 lb chicken at 20 minutes per pound** needs 5 × 20 = **100 minutes (1 hour 40 minutes)** with a 15-minute rest. Both examples assume the bird goes into a fully preheated oven at the temperature the minutes-per-pound figure was written for.",
+        "A **12 lb turkey**, unstuffed, at 325°F: 12 × 15 min/lb = **180 minutes = 3 hours**. FSIS gives 3–3¾ hours for that size, so start checking the temperature at 3 hours and keep roasting until the thickest part of the breast and the innermost thigh reach **165°F**. Then let the bird stand **20 minutes** before carving.",
+        "A **5 lb bone-in beef rib roast** at 325°F: 5 × 24 min/lb = **120 minutes = 2 hours** to reach **145°F** in the centre, followed by at least **3 minutes** of rest (10–20 minutes is better for a roast).",
       ],
     },
     {
-      heading: "Minutes per pound for common meats",
+      heading: "Safe internal temperatures (USDA FSIS)",
       paragraphs: [
-        "As a guide: **turkey 13–15 min/lb at 325°F**, **beef roast 20–25 min/lb at 350°F** (medium), **pork loin 20–25 min/lb at 350°F**, and **chicken 20 min/lb at 350°F**. These are starting points — bone-in cuts, stuffed birds, and crowded ovens all take longer.",
-        "The only reliable test of doneness is temperature: poultry is safe at 165°F (74°C) in the thickest part, beef and pork steaks and roasts at 145°F (63°C) plus a rest. Because ovens vary and thermometers are cheap, use this calculator to plan the schedule and the thermometer to decide when dinner is ready.",
+        "Colour is not a safety test — a meat thermometer is. These are the USDA FSIS safe minimum internal temperatures; the sources are linked at the foot of this page.",
       ],
+      table: {
+        caption: "USDA FSIS safe minimum internal temperatures",
+        headers: ["Food", "Minimum temperature", "Rest"],
+        rows: [
+          ["Beef, pork, veal, lamb steaks, chops, roasts", "145°F (62.8°C)", "At least 3 minutes"],
+          ["Ground meats", "160°F (71.1°C)", "—"],
+          ["All poultry (whole, parts, ground, stuffing)", "165°F (73.9°C)", "—"],
+          ["Ham, fresh or smoked (uncooked)", "145°F (62.8°C)", "At least 3 minutes"],
+          ["Fully cooked ham, to reheat", "140°F (USDA-inspected) / 165°F (others)", "—"],
+          ["Fish and shellfish", "145°F (62.8°C)", "—"],
+          ["Leftovers and casseroles", "165°F (73.9°C)", "—"],
+        ],
+      },
     },
   ],
 
@@ -8079,26 +8178,33 @@ export const calculatorGuides: Record<string, GuideSection[]> = {
 
   "shipping-cost-calculator": [
     {
-      heading: "How is shipping cost estimated?",
+      heading: "Dimensional weight: why box size sets the price",
       paragraphs: [
-        "Carriers charge by **billable weight — the greater of the actual weight and the dimensional weight**. Dimensional weight is length × width × height ÷ 139, the standard divisor for US domestic parcels, and it prices the space a box takes up rather than what it weighs.",
-        "This calculator prices the billable weight at flat illustrative rates: **ground at $1.50 per pound plus $5, and express at $3.50 per pound plus $15**. The estimate uses weight and dimensions only — it is not a live carrier quote, and real rates vary by carrier, destination, and service.",
-        "Dimensional weight is why a large, light box can cost more to ship than a small, heavy one: the carrier is selling space in the truck, and a bulky parcel takes the space of several small ones.",
+        "Carriers charge for space as well as weight. **Dimensional (DIM) weight = length × width × height ÷ divisor**, and you pay for whichever is greater: the actual weight or the DIM weight. USPS applies DIM weight to packages over 1 cubic foot (1,728 cubic inches) and divides by **139**; UPS uses **139 for Daily Rates** and **166 for Retail Rates**. Dimensions round up to the next whole inch, and the billable weight rounds up to the next whole pound.",
+        "That is why a smaller box is often the cheapest shipping upgrade: every inch you trim cuts the DIM weight, while the actual weight stays the same.",
       ],
+      table: {
+        caption: "DIM weight examples (divisor 139, 5 lb actual weight)",
+        headers: ["Box (in)", "Volume", "DIM weight", "Bills at"],
+        rows: [
+          ["12 × 10 × 8", "960 in³", "6.91 lb", "7 lb"],
+          ["16 × 12 × 10", "1,920 in³", "13.81 lb", "14 lb"],
+          ["18 × 14 × 12", "3,024 in³", "21.76 lb", "22 lb"],
+          ["24 × 18 × 18", "7,776 in³", "55.94 lb", "56 lb"],
+        ],
+      },
     },
     {
       heading: "Worked example",
       paragraphs: [
-        "Ship a **5 lb box measuring 24 × 18 × 18 inches**. Its dimensional weight is 24 × 18 × 18 ÷ 139 = 7,776 ÷ 139 = **55.9 lb** — far above its actual weight, so the billable weight is 55.9 lb.",
-        "Ground shipping is 55.9 × $1.50 + $5 = **$88.91**, and express is 55.9 × $3.50 + $15 = **$210.80**. By contrast, a dense 10 lb box measuring 12 × 10 × 8 inches has a dimensional weight of only 6.9 lb, so it bills at its actual 10 lb: ground **$20.00**, express **$50.00**.",
+        "USPS's own example: a **16 × 12 × 10 inch** box weighing **5 lb**. Volume is 1,920 cubic inches, so DIM weight is 1,920 ÷ 139 = **13.81 lb**, and the package bills at **14 lb** — nearly three times its actual weight. At this calculator's illustrative rates that is ground 14 × $1.50 + $5 = **$26.00** and express 14 × $3.50 + $15 = **$64.00**. The same item in a 12 × 10 × 8 box bills at 7 lb: ground **$15.50**.",
+        "The ground and express figures use flat illustrative rates so you can compare packaging choices. Real prices depend on the carrier, destination zone, and service — use the billable weight here, then get a live quote.",
       ],
     },
     {
-      heading: "How can you lower shipping costs?",
+      heading: "Cutting the billable weight",
       paragraphs: [
-        "**Use the smallest box that fits.** Dimensional weight is based on the box, not the contents, so every spare inch of packaging costs money. A box 2 inches smaller in each direction can cut the dimensional weight by a quarter or more.",
-        "**Pack light but safe.** Lightweight void fill protects the contents without adding billable pounds — but remember that if dimensional weight already exceeds actual weight, shaving ounces off the contents changes nothing. Shrinking the box is what pays.",
-        "Always compare the estimate with a **real carrier quote** before committing. This calculator's flat rates are a planning aid; the carrier's actual price depends on the destination zone, fuel surcharges, and the service level you choose.",
+        "Use the smallest box that protects the item, fill voids with light material rather than a bigger box, and measure after packing — bulging sides count, because carriers measure the longest point on each side. If DIM weight is only slightly above actual weight, trimming an inch off one side can drop the billable weight by a pound or more.",
       ],
     },
   ],

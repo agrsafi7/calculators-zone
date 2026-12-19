@@ -270,7 +270,7 @@ for (const u of uniqueCalculators) {
       ];
   entries.push({
     path,
-    title: `${override?.title ?? cfg?.name ?? u.name} | TheCalculator.us`,
+    title: `${override?.title ?? cfg?.seoTitle ?? cfg?.name ?? u.name} | TheCalculator.us`,
     description: override?.description ?? cfg?.metaDescription ?? u.description,
     // Cap 12 (was 6): the FAQPage schema must list the same questions the page
     // visibly shows. The five science-template pages carry 8–9 visible FAQs
@@ -301,7 +301,7 @@ for (const cat of categories) {
   const seo = categorySEOData[cat.slug];
   entries.push({
     path: `/category/${cat.slug}`,
-    title: `${cat.name} Calculators | TheCalculator.us`,
+    title: `${cat.name.endsWith("Calculators") ? cat.name : `${cat.name} Calculators`} | TheCalculator.us`,
     description: seo?.contentIntro
       ? seo.contentIntro.split(". ")[0] + "."
       : `Free ${cat.name.toLowerCase()} calculators. ${cat.description}`,

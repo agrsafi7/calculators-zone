@@ -354,30 +354,57 @@ export const otherCalculators: CalculatorConfig[] = [
     name: "Cooking Time Calculator",
     category: "Other Calculators",
     categorySlug: "other",
-    description: "How long to cook meat? Enter the weight and get the exact cooking time for turkey, beef, chicken, or pork — plus the recommended rest time.",
-    metaDescription: "How long to cook meat? Enter the weight and get the exact cooking time in hours and minutes — turkey, beef, chicken, or pork — plus rest time.",
+    description: "How long to cook turkey, beef, chicken or pork? Pick the meat, enter the weight, and get the cooking time in hours and minutes — plus rest time and the USDA safe internal temperature.",
+    metaDescription: "How long to cook turkey, beef, chicken or pork? Enter the weight for cooking time in hours and minutes, rest time, and USDA safe internal temperatures.",
+    seoTitle: "Cooking Time Calculator — Turkey, Beef, Chicken & Pork by Weight",
     icon: "layers",
     inputs: [
-      { id: "weight", label: "Weight (lbs)", type: "number", defaultValue: 5, step: 0.5 },
-      { id: "minPerLb", label: "Minutes per Pound", type: "number", defaultValue: 20 },
-      { id: "temp", label: "Oven Temperature (°F)", type: "number", defaultValue: 350 },
+      { id: "meat", label: "Meat", type: "select", defaultValue: 1, options: [
+        { value: 1, label: "Turkey, whole unstuffed (325°F)" },
+        { value: 2, label: "Beef rib roast, bone-in (325°F)" },
+        { value: 3, label: "Chicken, whole (350°F)" },
+        { value: 4, label: "Fresh ham leg, bone-in (325°F)" },
+        { value: 5, label: "Smoked ham, cooked, reheating (325°F)" },
+        { value: 0, label: "Custom minutes per pound" },
+      ]},
+      { id: "weight", label: "Weight (lbs)", type: "number", defaultValue: 12, step: 0.5 },
+      { id: "minPerLb", label: "Minutes per Pound (custom only)", type: "number", defaultValue: 15 },
+      { id: "temp", label: "Oven Temperature (°F)", type: "number", defaultValue: 325 },
     ],
     calculate: (v) => {
-      const totalMinutes = v.weight * v.minPerLb;
+      // Minutes-per-pound presets from USDA FSIS roasting guidance (see
+      // sources below): turkey unstuffed ~15, beef rib roast bone-in
+      // 23-25, whole chicken ~20, fresh ham leg 22-26, cooked smoked
+      // ham 15-18. Custom uses the entered rate.
+      const presets: Record<number, { minPerLb: number; safeTemp: string; rest: string }> = {
+        1: { minPerLb: 15, safeTemp: "165°F (73.9°C)", rest: "Stand 20 min before carving" },
+        2: { minPerLb: 24, safeTemp: "145°F (62.8°C) + 3 min rest", rest: "Rest at least 3 min (10-20 min for a roast)" },
+        3: { minPerLb: 20, safeTemp: "165°F (73.9°C)", rest: "Stand 10 min before carving" },
+        4: { minPerLb: 24, safeTemp: "145°F (62.8°C) + 3 min rest", rest: "Rest at least 3 min (10-20 min for a leg)" },
+        5: { minPerLb: 16, safeTemp: "140°F if USDA-inspected, else 165°F", rest: "Stand 10 min before carving" },
+      };
+      const preset = presets[Math.round(v.meat)];
+      const rate = preset ? preset.minPerLb : v.minPerLb;
+      const totalMinutes = v.weight * rate;
       const hours = Math.floor(totalMinutes / 60);
       const mins = Math.round(totalMinutes % 60);
-      const restTime = Math.max(10, Math.round(v.weight * 3));
       return [
         { label: "Total Cooking Time", value: `${hours}h ${mins}m`, highlight: true },
-        { label: "Total Minutes", value: totalMinutes.toFixed(0) + " min" },
-        { label: "Recommended Rest Time", value: restTime + " min" },
+        { label: "Total Minutes", value: totalMinutes.toFixed(0) + " min (" + rate + " min/lb)" },
+        { label: "Safe Internal Temperature", value: preset ? preset.safeTemp : "Check USDA chart below" },
+        { label: "Rest / Stand Time", value: preset ? preset.rest : "At least 10 min" },
         { label: "Oven Temp", value: v.temp + "°F / " + Math.round((v.temp - 32) * 5 / 9) + "°C" },
       ];
     },
-    formula: { expression: "Time = Weight × Minutes per Pound", variables: ["Weight in pounds", "Min/lb varies by meat type"] },
-    howToUse: "Enter the meat weight in pounds and the minutes per pound for your meat — turkey 13–15 min/lb at 325°F, beef roast 20–25 min/lb at 350°F, chicken 20 min/lb at 350°F — and the calculator gives you the total cooking time in hours and minutes plus the recommended rest time.",
-    faqs: [{ question: "Common min/lb values?", answer: "Turkey: 13-15 at 325°F. Beef roast: 20-25 at 350°F. Chicken: 20 at 350°F." }, { question: "How long should meat rest after cooking?", answer: "At least 10 minutes, or about 3 minutes per pound — whichever is longer. A 12 lb turkey rests for 36 minutes. Resting lets juices redistribute, and the internal temperature keeps rising a few degrees while it rests." }, { question: "Does the oven temperature change the cooking time?", answer: "No. The time comes only from weight × minutes per pound; the temperature you enter is shown in °F and °C for reference. Always check doneness with a meat thermometer rather than trusting time alone." }],
-    relatedCalcs: otherRelated("cooking-time-calculator"),
+    formula: { expression: "Time = Weight × Minutes per Pound", variables: ["Weight in pounds", "Min/lb preset per meat from USDA FSIS roasting guidance", "Custom rate used only for the custom option"] },
+    howToUse: "Pick the meat, enter its weight in pounds, and read the cooking time, rest time, and safe internal temperature. Presets use USDA FSIS roasting guidance — turkey unstuffed about 15 min/lb at 325°F, beef rib roast 23–25 min/lb, whole chicken about 20 min/lb at 350°F. Choose Custom to use your own minutes-per-pound rate. Times are approximate: always confirm doneness with a meat thermometer.",
+    faqs: [{ question: "How long do I cook a 12 lb turkey?", answer: "About 3 hours unstuffed at 325°F (12 × 15 min/lb = 180 minutes). USDA FSIS gives 3 to 3¾ hours for a 12–14 lb unstuffed turkey, so start checking the temperature at 3 hours and cook until the thickest part reaches 165°F. Let it stand 20 minutes before carving." }, { question: "What internal temperature is safe for turkey and chicken?", answer: "165°F (73.9°C) for all poultry — whole bird, parts, and ground — measured in the thickest part. Beef, pork, veal and lamb steaks, chops and roasts are safe at 145°F (62.8°C) with at least 3 minutes of rest; ground meats need 160°F. These are the USDA FSIS safe minimum temperatures in the chart below." }, { question: "How long should meat rest after cooking?", answer: "USDA FSIS requires at least 3 minutes of rest for beef and pork roasts (10–20 minutes is better for a large roast so juices redistribute). For turkey, FSIS recommends letting the bird stand 20 minutes before carving for quality." }, { question: "How much longer does a stuffed or frozen turkey take?", answer: "A stuffed turkey takes longer: FSIS gives 3½–4 hours for a stuffed 12–14 lb bird versus 3–3¾ hours unstuffed, and the stuffing itself must reach 165°F. Cooking from frozen takes at least 50% longer than a fully thawed turkey." }, { question: "Does the oven temperature change the cooking time?", answer: "The presets assume the oven temperature shown for each meat (325°F for turkey, beef and ham; 350°F for chicken). A hotter or cooler oven changes the real time, which is why the thermometer reading — not the clock — decides when meat is done." }],
+    relatedCalcs: [
+      { name: "Recipe Scaler Calculator", slug: "recipe-scaler-calculator", icon: "layers", category: "other" },
+      { name: "Cooking Unit Converter", slug: "unit-conversion-cooking", icon: "layers", category: "other" },
+      { name: "Calorie Per Serving Calculator", slug: "calorie-per-serving-calculator", icon: "layers", category: "other" },
+      { name: "Calorie Calculator", slug: "calorie-calculator", icon: "layers", category: "health" },
+    ],
   },
   {
     slug: "calorie-per-serving-calculator",

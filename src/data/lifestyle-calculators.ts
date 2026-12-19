@@ -77,7 +77,12 @@ const _lifestyleCalculators: CalculatorConfig[] = [
     formula: { expression: "Months = (Current Year − Birth Year) × 12 + month diff", variables: ["Simple month counting"] },
     howToUse: "Enter birth year and month to get your age in months.",
     faqs: [{ question: "Why count age in months?", answer: "For infants and toddlers, age in months is more precise than years for tracking development." }],
-    relatedCalcs: lifeRelated("age-in-months-calculator"),
+    relatedCalcs: [
+      { name: "Trip Cost Calculator", slug: "trip-cost-calculator", icon: "smile", category: "lifestyle" },
+      { name: "Fuel Cost Calculator", slug: "fuel-cost-calculator", icon: "smile", category: "other" },
+      { name: "Fuel Consumption Converter", slug: "fuel-consumption-converter", icon: "smile", category: "conversions" },
+      { name: "Road Trip Calculator", slug: "road-trip-calculator", icon: "smile", category: "other" },
+    ],
   },
   {
     slug: "sleep-calculator", name: "Sleep Calculator", category: "Lifestyle", categorySlug: "lifestyle",
@@ -318,29 +323,34 @@ const _lifestyleCalculators: CalculatorConfig[] = [
   },
   {
     slug: "gas-mileage-calculator", name: "MPG Calculator", category: "Lifestyle", categorySlug: "lifestyle",
-    description: "Calculate your car's MPG (miles per gallon) and gas mileage from distance driven and fuel used — plus cost per mile and total fuel cost.",
-    metaDescription: "Free MPG calculator. Find your miles per gallon from distance and fuel used, plus cost per mile and total fuel cost.",
+    description: "Calculate your car's gas mileage in MPG (miles per gallon) from distance driven and fuel used — plus cost per mile, annual fuel cost, and km/L and L/100km conversions.",
+    metaDescription: "Free MPG calculator: miles per gallon from distance and fuel used, plus cost per mile, annual fuel cost, and km/L and L/100km conversions.",
+    seoTitle: "MPG Calculator — Gas Mileage, Cost per Mile & Annual Fuel Cost",
     icon: "smile",
     inputs: [
       { id: "distance", label: "Distance Driven (miles)", type: "number", defaultValue: 300, step: 0.1 },
       { id: "fuel", label: "Fuel Used (gallons)", type: "number", defaultValue: 10, step: 0.1 },
       { id: "fuelPrice", label: "Fuel Price ($/gal)", type: "number", defaultValue: 3.5, step: 0.01 },
+      { id: "annualMiles", label: "Miles Driven per Year", type: "number", defaultValue: 12000, step: 100 },
     ],
     calculate: (v) => {
       if (v.fuel === 0) return [{ label: "Error", value: "Fuel cannot be zero" }];
       const mpg = v.distance / v.fuel;
       const costPerMile = (v.fuel * v.fuelPrice) / v.distance;
       const kml = mpg * 0.425144;
+      const annualGallons = mpg > 0 ? v.annualMiles / mpg : 0;
       return [
         { label: "Fuel Economy", value: `${mpg.toFixed(1)} MPG`, highlight: true },
         { label: "km/L", value: kml.toFixed(1) },
-        { label: "Cost per Mile", value: `$${costPerMile.toFixed(2)}` },
-        { label: "Total Fuel Cost", value: `$${(v.fuel * v.fuelPrice).toFixed(2)}` },
+        { label: "L/100km", value: kml > 0 ? (100 / kml).toFixed(1) : "—" },
+        { label: "Cost per Mile", value: `$${costPerMile.toFixed(3)}` },
+        { label: "Fuel Cost for This Distance", value: `$${(v.fuel * v.fuelPrice).toFixed(2)}` },
+        { label: "Annual Fuel Cost", value: `$${(annualGallons * v.fuelPrice).toLocaleString(undefined, { maximumFractionDigits: 0 })} (${annualGallons.toFixed(0)} gal/yr)` },
       ];
     },
-    formula: { expression: "MPG = Distance / Fuel", variables: ["Miles per gallon", "Cost = Fuel × Price"] },
-    howToUse: "Enter the distance you drove and the fuel you used. The calculator shows your MPG, the cost per mile, and the total fuel cost — and converts MPG to km/L.",
-    faqs: [{ question: "What is good MPG?", answer: "For gasoline cars: 25+ MPG city, 30+ highway is good. Hybrids can achieve 40-60+ MPG." }, { question: "How do I calculate MPG?", answer: "Divide the miles driven by the gallons used: MPG = distance ÷ fuel. For example, 300 miles on 10 gallons = 30 MPG." }, { question: "How do I convert MPG to km/L?", answer: "Multiply MPG by 0.425 to get km/L. For example, 30 MPG is about 12.8 km/L." }],
+    formula: { expression: "MPG = Distance ÷ Fuel", variables: ["Miles per gallon (US gallon)", "Cost per mile = fuel price ÷ MPG", "Annual cost = miles per year ÷ MPG × fuel price"] },
+    howToUse: "Fill your tank completely and note the odometer. Drive as usual, then fill completely again: the gallons added are the fuel used, and the odometer difference is the distance. Enter both, plus your fuel price, to get MPG, cost per mile, and what a year of driving costs at that mileage.",
+    faqs: [{ question: "How do I calculate MPG accurately?", answer: "Use the fill-up method FuelEconomy.gov recommends: fill the tank completely and record the odometer, drive, then fill completely again and record the gallons added and new odometer reading. MPG = miles driven ÷ gallons added. Their example: 356.2 miles on 13.5 gallons = 26.4 MPG. One tank can mislead, so average over several fill-ups." }, { question: "What is good MPG?", answer: "For gasoline cars, around 25 MPG in city driving and 30+ MPG on the highway is good; hybrids commonly achieve 40–60+ MPG. What matters for your wallet is cost per mile: at $3.50/gallon, 25 MPG costs 14.0¢/mile while 35 MPG costs 10.0¢/mile." }, { question: "How do I convert MPG to km/L and L/100km?", answer: "Multiply MPG by 0.425144 for km/L: 30 MPG is about 12.8 km/L. For litres per 100 km, divide 100 by km/L: 100 ÷ 12.8 = 7.8 L/100km. Higher MPG and km/L are better; lower L/100km is better." }, { question: "How much does 10 MPG difference cost per year?", answer: "At 12,000 miles a year and $3.50/gallon: a 25 MPG car burns 480 gallons ($1,680), while a 35 MPG car burns about 343 gallons ($1,200) — roughly $480 a year saved. Enter your own miles and price above to see your figure." }],
     relatedCalcs: lifeRelated("gas-mileage-calculator"),
   },
   {

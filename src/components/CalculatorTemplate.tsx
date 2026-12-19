@@ -42,6 +42,9 @@ export interface CalculatorConfig {
   subcategory?: string;
   description: string;
   metaDescription: string;
+  // Optional richer <title> for near-page-1 pages (CTR): H1/breadcrumb
+  // keep `name`; only the title tag uses this. Keep honest, no clickbait.
+  seoTitle?: string;
   icon: string;
   inputs: InputConfig[];
   // Values are `any` so text/textarea inputs can pass strings through
@@ -220,7 +223,7 @@ const CalculatorTemplate = ({ config }: { config: CalculatorConfig }) => {
   return (
     <div className="w-full bg-background min-h-[calc(100vh-144px)]">
       <SEO
-        title={config.name}
+        title={config.seoTitle ?? config.name}
         description={config.metaDescription}
         canonical={`/${config.categorySlug}/${config.slug}`}
         breadcrumbs={breadcrumbs}

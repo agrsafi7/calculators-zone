@@ -9,6 +9,9 @@ export interface CategorySEO {
   contentIntro: string;
   relatedCategories: { name: string; slug: string }[];
   topCalcLinks: { name: string; slug: string; calcSlug: string; anchor: string }[];
+  // Published /blog guides for this hub (slug + short title). Static map so
+  // CategoryPage does not import the full blog-posts data file.
+  guideLinks?: { slug: string; title: string }[];
 }
 
 export const categorySEOData: Record<string, CategorySEO> = {
@@ -45,6 +48,12 @@ export const categorySEOData: Record<string, CategorySEO> = {
       { name: "Loan Calculator", slug: "finance", calcSlug: "loan-calculator", anchor: "Compare loan options and monthly payments" },
       { name: "Retirement Calculator", slug: "finance", calcSlug: "retirement-calculator", anchor: "Plan your retirement savings strategy" },
     ],
+    guideLinks: [
+      { slug: "mortgage-amortization-explained-where-payment-goes", title: "Mortgage amortization explained: where your payment goes" },
+      { slug: "compound-interest-wealth-math", title: "Compound interest: the wealth math" },
+      { slug: "how-loan-interest-really-works", title: "How loan interest really works" },
+      { slug: "how-to-calculate-sales-tax", title: "How to calculate sales tax" },
+    ],
   },
   health: {
     slug: "health",
@@ -76,6 +85,11 @@ export const categorySEOData: Record<string, CategorySEO> = {
       { name: "Body Fat Calculator", slug: "health", calcSlug: "body-fat-calculator", anchor: "Estimate your body fat percentage" },
       { name: "Pregnancy Calculator", slug: "health", calcSlug: "pregnancy-calculator", anchor: "Calculate your expected due date" },
       { name: "BMR Calculator", slug: "health", calcSlug: "bmr-calculator", anchor: "Find your basal metabolic rate" },
+    ],
+    guideLinks: [
+      { slug: "bmi-explained-what-number-means", title: "BMI explained: what the number means" },
+      { slug: "weight-loss-percentage-calculation-guide", title: "Weight loss percentage calculation guide" },
+      { slug: "how-to-calculate-lean-body-mass", title: "How to calculate lean body mass" },
     ],
   },
   math: {
@@ -109,6 +123,13 @@ export const categorySEOData: Record<string, CategorySEO> = {
       { name: "Scientific Notation Calculator", slug: "math", calcSlug: "scientific-notation-calculator", anchor: "Convert to and from scientific notation" },
       { name: "Fraction Calculator", slug: "math", calcSlug: "fraction-calculator", anchor: "Add, subtract, multiply, and divide fractions" },
       { name: "Standard Deviation Calculator", slug: "math", calcSlug: "standard-deviation-calculator", anchor: "Calculate statistical deviation" },
+      { name: "Midpoint Calculator", slug: "math", calcSlug: "midpoint-calculator", anchor: "Find the midpoint between two points" },
+    ],
+    guideLinks: [
+      { slug: "statistics-mean-median-mode-standard-deviation-explained", title: "Mean, median, mode and standard deviation explained" },
+      { slug: "how-to-calculate-percentage-complete-guide", title: "How to calculate percentage: complete guide" },
+      { slug: "greatest-common-factor-gcf-explained", title: "Greatest common factor (GCF) explained" },
+      { slug: "roman-numerals-chart-conversion-guide", title: "Roman numerals chart and conversion guide" },
     ],
   },
   conversions: {
@@ -142,6 +163,10 @@ export const categorySEOData: Record<string, CategorySEO> = {
       { name: "Temperature Converter", slug: "conversions", calcSlug: "temperature-converter", anchor: "Convert Celsius, Fahrenheit, and Kelvin" },
       { name: "Speed Converter", slug: "conversions", calcSlug: "speed-converter", anchor: "Convert between mph and km/h" },
       { name: "Volume Converter", slug: "conversions", calcSlug: "volume-converter", anchor: "Convert liters, gallons, and fluid ounces" },
+      { name: "Data Storage Converter", slug: "conversions", calcSlug: "data-storage-converter", anchor: "Convert bytes, KB, MB, GB and TB" },
+    ],
+    guideLinks: [
+      { slug: "celsius-to-fahrenheit-conversion-guide", title: "Celsius to Fahrenheit conversion guide" },
     ],
   },
   science: {
@@ -209,6 +234,11 @@ export const categorySEOData: Record<string, CategorySEO> = {
       { name: "Time Zone Converter", slug: "datetime", calcSlug: "time-zone-converter", anchor: "Convert times across world time zones" },
       { name: "Countdown Calculator", slug: "datetime", calcSlug: "countdown-calculator", anchor: "Count down days to any event" },
     ],
+    guideLinks: [
+      { slug: "days-between-dates-explained", title: "Days between dates explained" },
+      { slug: "time-duration-hours-between-times-guide", title: "Time duration: hours between times" },
+      { slug: "how-age-is-calculated-birthdays-leap-years", title: "How age is calculated: birthdays and leap years" },
+    ],
   },
   lifestyle: {
     slug: "lifestyle",
@@ -240,6 +270,34 @@ export const categorySEOData: Record<string, CategorySEO> = {
       { name: "Fuel Cost Calculator", slug: "lifestyle", calcSlug: "fuel-cost-calculator", anchor: "Estimate gas costs for your trip" },
       { name: "Pet Age Calculator", slug: "lifestyle", calcSlug: "pet-age-calculator", anchor: "Convert pet years to human years" },
       { name: "Electricity Cost Calculator", slug: "lifestyle", calcSlug: "electricity-calculator", anchor: "Calculate your monthly electricity bill" },
+      { name: "MPG Calculator", slug: "lifestyle", calcSlug: "gas-mileage-calculator", anchor: "Work out your car's miles per gallon and cost per mile" },
+    ],
+    guideLinks: [
+      { slug: "how-much-to-tip-guide-every-situation", title: "How much to tip: guide for every situation" },
+    ],
+  },
+  other: {
+    slug: "other",
+    keywords: [
+      "cooking time calculator", "shipping cost calculator", "recipe scaler",
+      "pool volume calculator", "paint calculator", "gold price calculator",
+    ],
+    longTailKeywords: [
+      "how long to cook turkey per pound", "dimensional weight shipping calculator",
+      "how many gallons in my pool", "how much paint do I need",
+    ],
+    geoKeywords: [],
+    contentIntro: `The everyday tools that do not fit one category: how long to roast a turkey, what a parcel really costs to ship once dimensional weight is counted, how many gallons your pool holds, and dozens more. Each calculator shows its formula and a worked example, and reference tables (safe cooking temperatures, gallons by pool size) sit on the pages where you need them.`,
+    relatedCategories: [
+      { name: "Lifestyle", slug: "lifestyle" },
+      { name: "Conversions", slug: "conversions" },
+      { name: "Health & Fitness", slug: "health" },
+    ],
+    topCalcLinks: [
+      { name: "Cooking Time Calculator", slug: "other", calcSlug: "cooking-time-calculator", anchor: "How long to cook turkey, beef, chicken or pork" },
+      { name: "Shipping Cost Calculator", slug: "other", calcSlug: "shipping-cost-calculator", anchor: "Estimate shipping with dimensional weight" },
+      { name: "Recipe Scaler Calculator", slug: "other", calcSlug: "recipe-scaler-calculator", anchor: "Scale recipe ingredients for any servings" },
+      { name: "Pool Volume Calculator", slug: "other", calcSlug: "pool-volume-calculator", anchor: "Gallons and litres for your pool shape" },
     ],
   },
 };

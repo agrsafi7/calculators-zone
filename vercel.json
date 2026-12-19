@@ -84,6 +84,22 @@
   ],
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.thecalculator.us"
+        }
+      ],
+      "destination": "https://thecalculator.us/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/other/gas-mileage-calculator",
+      "destination": "/lifestyle/gas-mileage-calculator",
+      "statusCode": 301
+    },
+    {
       "source": "/other/home-affordability-calculator",
       "destination": "/finance/house-affordability-calculator",
       "statusCode": 301

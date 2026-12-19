@@ -1034,8 +1034,9 @@ const _mathCalculators: CalculatorConfig[] = [
     name: "Midpoint Calculator",
     category: "Math",
     categorySlug: "math",
-    description: "Find the midpoint between two points on a coordinate plane.",
-    metaDescription: "Free midpoint calculator. Find the midpoint between two coordinate points.",
+    description: "Find the midpoint between two points (x₁, y₁) and (x₂, y₂) on a coordinate plane — with the distance between the points and the slope of the segment.",
+    metaDescription: "Free midpoint calculator: find the midpoint between two coordinate points, plus the distance and slope. Formula and worked examples included.",
+    seoTitle: "Midpoint Calculator — Midpoint Formula, Distance & Slope",
     icon: "hash",
     inputs: [
       { id: "x1", label: "x₁", type: "number", defaultValue: 2, step: 0.1 },
@@ -1047,15 +1048,23 @@ const _mathCalculators: CalculatorConfig[] = [
       const mx = (v.x1 + v.x2) / 2;
       const my = (v.y1 + v.y2) / 2;
       const dist = Math.sqrt((v.x2 - v.x1) ** 2 + (v.y2 - v.y1) ** 2);
+      const slope = v.x2 === v.x1 ? "undefined (vertical line)" : ((v.y2 - v.y1) / (v.x2 - v.x1)).toFixed(4);
       return [
         { label: "Midpoint", value: `(${mx.toFixed(2)}, ${my.toFixed(2)})`, highlight: true },
-        { label: "Distance", value: dist.toFixed(4) },
+        { label: "Distance Between Points", value: dist.toFixed(4) },
+        { label: "Slope of Segment", value: slope },
+        { label: "Half-Length (midpoint to each end)", value: (dist / 2).toFixed(4) },
       ];
     },
     formula: { expression: "M = ((x₁+x₂)/2, (y₁+y₂)/2)", variables: ["Average of x's and y's"] },
-    howToUse: "Enter two points to find the midpoint between them.",
-    faqs: [{ question: "What is the midpoint used for?", answer: "Finding centers of line segments, bisectors, and center points in geometry and graphics." }, { question: "How is the midpoint calculated?", answer: "Average the x-coordinates and average the y-coordinates. For points (2, 3) and (8, 7), the midpoint is ((2+8)/2, (3+7)/2) = (5, 5)." }, { question: "Does this calculator also find the distance between the points?", answer: "Yes. It shows the distance from the distance formula, the square root of (x2-x1) squared plus (y2-y1) squared. For (2, 3) and (8, 7) the distance is 7.2111." }],
-    relatedCalcs: mathRelated("midpoint-calculator"),
+    howToUse: "Enter the coordinates of the two endpoints, (x₁, y₁) and (x₂, y₂). The calculator averages the x-coordinates and the y-coordinates to give the midpoint, and also shows the distance between the points and the slope of the segment.",
+    faqs: [{ question: "What is the midpoint formula?", answer: "M = ((x₁+x₂)/2, (y₁+y₂)/2) — average the x-coordinates, then average the y-coordinates. For points (2, 3) and (8, 7), the midpoint is ((2+8)/2, (3+7)/2) = (5, 5)." }, { question: "How do I find the other endpoint from the midpoint?", answer: "Rearrange the formula: x₂ = 2×midpoint x − x₁, and the same for y. If the midpoint is (5, 5) and one endpoint is (2, 3), the other is (2×5−2, 2×5−3) = (8, 7)." }, { question: "Does this calculator also find the distance and slope?", answer: "Yes. Distance uses the distance formula, √((x₂−x₁)² + (y₂−y₁)²): for (2, 3) and (8, 7) that is √52 = 7.2111, so the midpoint sits 3.6056 from each end. Slope is (y₂−y₁)/(x₂−x₁) = 4/6 = 0.6667; a vertical segment has undefined slope." }, { question: "What is the midpoint used for?", answer: "Finding centers of line segments and shapes, perpendicular bisectors, and halfway points in geometry, graphics, and mapping — anywhere the exact centre between two points is needed." }],
+    relatedCalcs: [
+      { name: "Distance Formula Calculator", slug: "distance-formula-calculator", icon: "hash", category: "math" },
+      { name: "Slope Calculator", slug: "slope-calculator", icon: "hash", category: "math" },
+      { name: "Area Calculator", slug: "area-calculator", icon: "hash", category: "math" },
+      { name: "Pythagorean Theorem Calculator", slug: "pythagorean-theorem-calculator", icon: "hash", category: "math" },
+    ],
   },
   // 29. Area Calculator
   {
@@ -1332,8 +1341,9 @@ const _mathCalculators: CalculatorConfig[] = [
   // 38. Scientific Notation Calculator
   {
     slug: "scientific-notation-calculator", name: "Scientific Notation Calculator", category: "Math", categorySlug: "math",
-    description: "Convert numbers to scientific, E, and engineering notation, or perform operations (+ − × ÷) on two numbers in scientific notation.",
-    metaDescription: "Free scientific notation calculator. Convert numbers and perform addition, subtraction, multiplication, and division in scientific notation.",
+    description: "Convert numbers to scientific notation (a × 10ⁿ), E notation, and engineering notation — or add, subtract, multiply, and divide two numbers already in scientific notation.",
+    metaDescription: "Free scientific notation calculator: convert numbers to and from a × 10ⁿ, E and engineering notation, and add, subtract, multiply or divide in scientific notation.",
+    seoTitle: "Scientific Notation Calculator — Convert, Add, Multiply & Divide",
     icon: "hash",
     inputs: [
       { id: "mode", label: "Mode", type: "select", defaultValue: 0, options: [
@@ -1404,7 +1414,12 @@ const _mathCalculators: CalculatorConfig[] = [
       { question: "What is E notation?", answer: "E notation is a calculator-friendly form of scientific notation. 6.022 × 10²³ is written as 6.022E23 or 6.022e23." },
       { question: "When is scientific notation used?", answer: "It is used for very large numbers (speed of light: 3 × 10⁸ m/s) and very small numbers (electron mass: 9.1 × 10⁻³¹ kg) common in science, engineering, and finance." },
     ],
-    relatedCalcs: mathRelated("scientific-notation-calculator"),
+    relatedCalcs: [
+      { name: "Log Calculator", slug: "log-calculator", icon: "hash", category: "math" },
+      { name: "Exponent Calculator", slug: "exponent-calculator", icon: "hash", category: "math" },
+      { name: "Percentage Calculator", slug: "percentage-calculator", icon: "hash", category: "math" },
+      { name: "Data Storage Converter", slug: "data-storage-converter", icon: "hash", category: "conversions" },
+    ],
   },
   // 39. Average Calculator
   {

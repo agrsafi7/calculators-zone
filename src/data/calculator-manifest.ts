@@ -1266,7 +1266,7 @@ export const calculatorManifest: (CalculatorInfo & { subcategory?: string })[] =
     "name": "Midpoint Calculator",
     "category": "Math",
     "categorySlug": "math",
-    "description": "Find the midpoint between two points on a coordinate plane.",
+    "description": "Find the midpoint between two points (x₁, y₁) and (x₂, y₂) on a coordinate plane — with the distance between the points and the slope of the segment.",
     "icon": "hash",
     "subcategory": "Geometry"
   },
@@ -1356,7 +1356,7 @@ export const calculatorManifest: (CalculatorInfo & { subcategory?: string })[] =
     "name": "Scientific Notation Calculator",
     "category": "Math",
     "categorySlug": "math",
-    "description": "Convert numbers to scientific, E, and engineering notation, or perform operations (+ − × ÷) on two numbers in scientific notation.",
+    "description": "Convert numbers to scientific notation (a × 10ⁿ), E notation, and engineering notation — or add, subtract, multiply, and divide two numbers already in scientific notation.",
     "icon": "hash",
     "subcategory": "Algebra"
   },
@@ -1608,7 +1608,7 @@ export const calculatorManifest: (CalculatorInfo & { subcategory?: string })[] =
     "name": "Data Storage Converter",
     "category": "Units",
     "categorySlug": "conversions",
-    "description": "Convert between bytes, KB, MB, GB, TB, and PB.",
+    "description": "Convert between bytes, KB, MB, GB, TB, and PB — and see why a 1 TB drive shows only 931 GB: binary (1024) versus decimal (1000) counting, explained.",
     "icon": "convert",
     "subcategory": "Data & Computing"
   },
@@ -1896,7 +1896,7 @@ export const calculatorManifest: (CalculatorInfo & { subcategory?: string })[] =
     "name": "Half-Life Calculator",
     "category": "Science",
     "categorySlug": "science",
-    "description": "Calculate remaining quantity after radioactive decay based on half-life and elapsed time.",
+    "description": "Solve for remaining amount, initial amount, half-life, or elapsed time in radioactive decay — with mixed time units.",
     "icon": "flask",
     "subcategory": "Nuclear & Radioactivity"
   },
@@ -1995,7 +1995,7 @@ export const calculatorManifest: (CalculatorInfo & { subcategory?: string })[] =
     "name": "MPG Calculator",
     "category": "Lifestyle",
     "categorySlug": "lifestyle",
-    "description": "Calculate your car's MPG (miles per gallon) and gas mileage from distance driven and fuel used — plus cost per mile and total fuel cost.",
+    "description": "Calculate your car's gas mileage in MPG (miles per gallon) from distance driven and fuel used — plus cost per mile, annual fuel cost, and km/L and L/100km conversions.",
     "icon": "smile",
     "subcategory": "Travel & Auto"
   },
@@ -2387,7 +2387,7 @@ export const calculatorManifest: (CalculatorInfo & { subcategory?: string })[] =
     "name": "Cooking Time Calculator",
     "category": "Other Calculators",
     "categorySlug": "other",
-    "description": "How long to cook meat? Enter the weight and get the exact cooking time for turkey, beef, chicken, or pork — plus the recommended rest time.",
+    "description": "How long to cook turkey, beef, chicken or pork? Pick the meat, enter the weight, and get the cooking time in hours and minutes — plus rest time and the USDA safe internal temperature.",
     "icon": "layers"
   },
   {
@@ -2467,7 +2467,7 @@ export const calculatorManifest: (CalculatorInfo & { subcategory?: string })[] =
     "name": "Pool Volume Calculator",
     "category": "Other Calculators",
     "categorySlug": "other",
-    "description": "Calculate swimming pool water volume in gallons and liters.",
+    "description": "Calculate swimming pool water volume in gallons and liters for rectangular, round, oval, kidney, and L-shaped pools.",
     "icon": "layers"
   },
   {
@@ -2507,7 +2507,7 @@ export const calculatorManifest: (CalculatorInfo & { subcategory?: string })[] =
     "name": "Shipping Cost Calculator",
     "category": "Other Calculators",
     "categorySlug": "other",
-    "description": "Estimate shipping costs from package weight and dimensions — including dimensional weight — with ground and express estimates.",
+    "description": "Estimate shipping costs from package weight and dimensions, including dimensional (DIM) weight — the charge carriers apply to large, light boxes — with ground and express estimates.",
     "icon": "layers"
   },
   {

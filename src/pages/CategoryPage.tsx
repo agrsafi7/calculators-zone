@@ -189,6 +189,22 @@ const CategoryPage = () => {
             )}
           </div>
 
+          {/* Guides for this hub */}
+          {seoData?.guideLinks && seoData.guideLinks.length > 0 && (
+            <div className="mt-2 pt-6 border-t border-surface-container">
+              <h2 className="font-display text-[18px] font-semibold text-ink mb-3">{category.name} Guides</h2>
+              <ul className="space-y-1.5">
+                {seoData.guideLinks.map((g) => (
+                  <li key={g.slug}>
+                    <Link to={`/blog/${g.slug}`} className="text-[13px] text-link hover:text-link-dark hover:underline">
+                      {g.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           {/* Related categories */}
           {seoData && seoData.relatedCategories.length > 0 && (
             <div className="mt-2 pt-6 border-t border-surface-container">

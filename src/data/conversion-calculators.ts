@@ -318,28 +318,36 @@ const _conversionCalculators: CalculatorConfig[] = [
   },
   {
     slug: "data-storage-converter", name: "Data Storage Converter", category: "Units", categorySlug: "conversions",
-    description: "Convert between bytes, KB, MB, GB, TB, and PB.",
-    metaDescription: "Free data storage converter. Convert bytes, KB, MB, GB, TB instantly.",
+    description: "Convert between bytes, KB, MB, GB, TB, and PB — and see why a 1 TB drive shows only 931 GB: binary (1024) versus decimal (1000) counting, explained.",
+    metaDescription: "Free data storage converter: bytes, KB, MB, GB, TB and PB, with the binary (1024) vs decimal (1000) difference explained — why 1 TB shows as 931 GB.",
+    seoTitle: "Data Storage Converter — Bytes, KB, MB, GB, TB & PB",
     icon: "convert",
     inputs: [
       { id: "value", label: "Value", type: "number", defaultValue: 1, step: 0.01 },
-      { id: "from", label: "From", type: "select", defaultValue: 3, options: [{ value: 0, label: "Bytes" }, { value: 1, label: "KB" }, { value: 2, label: "MB" }, { value: 3, label: "GB" }, { value: 4, label: "TB" }] },
+      { id: "from", label: "From", type: "select", defaultValue: 3, options: [{ value: 0, label: "Bytes" }, { value: 1, label: "KB" }, { value: 2, label: "MB" }, { value: 3, label: "GB" }, { value: 4, label: "TB" }, { value: 5, label: "PB" }] },
     ],
     calculate: (v) => {
-      const toB = [1, 1024, 1048576, 1073741824, 1099511627776];
+      const toB = [1, 1024, 1048576, 1073741824, 1099511627776, 1125899906842624];
       const b = v.value * toB[v.from];
       return [
         { label: "Bytes", value: b.toLocaleString(), highlight: true },
+        { label: "Bits", value: (b * 8).toLocaleString() },
         { label: "Kilobytes (KB)", value: (b / 1024).toFixed(2) },
         { label: "Megabytes (MB)", value: (b / 1048576).toFixed(4) },
         { label: "Gigabytes (GB)", value: (b / 1073741824).toFixed(6) },
         { label: "Terabytes (TB)", value: (b / 1099511627776).toFixed(8) },
+        { label: "Petabytes (PB)", value: (b / 1125899906842624).toFixed(10) },
       ];
     },
-    formula: { expression: "1 KB = 1024 B; 1 MB = 1024 KB; etc.", variables: ["Binary (base-2) conversions"] },
-    howToUse: "Enter a data size and unit to convert between storage units.",
-    faqs: [{ question: "KB vs KiB?", answer: "KB traditionally = 1024 bytes (binary). Formally, KiB = 1024 bytes and KB = 1000 bytes (SI). This uses binary." }, { question: "Why does my 1 TB drive show only 931 GB?", answer: "The drive maker counts in decimal (1 TB = 1,000,000,000,000 bytes) but your computer counts in binary. 1,000,000,000,000 ÷ 1,073,741,824 = 931.32 GB — no space is missing, the two sides just use different units." }, { question: "How many MB are in 500 GB?", answer: "512,000 MB. Each step multiplies by 1,024, so 500 GB × 1,024 = 512,000 MB, and 2.5 GB is 2,560 MB or 2,684,354,560 bytes." }],
-    relatedCalcs: convRelated("data-storage-converter"),
+    formula: { expression: "1 KB = 1024 B; 1 MB = 1024 KB; 1 GB = 1024 MB; 1 TB = 1024 GB", variables: ["Binary (base-2) conversions, as operating systems report them", "Decimal (SI): 1 kB = 1000 B, 1 GB = 1000 MB — see guide"] },
+    howToUse: "Enter a data size and pick its unit to see it in bytes, bits, KB, MB, GB, TB, and PB. This converter counts in binary steps of 1,024, the way your operating system reports file and drive sizes.",
+    faqs: [{ question: "Is 1 GB equal to 1000 MB or 1024 MB?", answer: "Both, depending on the system. In decimal (SI) counting, 1 GB = 1,000,000,000 bytes and 1 MB = 1,000,000 bytes, so 1 GB = 1000 MB — that is how drive makers label capacity. In binary counting, 1 GiB = 1,024 MiB, and operating systems report sizes that way. NIST reserves the 1024 steps for the binary prefixes KiB, MiB, and GiB. This converter uses binary steps." }, { question: "KB vs KiB?", answer: "Formally, KiB (kibibyte) = 1024 bytes and kB (kilobyte) = 1000 bytes under SI prefixes, per NIST. In everyday use KB almost always means 1024 bytes — that is what operating systems show and what this converter uses." }, { question: "Why does my 1 TB drive show only 931 GB?", answer: "The drive maker counts in decimal (1 TB = 1,000,000,000,000 bytes) but your computer counts in binary. 1,000,000,000,000 ÷ 1,073,741,824 = 931.32 GB — no space is missing, the two sides just use different units." }, { question: "How many MB are in 500 GB?", answer: "512,000 MB. Each step multiplies by 1,024, so 500 GB × 1,024 = 512,000 MB, and 2.5 GB is 2,560 MB or 2,684,354,560 bytes." }],
+    relatedCalcs: [
+      { name: "Download Time Calculator", slug: "download-time-calculator", icon: "convert", category: "other" },
+      { name: "Scientific Notation Calculator", slug: "scientific-notation-calculator", icon: "convert", category: "math" },
+      { name: "Length Converter", slug: "length-converter", icon: "convert", category: "conversions" },
+      { name: "Weight Converter", slug: "weight-converter", icon: "convert", category: "conversions" },
+    ],
   },
   {
     slug: "fuel-consumption-converter", name: "Fuel Consumption Converter", category: "Units", categorySlug: "conversions",
