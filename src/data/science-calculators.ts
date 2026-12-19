@@ -334,32 +334,80 @@ const _scienceCalculators: CalculatorConfig[] = [
   },
   {
     slug: "half-life-calculator", name: "Half-Life Calculator", category: "Science", categorySlug: "science",
-    description: "Calculate remaining quantity after radioactive decay based on half-life and elapsed time.",
-    metaDescription: "Free half-life calculator. Calculate remaining substance after radioactive decay.",
+    description: "Solve for remaining amount, initial amount, half-life, or elapsed time in radioactive decay — with mixed time units.",
+    metaDescription: "Free half-life calculator. Solve for remaining amount, initial amount, half-life, or elapsed time, in seconds to years.",
     icon: "flask",
     inputs: [
-      { id: "initial", label: "Initial Amount", type: "number", defaultValue: 100, step: 0.1 },
-      { id: "halfLife", label: "Half-Life (time units)", type: "number", defaultValue: 5, step: 0.1 },
-      { id: "time", label: "Elapsed Time", type: "number", defaultValue: 15, step: 0.1 },
+      { id: "solveFor", label: "Solve For", type: "select", defaultValue: 0, options: [{ value: 0, label: "Remaining amount" }, { value: 1, label: "Initial amount" }, { value: 2, label: "Half-life" }, { value: 3, label: "Elapsed time" }] },
+      { id: "initial", label: "Initial Amount (N₀)", type: "number", defaultValue: 100, step: 0.1 },
+      { id: "remaining", label: "Remaining Amount (N)", type: "number", defaultValue: 12.5, step: 0.1 },
+      { id: "halfLife", label: "Half-Life (t½)", type: "number", defaultValue: 5, step: 0.1 },
+      { id: "halfLifeUnit", label: "Half-Life Unit", type: "select", defaultValue: 4, options: [{ value: 0, label: "Seconds" }, { value: 1, label: "Minutes" }, { value: 2, label: "Hours" }, { value: 3, label: "Days" }, { value: 4, label: "Years" }] },
+      { id: "time", label: "Elapsed Time (t)", type: "number", defaultValue: 15, step: 0.1 },
+      { id: "timeUnit", label: "Elapsed Time Unit", type: "select", defaultValue: 4, options: [{ value: 0, label: "Seconds" }, { value: 1, label: "Minutes" }, { value: 2, label: "Hours" }, { value: 3, label: "Days" }, { value: 4, label: "Years" }] },
     ],
     calculate: (v) => {
-      if (v.halfLife <= 0) return [{ label: "Error", value: "Half-life must be > 0" }];
-      const remaining = v.initial * Math.pow(0.5, v.time / v.halfLife);
-      const decayed = v.initial - remaining;
-      const halfLives = v.time / v.halfLife;
+      // Seconds per unit; a year is 365.25 days (Julian year).
+      const SECONDS = [1, 60, 3600, 86400, 365.25 * 86400];
+      const UNIT_LABELS = ["seconds", "minutes", "hours", "days", "years"];
+      const fmtNum = (x: number) => {
+        if (!Number.isFinite(x)) return "—";
+        const abs = Math.abs(x);
+        if (abs !== 0 && (abs < 0.0001 || abs >= 1e12)) return x.toExponential(4);
+        return String(Math.round(x * 10000) / 10000);
+      };
+      const solveFor = Math.round(v.solveFor);
+      let initial = v.initial;
+      let remaining = v.remaining;
+      let halfLifeSec = v.halfLife * SECONDS[v.halfLifeUnit];
+      let timeSec = v.time * SECONDS[v.timeUnit];
+      if (solveFor === 0) {
+        if (initial <= 0) return [{ label: "Error", value: "Initial amount must be > 0" }];
+        if (halfLifeSec <= 0) return [{ label: "Error", value: "Half-life must be > 0" }];
+        if (timeSec < 0) return [{ label: "Error", value: "Elapsed time cannot be negative" }];
+        remaining = initial * Math.pow(0.5, timeSec / halfLifeSec);
+      } else if (solveFor === 1) {
+        if (remaining <= 0) return [{ label: "Error", value: "Remaining amount must be > 0" }];
+        if (halfLifeSec <= 0) return [{ label: "Error", value: "Half-life must be > 0" }];
+        if (timeSec < 0) return [{ label: "Error", value: "Elapsed time cannot be negative" }];
+        initial = remaining / Math.pow(0.5, timeSec / halfLifeSec);
+      } else if (solveFor === 2) {
+        if (initial <= 0 || remaining <= 0) return [{ label: "Error", value: "Amounts must be > 0" }];
+        if (remaining >= initial) return [{ label: "Error", value: "Remaining must be less than initial" }];
+        if (timeSec <= 0) return [{ label: "Error", value: "Elapsed time must be > 0" }];
+        halfLifeSec = (timeSec * Math.LN2) / Math.log(initial / remaining);
+      } else {
+        if (initial <= 0 || remaining <= 0) return [{ label: "Error", value: "Amounts must be > 0" }];
+        if (remaining > initial) return [{ label: "Error", value: "Remaining cannot exceed initial" }];
+        if (halfLifeSec <= 0) return [{ label: "Error", value: "Half-life must be > 0" }];
+        timeSec = halfLifeSec * (Math.log(initial / remaining) / Math.LN2);
+      }
+      const halfLives = timeSec / halfLifeSec;
+      const solved =
+        solveFor === 0
+          ? { label: "Remaining Amount", value: fmtNum(remaining), highlight: true }
+          : solveFor === 1
+            ? { label: "Initial Amount", value: fmtNum(initial), highlight: true }
+            : solveFor === 2
+              ? { label: "Half-Life", value: `${fmtNum(halfLifeSec / SECONDS[v.halfLifeUnit])} ${UNIT_LABELS[v.halfLifeUnit]}`, highlight: true }
+              : { label: "Elapsed Time", value: `${fmtNum(timeSec / SECONDS[v.timeUnit])} ${UNIT_LABELS[v.timeUnit]}`, highlight: true };
       return [
-        { label: "Remaining", value: remaining.toFixed(4), highlight: true },
-        { label: "Decayed", value: decayed.toFixed(4) },
-        { label: "Half-Lives Elapsed", value: halfLives.toFixed(2) },
-        { label: "% Remaining", value: `${((remaining / v.initial) * 100).toFixed(2)}%` },
+        solved,
+        { label: "Initial Amount (N₀)", value: fmtNum(initial) },
+        { label: "Remaining Amount (N)", value: fmtNum(remaining) },
+        { label: "Decayed", value: fmtNum(initial - remaining) },
+        { label: "% Remaining", value: `${((remaining / initial) * 100).toFixed(2)}%` },
+        { label: "Half-Lives Elapsed", value: fmtNum(halfLives) },
       ];
     },
-    formula: { expression: "N = N₀ × (½)^(t/t½)", variables: ["N₀ = initial", "t = elapsed time", "t½ = half-life"] },
-    howToUse: "Enter the initial amount, half-life period, and elapsed time.",
+    formula: { expression: "N = N₀ × (½)^(t/t½)", variables: ["N₀ = initial amount", "N = remaining amount", "t = elapsed time", "t½ = half-life", "Rearranged: t = t½ × log₂(N₀/N); t½ = t × ln2 / ln(N₀/N)"] },
+    howToUse: "Pick what to solve for, then enter the other three values. The value you solve for is calculated for you, so its field is ignored. Half-life and elapsed time can use different units — seconds, minutes, hours, days, or years — the calculator converts them.",
     faqs: [
-      { question: "What is a half-life?", answer: "The time for half of a radioactive substance to decay. After 1 half-life, 50% remains; after 2, 25%; etc." },
-      { question: "How much is left after 3 half-lives?", answer: "One-eighth: each half-life halves what remains, so after 3 half-lives (1/2)³ = 1/8 = 12.5% is left. 100 units with a 5-unit half-life leave 12.5 units after 15 units of time." },
-      { question: "Do the half-life and elapsed time need the same units?", answer: "Yes. Enter both in the same units — years, days, or hours — because the formula only uses their ratio (time ÷ half-life). Mixing units, like a half-life in days with a time in hours, gives a wrong answer." },
+      { question: "What is a half-life?", answer: "The time for half of a radioactive substance to decay. After 1 half-life, 50% remains; after 2, 25%; after 3, 12.5%; after 10, under 0.1%." },
+      { question: "How much is left after 3 half-lives?", answer: "One-eighth: each half-life halves what remains, so after 3 half-lives (1/2)³ = 1/8 = 12.5% is left. 100 units with a 5-year half-life leave 12.5 units after 15 years." },
+      { question: "Can I mix units, like a half-life in days and a time in hours?", answer: "Yes. Pick the unit for each value separately — seconds, minutes, hours, days, or years — and the calculator converts both to a common unit before applying the formula. A year counts as 365.25 days." },
+      { question: "How do I find how long until only 1% remains?", answer: "Choose \"Elapsed time\", enter an initial amount of 100 and a remaining amount of 1, plus the half-life. The answer is about 6.64 half-lives, because (1/2)^6.64 ≈ 0.01." },
+      { question: "Does the amount ever reach exactly zero?", answer: "Mathematically, no — each half-life halves what is left, so it approaches zero without reaching it. In practice, after about 10 half-lives less than 0.1% remains and the material is usually treated as decayed away." },
     ],
     relatedCalcs: sciRelated("half-life-calculator"),
   },

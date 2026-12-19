@@ -84,6 +84,43 @@ const GuideSections = ({ slug }: { slug: string }) => {
               {s.paragraphs.map((p, j) => (
                 <p key={j}>{renderRich(p, slug, linkState, `s${i}p${j}`)}</p>
               ))}
+              {s.table && (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border-collapse">
+                    {s.table.caption && (
+                      <caption className="text-left font-medium text-foreground pb-2">
+                        {s.table.caption}
+                      </caption>
+                    )}
+                    <thead>
+                      <tr>
+                        {s.table.headers.map((h, k) => (
+                          <th
+                            key={k}
+                            className="border border-surface-container bg-surface-low px-3 py-1.5 font-semibold text-foreground"
+                          >
+                            {h}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {s.table.rows.map((row, r) => (
+                        <tr key={r}>
+                          {row.map((cell, c) => (
+                            <td
+                              key={c}
+                              className="border border-surface-container px-3 py-1.5 font-numeric"
+                            >
+                              {cell}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
             </div>
           </div>
         ))}

@@ -234,29 +234,63 @@ export const otherCalculatorsExtended: CalculatorConfig[] = [
   },
   {
     slug: "pool-volume-calculator", name: "Pool Volume Calculator", category: "Other Calculators", categorySlug: "other",
-    description: "Calculate swimming pool water volume in gallons and liters.",
-    metaDescription: "Free pool volume calculator. Estimate gallons of water in your pool.",
+    description: "Calculate swimming pool water volume in gallons and liters for rectangular, round, oval, kidney, and L-shaped pools.",
+    metaDescription: "Free pool volume calculator for rectangle, round, oval, kidney, and L-shaped pools. Estimate gallons and liters of water.",
     icon: "layers",
     inputs: [
-      { id: "length", label: "Length (ft)", type: "number", defaultValue: 30 },
+      { id: "shape", label: "Pool Shape", type: "select", defaultValue: 0, options: [{ value: 0, label: "Rectangle" }, { value: 1, label: "Round" }, { value: 2, label: "Oval" }, { value: 3, label: "Kidney" }, { value: 4, label: "L-Shape" }] },
+      { id: "length", label: "Length / Diameter (ft)", type: "number", defaultValue: 30 },
       { id: "width", label: "Width (ft)", type: "number", defaultValue: 15 },
-      { id: "avgDepth", label: "Average Depth (ft)", type: "number", defaultValue: 5, step: 0.5 },
+      { id: "widthB", label: "Kidney: Narrower Width (ft)", type: "number", defaultValue: 10 },
+      { id: "cutLength", label: "L-Shape: Cut-Out Length (ft)", type: "number", defaultValue: 10 },
+      { id: "cutWidth", label: "L-Shape: Cut-Out Width (ft)", type: "number", defaultValue: 8 },
+      { id: "shallowDepth", label: "Shallow Depth (ft)", type: "number", defaultValue: 3, step: 0.5 },
+      { id: "deepDepth", label: "Deep Depth (ft)", type: "number", defaultValue: 7, step: 0.5 },
     ],
     calculate: (v) => {
-      const cubicFeet = v.length * v.width * v.avgDepth;
-      const gallons = cubicFeet * 7.48;
-      const liters = gallons * 3.785;
+      const shape = Math.round(v.shape);
+      if (v.length <= 0 || v.shallowDepth <= 0 || v.deepDepth <= 0) return [{ label: "Error", value: "Length and depths must be > 0" }];
+      if (shape !== 1 && v.width <= 0) return [{ label: "Error", value: "Width must be > 0" }];
+      let surfaceArea: number;
+      if (shape === 1) {
+        // Round: length field is the diameter.
+        surfaceArea = Math.PI * Math.pow(v.length / 2, 2);
+      } else if (shape === 2) {
+        surfaceArea = (Math.PI * v.length * v.width) / 4;
+      } else if (shape === 3) {
+        if (v.widthB <= 0) return [{ label: "Error", value: "Narrower width must be > 0" }];
+        // Kidney approximation: average of the two lobe widths × length.
+        surfaceArea = ((v.width + v.widthB) / 2) * v.length;
+      } else if (shape === 4) {
+        if (v.cutLength < 0 || v.cutWidth < 0) return [{ label: "Error", value: "Cut-out cannot be negative" }];
+        surfaceArea = v.length * v.width - v.cutLength * v.cutWidth;
+        if (surfaceArea <= 0) return [{ label: "Error", value: "Cut-out is larger than the pool" }];
+      } else {
+        surfaceArea = v.length * v.width;
+      }
+      const avgDepth = (v.shallowDepth + v.deepDepth) / 2;
+      const cubicFeet = surfaceArea * avgDepth;
+      const gallons = cubicFeet * 7.48052;
+      const liters = gallons * 3.78541;
       const fillCost = (gallons / 1000) * 5;
       return [
-        { label: "Volume (gallons)", value: Math.round(gallons).toLocaleString(), highlight: true },
-        { label: "Volume (liters)", value: Math.round(liters).toLocaleString() },
-        { label: "Cubic Feet", value: cubicFeet.toLocaleString() },
+        { label: "Volume (gallons)", value: Math.round(gallons).toLocaleString("en-US"), highlight: true },
+        { label: "Volume (liters)", value: Math.round(liters).toLocaleString("en-US") },
+        { label: "Surface Area (sq ft)", value: Math.round(surfaceArea).toLocaleString("en-US") },
+        { label: "Average Depth (ft)", value: String(Math.round(avgDepth * 100) / 100) },
+        { label: "Cubic Feet", value: Math.round(cubicFeet).toLocaleString("en-US") },
         { label: "Est. Fill Cost", value: fmt(fillCost) },
       ];
     },
-    formula: { expression: "Volume = L × W × Avg Depth × 7.48", variables: ["7.48 gallons per cubic foot"] },
-    howToUse: "Enter pool length, width, and average depth.",
-    faqs: [{ question: "How do I find average depth?", answer: "Add shallow end depth to deep end depth and divide by 2." }, { question: "How many gallons are in a cubic foot of water?", answer: "7.48 gallons. A 30 x 15 ft pool with a 5 ft average depth holds 2,250 cubic feet, or 16,830 gallons." }, { question: "What does the fill cost estimate assume?", answer: "$5 per 1,000 gallons of water. Water rates vary widely by area, so check your local rate for a more accurate figure." }],
+    formula: { expression: "Volume = Surface Area × Avg Depth × 7.48", variables: ["Rectangle area = L × W", "Round area = π × (diameter ÷ 2)²", "Oval area = π × L × W ÷ 4", "Kidney area ≈ (wide width + narrow width) ÷ 2 × L", "L-shape area = L × W − cut-out L × cut-out W", "Avg depth = (shallow + deep) ÷ 2; 7.48 gallons per cubic foot"] },
+    howToUse: "Pick the pool shape, then enter its dimensions in feet. For a round pool, enter the diameter as the length. Kidney pools also need the narrower lobe width; L-shaped pools need the missing corner's length and width. Enter shallow and deep depths — for a flat-bottom pool, enter the same depth twice.",
+    faqs: [
+      { question: "How do I find average depth?", answer: "Add the shallow-end depth to the deep-end depth and divide by 2. A pool running from 3 ft to 7 ft deep has a 5 ft average depth. This calculator does that averaging for you." },
+      { question: "How many gallons does a 15 × 30 ft pool hold?", answer: "At a 5 ft average depth: 15 × 30 × 5 = 2,250 cubic feet × 7.48 gallons per cubic foot = about 16,830 gallons (about 63,700 liters)." },
+      { question: "How many gallons does a 24 ft round pool hold?", answer: "Surface area is π × 12² ≈ 452 sq ft. At a 4 ft depth that is about 1,810 cubic feet, or roughly 13,540 gallons." },
+      { question: "How is a kidney pool measured?", answer: "Measure the full length and the width of each rounded end (the wider and narrower lobes). The surface area is approximated as the average of the two widths multiplied by the length, which is close enough for chemical dosing and equipment sizing." },
+      { question: "What does the fill cost estimate assume?", answer: "$5 per 1,000 gallons of water. Water rates vary widely by area, so check your local rate for a more accurate figure." },
+    ],
     relatedCalcs: otherRel("pool-volume-calculator"),
   },
   {

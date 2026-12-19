@@ -505,13 +505,17 @@ const CalculatorTemplate = ({ config }: { config: CalculatorConfig }) => {
             </div>
           </section>
 
-          {(config.categorySlug === "health" || config.categorySlug === "finance") && (
+          {(config.categorySlug === "health" ||
+            config.categorySlug === "finance" ||
+            sourcesForCalculator(config.slug, config.categorySlug).length > 0) && (
             <TrustBlock
               sources={sourcesForCalculator(config.slug, config.categorySlug)}
               disclaimer={
                 config.categorySlug === "health"
                   ? "This calculator is an educational estimate, not medical advice. For personal health decisions, talk to a qualified clinician."
-                  : "This calculator is an educational estimate, not financial advice. Confirm major borrowing, tax, or investment decisions with a qualified professional."
+                  : config.categorySlug === "finance"
+                    ? "This calculator is an educational estimate, not financial advice. Confirm major borrowing, tax, or investment decisions with a qualified professional."
+                    : "This calculator is an educational estimate. Confirm important decisions with a qualified professional."
               }
             />
           )}

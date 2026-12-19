@@ -5,6 +5,13 @@
 export interface GuideSection {
   heading: string;
   paragraphs: string[];
+  // Optional reference table rendered after the paragraphs (e.g. percent
+  // remaining after N half-lives, gallons for common pool sizes).
+  table?: {
+    caption?: string;
+    headers: string[];
+    rows: string[][];
+  };
 }
 
 export const calculatorGuides: Record<string, GuideSection[]> = {
@@ -3876,15 +3883,46 @@ export const calculatorGuides: Record<string, GuideSection[]> = {
       paragraphs: [
         "A **half-life** is the time it takes for half of a substance to decay away. The amount left after any time follows the formula **N = N₀ × (½)^(t/t½)**, where N₀ is the starting amount, t is the elapsed time, and t½ is the half-life — every half-life that passes halves whatever remains.",
         "The decay is **exponential, not linear**: after 1 half-life 50% remains, after 2 half-lives 25%, after 3 half-lives 12.5%, and after 10 half-lives less than 0.1%. The same formula describes radioactive decay, the way medicines clear from the body, and any other process where a quantity halves on a fixed schedule.",
-        "Two things to keep in mind: enter the half-life and the elapsed time in the **same units** (both in years, both in days, or both in hours), because the formula only uses their ratio — and the amount mathematically **never reaches exactly zero**, it just keeps halving toward it.",
+        "The half-life and elapsed time do not need the same units on this page: pick each unit separately — **seconds, minutes, hours, days, or years** (a year counts as 365.25 days) — and the calculator converts them before applying the formula. One thing to keep in mind: the amount mathematically **never reaches exactly zero**, it just keeps halving toward it.",
       ],
     },
     {
-      heading: "Worked example",
+      heading: "Solving for any of the four values",
       paragraphs: [
-        "Start with **100 units** of a substance with a **half-life of 5** time units, and wait **15** time units: 15 ÷ 5 = **3 half-lives** have passed. Remaining = 100 × (½)³ = 100 × 0.125 = **12.5 units**, so **87.5 units have decayed** and **12.50%** remains.",
-        "The formula also handles fractions of a half-life. Start with **200 units**, half-life **8 days**, elapsed time **20 days**: 20 ÷ 8 = **2.5 half-lives**, and 200 × 0.5^2.5 = 200 × 0.1768 = **35.3553 units** remaining — **17.68%** of the original.",
+        "The same formula can be rearranged to find whichever value you do not know. To find the **initial amount**, divide the remaining amount by (½)^(t/t½). To find the **elapsed time**, use **t = t½ × log₂(N₀/N)** — how many halvings separate the start from what is left. To find the **half-life** itself, use **t½ = t × ln 2 ÷ ln(N₀/N)**.",
+        "Choose the value under **Solve For** and enter the other three; the field you are solving for is ignored. This is how carbon dating works in reverse: measure what remains, and the elapsed-time mode tells you how long ago the material died.",
       ],
+    },
+    {
+      heading: "Worked examples",
+      paragraphs: [
+        "Start with **100 units** of a substance with a **half-life of 5 years**, and wait **15 years**: 15 ÷ 5 = **3 half-lives** have passed. Remaining = 100 × (½)³ = 100 × 0.125 = **12.5 units**, so **87.5 units have decayed** and **12.50%** remains.",
+        "Mixed units work too. Start with **200 units**, half-life **8 days**, elapsed time **480 hours** (20 days): 20 ÷ 8 = **2.5 half-lives**, and 200 × 0.5^2.5 = 200 × 0.1768 = **35.3553 units** remaining — **17.68%** of the original.",
+        "Working backwards: if **12.5 units** remain from **100 units** after **30 years**, the half-life is 30 × ln 2 ÷ ln(100 ÷ 12.5) = **10 years** — exactly three halvings (100 → 50 → 25 → 12.5).",
+      ],
+    },
+    {
+      heading: "Percent remaining after each half-life",
+      paragraphs: [
+        "Because every half-life halves what is left, the percentage remaining depends only on how many half-lives have passed — not on the substance or the starting amount:",
+      ],
+      table: {
+        caption: "Percent of the initial amount remaining",
+        headers: ["Half-lives elapsed", "Percent remaining", "Fraction remaining"],
+        rows: [
+          ["0", "100%", "1"],
+          ["1", "50%", "1/2"],
+          ["2", "25%", "1/4"],
+          ["3", "12.5%", "1/8"],
+          ["4", "6.25%", "1/16"],
+          ["5", "3.13%", "1/32"],
+          ["6", "1.56%", "1/64"],
+          ["7", "0.78%", "1/128"],
+          ["8", "0.39%", "1/256"],
+          ["9", "0.20%", "1/512"],
+          ["10", "0.10%", "1/1,024"],
+        ],
+      },
     },
     {
       heading: "Where half-life shows up in real life",
@@ -7786,17 +7824,40 @@ export const calculatorGuides: Record<string, GuideSection[]> = {
     {
       heading: "How do you calculate pool volume?",
       paragraphs: [
-        "For a rectangular pool, the volume is **length × width × average depth × 7.48 gallons per cubic foot**. Multiply the three dimensions to get cubic feet, then convert to gallons.",
-        "The tricky input is **average depth**: add the shallow-end depth to the deep-end depth and divide by 2. A pool that runs from 3 feet to 7 feet deep has an average depth of 5 feet. This calculator also converts the result to liters (gallons × 3.785) and estimates the cost of filling the pool at $5 per 1,000 gallons.",
-        "The formula assumes a rectangular pool with a roughly even slope. For round or oval pools, or pools with large steps and benches, the result is an approximation — measure the main body of the pool and treat shelves and steps as extra.",
+        "Every pool shape follows the same recipe: **surface area × average depth × 7.48 gallons per cubic foot**. Only the surface-area formula changes with the shape — rectangle **length × width**, round **π × (diameter ÷ 2)²**, oval **π × length × width ÷ 4**, kidney **average of the two end widths × length**, and L-shape **length × width minus the missing corner**.",
+        "The tricky input is **average depth**: add the shallow-end depth to the deep-end depth and divide by 2. A pool that runs from 3 feet to 7 feet deep has an average depth of 5 feet; for a flat-bottom pool, enter the same depth twice. This calculator also converts the result to liters (gallons × 3.785) and estimates the cost of filling the pool at $5 per 1,000 gallons.",
+        "Steps, benches, and beach entries displace a little water, so treat the result as a close estimate rather than an exact count — it is more than accurate enough for chemical dosing and equipment sizing.",
       ],
     },
     {
-      heading: "Worked example",
+      heading: "Worked examples",
       paragraphs: [
-        "Take a pool **30 feet long, 15 feet wide, with an average depth of 5 feet**. The volume is 30 × 15 × 5 = **2,250 cubic feet**.",
-        "In gallons that is 2,250 × 7.48 = **16,830 gallons**, or 16,830 × 3.785 = **63,702 liters**. At the calculator's $5 per 1,000 gallons, filling it costs about **$84.15** — check your local water rate, since prices vary widely by area.",
+        "Rectangular pool, **30 feet long, 15 feet wide, 3 feet shallow to 7 feet deep** (5 feet average): surface area 30 × 15 = 450 sq ft, volume 450 × 5 = **2,250 cubic feet**, which is 2,250 × 7.48 = **about 16,830 gallons**, or roughly **63,700 liters**. At $5 per 1,000 gallons, filling it costs about **$84** — check your local water rate, since prices vary widely by area.",
+        "Round pool, **24 feet across and 4 feet deep**: surface area π × 12² ≈ 452 sq ft, volume about 1,810 cubic feet, or **roughly 13,540 gallons**.",
+        "Kidney pool, **30 feet long, 15 feet wide at the wide end and 10 feet at the narrow end, 5 feet average depth**: area ≈ (15 + 10) ÷ 2 × 30 = 375 sq ft, giving **about 14,030 gallons**.",
       ],
+    },
+    {
+      heading: "Gallons for common pool sizes",
+      paragraphs: [
+        "A quick reference for standard sizes at three average depths. For your exact pool, use the calculator above with your own measurements:",
+      ],
+      table: {
+        caption: "Approximate gallons by pool size and average depth",
+        headers: ["Pool size", "4 ft avg depth", "5 ft avg depth", "6 ft avg depth"],
+        rows: [
+          ["Round, 15 ft diameter", "5,288", "6,610", "7,932"],
+          ["Round, 18 ft diameter", "7,614", "9,518", "11,421"],
+          ["Round, 21 ft diameter", "10,364", "12,955", "15,546"],
+          ["Round, 24 ft diameter", "13,536", "16,921", "20,305"],
+          ["Rectangle, 12 × 24 ft", "8,618", "10,772", "12,926"],
+          ["Rectangle, 15 × 30 ft", "13,465", "16,831", "20,197"],
+          ["Rectangle, 16 × 32 ft", "15,320", "19,150", "22,980"],
+          ["Rectangle, 18 × 36 ft", "19,390", "24,237", "29,084"],
+          ["Rectangle, 20 × 40 ft", "23,938", "29,922", "35,906"],
+          ["Oval, 15 × 30 ft", "10,575", "13,219", "15,863"],
+        ],
+      },
     },
     {
       heading: "Why does pool volume matter?",

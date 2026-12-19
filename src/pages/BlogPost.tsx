@@ -9,7 +9,7 @@ import {
   SITE_AUTHOR,
   CONTENT_UPDATED_ISO,
   CONTENT_UPDATED_LABEL,
-  BLOG_CATEGORY_SOURCES,
+  BLOG_SOURCES,
 } from "@/data/site-trust";
 
 const formatDate = (iso: string) =>
@@ -89,7 +89,7 @@ const BlogPost = () => {
 
         <BlogBody sections={post.sections} />
 
-        <TrustBlock sources={BLOG_CATEGORY_SOURCES[post.category] ?? []} />
+        <TrustBlock sources={BLOG_SOURCES[post.slug] ?? []} />
 
         {/* Related calculators funnel */}
         <div className="mt-10 bg-primary/5 border border-primary/20 rounded-xl p-6">

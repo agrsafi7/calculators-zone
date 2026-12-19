@@ -30,9 +30,11 @@ const TrustBlock = ({
           {SITE_AUTHOR.name}
         </Link>
         , {SITE_AUTHOR.role}. Last updated{" "}
-        <time dateTime={CONTENT_UPDATED_ISO}>{CONTENT_UPDATED_LABEL}</time>.
-        Formulas and reference ranges are checked against the published
-        sources below, and corrections reported through our{" "}
+        <time dateTime={CONTENT_UPDATED_ISO}>{CONTENT_UPDATED_LABEL}</time>.{" "}
+        {sources.length > 0
+          ? "Formulas and reference ranges are checked against the published sources below, and corrections"
+          : "Formulas are checked against known reference values, and corrections"}{" "}
+        reported through our{" "}
         <Link to="/contact" className="text-link hover:underline font-medium">
           contact page
         </Link>{" "}
