@@ -35,20 +35,20 @@ export const PrivacyPolicy = () => (
     description="Privacy Policy for TheCalculator.us — what data we collect, how cookies work, and your choices."
     canonical="/privacy-policy"
   >
-    <p><strong className="text-foreground">Last updated:</strong> November 5, 2026</p>
+    <p><strong className="text-foreground">Last updated:</strong> December 30, 2026</p>
     <p>
       TheCalculator.us ("we", "us", or "our") operates the thecalculator.us website (the
       "Service"). This Privacy Policy explains what information we collect, how we use it,
       and the choices you have. We applied to Google AdSense and placed its
       verification code on the site; that application was not approved, and no ads
-      are displayed on the site. We use Google Analytics to understand
+      are displayed on the site. We use Google Analytics and Microsoft Clarity to understand
       aggregate usage, but only for visitors who accept cookies.
     </p>
 
     <h2 className="text-lg font-bold text-foreground mt-6">Information We Collect</h2>
     <p>We collect a limited amount of information to operate and improve the Service:</p>
     <ul className="list-disc pl-5 space-y-1">
-      <li><strong className="text-foreground">Usage Data:</strong> pages visited, time spent, browser type, device type, and approximate location (country/city level) collected via Google Analytics, and only for visitors who accept cookies. This data is aggregated and does not identify you personally.</li>
+      <li><strong className="text-foreground">Usage Data:</strong> pages visited, time spent, browser type, device type, and approximate location (country/city level) collected via Google Analytics, and heatmaps/session interaction data via Microsoft Clarity (strict masking; calculator inputs are masked and never sent to our servers), only for visitors who accept cookies. This data is aggregated and does not identify you personally.</li>
       <li><strong className="text-foreground">Contact information you provide:</strong> if you email us or use the contact form, we receive your name, email address, and message content so we can respond.</li>
       <li><strong className="text-foreground">Calculator inputs:</strong> numbers you enter into calculators are processed locally in your browser and are never sent to our servers.</li>
     </ul>
@@ -57,7 +57,7 @@ export const PrivacyPolicy = () => (
     <p>
       We use cookies and similar technologies to keep the site functional (e.g.,
       remembering your cookie-consent choice and recently used calculators) and, if you
-      accept cookies, to measure aggregate usage with Google Analytics. No ads are
+      accept cookies, to measure aggregate usage with Google Analytics and Microsoft Clarity. No ads are
       currently displayed. If advertising is approved and begins, this section will be
       updated to describe the advertising cookies used. You can control cookies through
       your browser
@@ -97,7 +97,7 @@ export const PrivacyPolicy = () => (
       <li>To provide, maintain, and improve the Service</li>
       <li>To respond to your messages and support requests</li>
       <li>To monitor usage, detect technical issues, and prevent abuse</li>
-      <li>To understand aggregate usage through Google Analytics (only for visitors who accept cookies)</li>
+      <li>To understand aggregate usage through Google Analytics and Microsoft Clarity heatmaps/session interaction data with strict masking (only for visitors who accept cookies)</li>
       <li>To serve and measure advertising that keeps the Service free, if advertising is approved and begins</li>
     </ul>
     <p>We do not sell your personal information to anyone.</p>
@@ -105,8 +105,7 @@ export const PrivacyPolicy = () => (
     <h2 className="text-lg font-bold text-foreground mt-6">Data Retention</h2>
     <p>
       Contact messages are retained only as long as needed to handle your request.
-      Analytics data collected by Google Analytics is retained according to Google
-      Analytics' retention settings. No ads are currently displayed. If advertising
+      Analytics data collected by Google Analytics and Microsoft Clarity is retained according to their respective retention settings. No ads are currently displayed. If advertising
       begins, its retention periods will be described here.
     </p>
 

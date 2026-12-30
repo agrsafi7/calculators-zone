@@ -158,7 +158,7 @@
       <p class="text-sm font-semibold mb-1">We use cookies 🍪</p>
       <p class="text-xs text-muted-foreground leading-relaxed mb-4">
         We use cookies to keep the site working and remember your preferences. If you
-        accept, we also use Google Analytics to measure aggregate usage. See our
+        accept, we also use Google Analytics and Microsoft Clarity (heatmaps and session interaction data, with strict masking) to measure aggregate usage. See our
         <a href="/privacy-policy" class="text-primary hover:underline font-medium">Privacy Policy</a>
         for details.
       </p>
@@ -188,6 +188,13 @@
           s.async = true;
           s.src = "https://www.googletagmanager.com/gtag/js?id=G-VHM46KC74B";
           document.head.appendChild(s);
+          // Microsoft Clarity — same accepted-consent gate, never on decline/embed.
+          (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+          })(window, document, "clarity", "script", "1010ae02gx0");
+          if (window.clarity) window.clarity("consent");
         }
         var banner = document.getElementById("tc-cookie-banner");
         if (!banner) return;
