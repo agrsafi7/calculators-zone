@@ -4,7 +4,6 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import SEO from "@/components/SEO";
 import { toast } from "@/hooks/use-toast";
 import { Toaster } from "@/components/ui/toaster";
-import { supabase } from "@/integrations/supabase/client";
 
 const LegalPage = ({
   title,
@@ -132,8 +131,7 @@ export const PrivacyPolicy = () => (
 
     <h2 className="text-lg font-bold text-foreground mt-6">Contact Us</h2>
     <p>
-      Questions about this Privacy Policy? Email us at{" "}
-      <strong className="text-foreground">support@thecalculator.us</strong> or use our{" "}
+      Questions about this Privacy Policy? Reach us through our{" "}
       <Link to="/contact" className="text-primary hover:underline font-medium">contact form</Link>.
     </p>
   </LegalPage>
@@ -210,11 +208,26 @@ export const ContactPage = () => {
     setSending(true);
 
     try {
-      const { data, error } = await supabase.functions.invoke("send-contact-email", {
-        body: { name: form.name, email: form.email, subject: form.subject, message: form.message },
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: "48b23a83-e792-4f36-8f5e-c5331c87e63a",
+          name: form.name,
+          email: form.email,
+          subject: form.subject.trim()
+            ? `[TheCalculator.us] ${form.subject.trim()}`
+            : "TheCalculator.us contact form",
+          message: form.message,
+          from_name: `${form.name} via TheCalculator.us`,
+          replyto: form.email,
+          botcheck: "",
+        }),
       });
-
-      if (error) throw error;
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !(data.success === true || data.success === "true")) {
+        throw new Error(data.message || "send failed");
+      }
 
       toast({ title: "Message sent!", description: "Thank you for reaching out. We'll get back to you soon." });
       setForm({ name: "", email: "", subject: "", message: "" });
@@ -282,11 +295,7 @@ export const ContactPage = () => {
         </button>
       </form>
 
-      <h2 className="text-lg font-bold text-foreground mt-6">Other Ways to Reach Us</h2>
-      <ul className="list-disc pl-5 space-y-1">
-        <li><strong className="text-foreground">Email:</strong> support@thecalculator.us</li>
-        <li><strong className="text-foreground">Business Inquiries:</strong> partners@thecalculator.us</li>
-      </ul>
+      <p className="mt-6">Send us a message using the form above and we'll reply to your email. For partnership inquiries, please mention it in the subject line.</p>
       </LegalPage>
     </>
   );
