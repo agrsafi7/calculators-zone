@@ -124,6 +124,36 @@ const BlogPost = () => {
           </div>
         </div>
 
+        {/* Related articles — same category, internal linking */}
+        {(() => {
+          const relatedPosts = published
+            .filter((p) => p.category === post.category && p.slug !== post.slug)
+            .slice(0, 3);
+          if (relatedPosts.length === 0) return null;
+          return (
+            <div className="mt-10">
+              <h2 className="text-lg font-bold text-ink mb-3">Related articles</h2>
+              <div className="grid sm:grid-cols-3 gap-4">
+                {relatedPosts.map((p) => (
+                  <Link
+                    key={p.slug}
+                    to={`/blog/${p.slug}`}
+                    className="group bg-card border border-border rounded-xl p-4 hover:border-primary/50 transition-colors"
+                  >
+                    <span className="text-xs font-semibold text-primary uppercase tracking-wide">
+                      {p.category}
+                    </span>
+                    <p className="font-semibold text-ink text-sm mt-1 group-hover:text-primary transition-colors">
+                      {p.title}
+                    </p>
+                    <span className="text-xs text-ink-soft">{p.readMinutes} min read</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          );
+        })()}
+
         {/* Prev / next */}
         <div className="mt-10 grid sm:grid-cols-2 gap-4">
           {prev ? (

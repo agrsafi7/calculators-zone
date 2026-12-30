@@ -1012,13 +1012,14 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "roman-numerals-chart-conversion-guide",
-    title: "Roman Numerals Chart & Conversion Guide: How to Read and Write Them",
+    title: "Roman Numerals Chart & Conversion Guide (1 to 1000)",
     description:
-      "A complete roman numerals chart from 1 to 1000, the seven symbols, the subtraction rules, and worked examples for converting numbers to roman numerals and back.",
+      "Roman numerals chart from 1 to 1000: the seven symbols, subtraction rules, and worked examples for converting numbers and back.",
     date: "2026-10-17",
     publishDate: "2026-10-17",
     category: "Math",
     readMinutes: 8,
+    image: "/images/blog/roman-numerals-chart-conversion-guide.svg",
     related: [{ name: "Roman Numeral Converter", path: "/lifestyle/roman-numeral-converter" }],
     sections: [
       {
@@ -1085,13 +1086,14 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "statistics-mean-median-mode-standard-deviation-explained",
-    title: "Statistics Basics Explained: Mean, Median, Mode & Standard Deviation",
+    title: "Mean, Median, Mode & Standard Deviation Explained",
     description:
-      "A plain-English statistics guide: what mean, median, mode, range, variance, and standard deviation tell you about your data, with worked examples and when to use each.",
+      "Mean, median, mode, range, variance and standard deviation explained in plain English, with worked examples and when to use each.",
     date: "2026-10-17",
     publishDate: "2026-10-17",
     category: "Math",
     readMinutes: 10,
+    image: "/images/blog/statistics-mean-median-mode-standard-deviation-explained.svg",
     related: [
       { name: "Statistics Calculator", path: "/math/statistics-calculator" },
       { name: "Standard Deviation Calculator", path: "/math/standard-deviation-calculator" },
@@ -1166,13 +1168,14 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "greatest-common-factor-gcf-explained",
-    title: "GCF Explained: How to Find the Greatest Common Factor (3 Methods)",
+    title: "GCF Explained: Find the Greatest Common Factor",
     description:
-      "What is the greatest common factor? Learn three ways to find the GCF — listing factors, prime factorization, and the Euclidean algorithm — with worked examples.",
+      "What is the greatest common factor? Three ways to find the GCF — listing factors, prime factorization, Euclidean algorithm — with examples.",
     date: "2026-10-17",
     publishDate: "2026-10-17",
     category: "Math",
     readMinutes: 8,
+    image: "/images/blog/greatest-common-factor-gcf-explained.svg",
     related: [{ name: "Greatest Common Factor (GCF) Calculator", path: "/math/gcf-calculator" }],
     sections: [
       {
@@ -1234,11 +1237,12 @@ export const blogPosts: BlogPost[] = [
     slug: "weight-loss-percentage-calculation-guide",
     title: "Weight Loss Math: Percentages, Calories & Realistic Rates",
     description:
-      "How to calculate weight loss percentage, the calorie math behind a pound of fat, and what a healthy rate of weight loss actually looks like — with worked examples.",
+      "How to calculate weight loss percentage, the calorie math behind a pound of fat, and what a healthy rate of weight loss looks like.",
     date: "2026-10-17",
     publishDate: "2026-10-17",
     category: "Health",
     readMinutes: 9,
+    image: "/images/blog/weight-loss-percentage-calculation-guide.svg",
     related: [
       { name: "Weight Loss Percentage Calculator", path: "/health/weight-loss-percentage-calculator" },
       { name: "Lean Body Mass Calculator", path: "/health/lean-body-mass-calculator" },
@@ -1305,13 +1309,14 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "how-to-calculate-lean-body-mass",
-    title: "How to Calculate Lean Body Mass (Boer Formula, Worked Examples)",
+    title: "How to Calculate Lean Body Mass (Boer Formula)",
     description:
-      "What is lean body mass, how to calculate it with the Boer formula for men and women, and how LBM differs from fat-free mass — with worked metric and imperial examples.",
+      "What lean body mass is, how to calculate it with the Boer formula for men and women, and how LBM differs from fat-free mass.",
     date: "2026-10-17",
     publishDate: "2026-10-17",
     category: "Health",
     readMinutes: 8,
+    image: "/images/blog/how-to-calculate-lean-body-mass.svg",
     related: [{ name: "Lean Body Mass Calculator", path: "/health/lean-body-mass-calculator" }],
     sections: [
       {
@@ -1364,11 +1369,12 @@ export const blogPosts: BlogPost[] = [
     slug: "celsius-to-fahrenheit-conversion-guide",
     title: "Celsius to Fahrenheit: The Only Formulas You'll Ever Need",
     description:
-      "How to convert Celsius to Fahrenheit and back with the exact formulas, quick mental-math tricks, and the key reference temperatures worth memorizing.",
+      "Convert Celsius to Fahrenheit and back with the exact formulas, quick mental-math tricks, and key reference temperatures to memorize.",
     date: "2026-10-17",
     publishDate: "2026-10-17",
     category: "Conversions",
     readMinutes: 6,
+    image: "/images/blog/celsius-to-fahrenheit-conversion-guide.svg",
     related: [
       { name: "Celsius to Fahrenheit Converter", path: "/conversions/celsius-to-fahrenheit-converter" },
       { name: "Temperature Converter", path: "/conversions/temperature-converter" },
@@ -1424,11 +1430,12 @@ export const blogPosts: BlogPost[] = [
     slug: "days-between-dates-explained",
     title: "How Many Days Between Two Dates? Date Difference, Explained",
     description:
-      "How to calculate the number of days between two dates by hand, why leap years and month lengths make it tricky, and common uses from age to project planning.",
+      "How to calculate the days between two dates by hand, why leap years make it tricky, and common uses from age to project planning.",
     date: "2026-10-19",
     publishDate: "2026-10-19",
     category: "Date & Time",
     readMinutes: 7,
+    image: "/images/blog/days-between-dates-explained.svg",
     related: [{ name: "Date Calculator", path: "/datetime/date-calculator" }],
     sections: [
       {
@@ -1490,13 +1497,14 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "time-duration-hours-between-times-guide",
-    title: "Time Duration Guide: Hours Between Times, Overnight Shifts & Time Math",
+    title: "Time Duration: Hours Between Times & Overnight Shifts",
     description:
-      "How to calculate the hours and minutes between two times by hand, handle overnight spans past midnight, and convert between time formats without errors.",
+      "Calculate the hours and minutes between two times by hand, handle overnight spans past midnight, and convert time formats easily.",
     date: "2026-10-21",
     publishDate: "2026-10-21",
     category: "Date & Time",
     readMinutes: 7,
+    image: "/images/blog/time-duration-hours-between-times-guide.svg",
     related: [{ name: "Time Duration Calculator", path: "/datetime/time-duration-calculator" }],
     sections: [
       {
@@ -1540,13 +1548,14 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "how-to-calculate-sales-tax",
-    title: "How to Calculate Sales Tax: The Formula, Examples & State Differences",
+    title: "How to Calculate Sales Tax: Formula & Examples",
     description:
-      "How to calculate sales tax on any purchase, work backwards from a tax-inclusive price, and why US sales tax rates vary so much by state and city.",
+      "How to calculate sales tax on any purchase, work backwards from a tax-inclusive price, and why US rates vary by state and city.",
     date: "2026-10-23",
     publishDate: "2026-10-23",
     category: "Finance",
     readMinutes: 7,
+    image: "/images/blog/how-to-calculate-sales-tax.svg",
     related: [{ name: "Tax Calculator", path: "/finance/tax-calculator" }],
     sections: [
       {
@@ -1592,13 +1601,14 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "compound-interest-wealth-math",
-    title: "Compound Interest: The Math Behind Wealth (With Real Numbers)",
+    title: "Compound Interest: The Math Behind Wealth",
     description:
       "How compound interest really works, the Rule of 72, and worked examples showing why starting early beats investing more later.",
     date: "2026-10-26",
     publishDate: "2026-10-26",
     category: "Finance",
     readMinutes: 9,
+    image: "/images/blog/compound-interest-wealth-math.svg",
     related: [{ name: "Investment Calculator", path: "/finance/investment-calculator" }],
     sections: [
       {
@@ -1655,6 +1665,7 @@ export const blogPosts: BlogPost[] = [
     publishDate: "2026-10-28",
     category: "Education",
     readMinutes: 7,
+    image: "/images/blog/how-to-calculate-your-grade-weighted-average.svg",
     related: [{ name: "Grade Calculator", path: "/math/grade-calculator" }],
     sections: [
       {
@@ -1698,6 +1709,7 @@ export const blogPosts: BlogPost[] = [
     publishDate: "2026-10-30",
     category: "Finance",
     readMinutes: 8,
+    image: "/images/blog/inflation-explained-what-money-will-be-worth.svg",
     related: [{ name: "Inflation Calculator", path: "/finance/inflation-calculator" }],
     sections: [
       {
@@ -1746,13 +1758,14 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "how-to-calculate-percentage-complete-guide",
-    title: "How to Calculate Percentage: The Complete Guide (With Shortcuts)",
+    title: "How to Calculate Percentage: Complete Guide",
     description:
-      "Every percentage calculation you'll ever need: percent of a number, percent change, reverse percentages, and the mental-math tricks that make them instant.",
+      "Every percentage calculation you need: percent of a number, percent change, reverse percentages, and instant mental-math tricks.",
     date: "2026-11-02",
     publishDate: "2026-11-02",
     category: "Math",
     readMinutes: 8,
+    image: "/images/blog/how-to-calculate-percentage-complete-guide.svg",
     related: [{ name: "Percentage Calculator", path: "/math/percentage-calculator" }],
     sections: [
       {
@@ -1803,13 +1816,14 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "mortgage-amortization-explained-where-payment-goes",
-    title: "Mortgage Amortization Explained: Where Every Dollar of Your Payment Goes",
+    title: "Mortgage Amortization Explained: Where Payments Go",
     description:
-      "How mortgage amortization really works, why early payments are mostly interest, and how extra payments save shocking amounts — with a full worked example.",
+      "How mortgage amortization works, why early payments are mostly interest, and how extra payments save large amounts, with an example.",
     date: "2026-11-04",
     publishDate: "2026-11-04",
     category: "Finance",
     readMinutes: 9,
+    image: "/images/blog/mortgage-amortization-explained-where-payment-goes.svg",
     related: [{ name: "Mortgage Calculator", path: "/finance/mortgage-calculator" }],
     sections: [
       {
@@ -1860,6 +1874,7 @@ export const blogPosts: BlogPost[] = [
     publishDate: "2026-11-06",
     category: "Health",
     readMinutes: 8,
+    image: "/images/blog/bmi-explained-what-number-means.svg",
     related: [{ name: "BMI Calculator", path: "/health/bmi-calculator" }],
     sections: [
       {
@@ -1907,13 +1922,14 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "how-age-is-calculated-birthdays-leap-years",
-    title: "How Age Is Actually Calculated: Birthdays, Leap Years & Exact Age",
+    title: "How Age Is Calculated: Birthdays & Leap Years",
     description:
       "How exact age in years, months, and days is computed, why leap-day babies are special, and the off-by-one errors everyone makes.",
     date: "2026-11-09",
     publishDate: "2026-11-09",
     category: "Date & Time",
     readMinutes: 6,
+    image: "/images/blog/how-age-is-calculated-birthdays-leap-years.svg",
     related: [{ name: "Age Calculator", path: "/datetime/age-calculator" }],
     sections: [
       {
@@ -1957,13 +1973,14 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "how-loan-interest-really-works",
-    title: "How Loan Interest Really Works: APR, Amortization & the True Cost",
+    title: "How Loan Interest Works: APR & the True Cost",
     description:
       "APR vs interest rate, how amortization front-loads interest, and worked examples showing what a loan truly costs you.",
     date: "2026-11-11",
     publishDate: "2026-11-11",
     category: "Finance",
     readMinutes: 8,
+    image: "/images/blog/how-loan-interest-really-works.svg",
     related: [{ name: "Loan Calculator", path: "/finance/loan-calculator" }],
     sections: [
       {
@@ -2012,6 +2029,7 @@ export const blogPosts: BlogPost[] = [
     publishDate: "2026-11-13",
     category: "Lifestyle",
     readMinutes: 8,
+    image: "/images/blog/how-much-to-tip-guide-every-situation.svg",
     related: [{ name: "Tip Calculator", path: "/finance/tip-calculator" }],
     sections: [
       {
