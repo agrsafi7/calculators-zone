@@ -34,6 +34,10 @@ const FAQS = [
     question: "Is a 15-year or 30-year loan better?",
     answer: "A 30-year loan keeps mandatory monthly payments lower, providing flexibility. A 15-year loan dramatically cuts total interest paid over the life of the loan.",
   },
+  {
+    question: "Do biweekly mortgage payments save money?",
+    answer: "Yes. Paying half your monthly principal-and-interest amount every two weeks means 26 half-payments a year — the equivalent of 13 monthly payments instead of 12. On a $320,000 loan at 6.5% over 30 years, biweekly payments of about $1,011 pay the loan off roughly 5 years 10 months early and save about $94,000 in interest. The Biweekly Payments section under the calculator runs the numbers for your loan; check that your lender applies each payment when received.",
+  },
 ];
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -158,6 +162,31 @@ const MortgageCalculator = () => {
   const monthsSaved = Math.max(0, calc.n - extraSim.months);
   const interestSaved = Math.max(0, calc.totalInterest - extraSim.totalInterest);
 
+  // Biweekly comparison: half the monthly principal-and-interest payment
+  // every two weeks (26 half-payments a year = 13 monthly payments).
+  const biweekly = useMemo(() => {
+    const payment = calc.monthlyPI / 2;
+    const periodRate = interestRate / 100 / 26;
+    let balance = calc.principal;
+    let periods = 0;
+    let totalInterest = 0;
+    while (balance > 0 && periods < 26 * 50) {
+      const interest = balance * periodRate;
+      totalInterest += interest;
+      balance -= Math.min(balance, payment - interest);
+      periods++;
+    }
+    const months = Math.round((periods * 12) / 26);
+    return {
+      payment,
+      periods,
+      months,
+      totalInterest,
+      monthsSaved: Math.max(0, calc.n - months),
+      interestSaved: Math.max(0, calc.totalInterest - totalInterest),
+    };
+  }, [calc.monthlyPI, calc.principal, calc.n, calc.totalInterest, interestRate]);
+
   const syncDownFromPrice = (price: number) => {
     setHomePrice(price);
     setDownPayment(Math.round(price * (downPaymentPct / 100)));
@@ -198,8 +227,8 @@ const MortgageCalculator = () => {
   return (
     <div className="w-full bg-background min-h-[calc(100vh-144px)]">
       <SEO
-        title="Mortgage Calculator"
-        description="Free mortgage calculator with amortization schedule. Estimate monthly PITI payments including PMI, total interest and total cost, and see how extra monthly payments cut interest and pay the loan off sooner."
+        title="Mortgage Calculator with Taxes & Insurance"
+        description="Free mortgage calculator with taxes, insurance, PMI and HOA. See your monthly PITI payment, full amortization schedule, and how extra or biweekly payments save interest."
         canonical="/finance/mortgage-calculator"
         breadcrumbs={[
           { name: "Home", url: "/" },
@@ -531,6 +560,22 @@ const MortgageCalculator = () => {
                 Assumes the extra amount is applied to principal every month from the first
                 payment, with no prepayment penalty. Property taxes, insurance and HOA dues
                 continue after payoff and are not counted as saved.
+              </p>
+              <h3 className="font-display text-[15px] font-semibold text-ink mt-5 mb-1">Biweekly Payments</h3>
+              <p className="text-[14px] text-ink-soft mb-3">
+                Paying half the monthly principal-and-interest amount every two weeks adds up
+                to 26 half-payments a year — one full extra payment annually:
+              </p>
+              <div className="flex flex-col divide-y divide-surface-container text-[12px]">
+                <div className="flex justify-between py-1.5"><span className="text-ink-soft">Biweekly payment (principal &amp; interest)</span><span className="font-numeric text-[14px] text-ink font-semibold">{fmt(biweekly.payment)}</span></div>
+                <div className="flex justify-between py-1.5"><span className="text-ink-soft">Payoff with biweekly payments</span><span className="font-numeric text-[14px] text-ink font-semibold">{monthLabel(biweekly.months - 1)}</span></div>
+                <div className="flex justify-between py-1.5"><span className="text-ink-soft">Time saved vs monthly</span><span className="font-numeric text-[14px] text-ink font-semibold">{biweekly.monthsSaved > 0 ? `${Math.floor(biweekly.monthsSaved / 12)} years ${biweekly.monthsSaved % 12} months` : "—"}</span></div>
+                <div className="flex justify-between py-1.5"><span className="text-ink-soft">Interest saved vs monthly</span><span className="font-numeric text-[14px] text-primary font-semibold">{fmt(biweekly.interestSaved, 0)}</span></div>
+              </div>
+              <p className="text-[12px] text-ink-soft mt-3">
+                Taxes, insurance, PMI and HOA are still billed monthly; the biweekly figure
+                covers principal and interest only. Confirm your lender credits biweekly
+                payments as they arrive rather than holding them until month-end.
               </p>
             </div>
             <div className="bg-surface-lowest rounded-xl p-6 shadow-sm">
