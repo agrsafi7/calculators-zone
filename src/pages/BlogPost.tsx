@@ -32,6 +32,7 @@ const BlogPost = () => {
     "@type": "Article",
     headline: post.title,
     description: post.description,
+    ...(post.image ? { image: `https://thecalculator.us${post.image}` } : {}),
     datePublished: post.date,
     dateModified: CONTENT_UPDATED_ISO,
     author: { "@type": "Person", name: SITE_AUTHOR.name },
@@ -67,6 +68,17 @@ const BlogPost = () => {
             <Clock3 className="w-4 h-4" /> {post.readMinutes} min read
           </span>
         </div>
+
+        {post.image && (
+          <img
+            src={post.image}
+            alt={post.title}
+            width={1200}
+            height={630}
+            className="w-full h-auto rounded-xl mb-8"
+            loading="eager"
+          />
+        )}
 
         {/* Direct answer + calculator link up top, so a reader who only
             needs the tool is one click away (the full funnel repeats at

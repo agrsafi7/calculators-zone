@@ -81,6 +81,25 @@ const Index = () => {
         title="Free Online Calculators — Finance, Health, Math & More"
         description={`TheCalculator.us offers ${totalCalcs} free online calculators for finance, health, math, conversions, date & time, science, lifestyle and everyday utilities. Fast, accurate, no sign-up.`}
         canonical="https://thecalculator.us/"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://thecalculator.us/#organization",
+              name: "TheCalculator.us",
+              url: "https://thecalculator.us/",
+              logo: "https://thecalculator.us/favicon.png",
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://thecalculator.us/#website",
+              name: "TheCalculator.us",
+              url: "https://thecalculator.us/",
+              publisher: { "@id": "https://thecalculator.us/#organization" },
+            },
+          ],
+        }}
       />
       <div className="max-w-[1200px] mx-auto px-4 md:px-6 lg:px-10 py-5">
         <div className="flex flex-col w-full">

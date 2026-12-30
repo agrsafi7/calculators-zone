@@ -62,33 +62,61 @@ const _financeCalculators: CalculatorConfig[] = [
   {
     slug: "auto-loan-calculator",
     name: "Auto Loan Calculator",
+    seoTitle: "Auto Loan & Car Payment Calculator",
     category: "Finance",
     categorySlug: "finance",
-    description: "Estimate your monthly car payment, total interest, and total cost of your auto loan. Factor in trade-in value and down payment.",
-    metaDescription: "Free auto loan calculator. Estimate monthly car payments with trade-in, down payment, interest rate, and loan term.",
+    description: "Estimate your monthly car payment, total interest, and total cost of your auto loan. Factor in sales tax, dealer fees, trade-in value and payoff, rebates, and down payment.",
+    metaDescription: "Free auto loan and car payment calculator. Estimate monthly payments with sales tax, dealer fees, trade-in payoff, rebates, down payment, APR, and term.",
     icon: "dollar",
     inputs: [
       { id: "price", label: "Vehicle Price", type: "number", defaultValue: 35000, prefix: "$" },
       { id: "downPayment", label: "Down Payment", type: "number", defaultValue: 5000, prefix: "$" },
-      { id: "tradeIn", label: "Trade-In Value", type: "number", defaultValue: 0, prefix: "$" },
-      { id: "rate", label: "Interest Rate (%)", type: "number", defaultValue: 6.5, suffix: "%", step: 0.1 },
+      { id: "tradeIn", label: "Trade-In Value (optional)", type: "number", defaultValue: 0, prefix: "$" },
+      { id: "tradePayoff", label: "Trade-In Payoff — Amount Still Owed (optional)", type: "number", defaultValue: 0, prefix: "$" },
+      { id: "rebates", label: "Rebates / Incentives (optional)", type: "number", defaultValue: 0, prefix: "$" },
+      { id: "salesTaxPct", label: "Sales Tax (optional)", type: "number", defaultValue: 0, suffix: "%", step: 0.1 },
+      { id: "fees", label: "Title, Registration & Dealer Fees (optional)", type: "number", defaultValue: 0, prefix: "$" },
+      { id: "rate", label: "APR (%)", type: "number", defaultValue: 6.5, suffix: "%", step: 0.1 },
       { id: "term", label: "Loan Term (months)", type: "number", defaultValue: 60 },
     ],
     calculate: (v) => {
-      const principal = v.price - v.downPayment - v.tradeIn;
-      const r = loanCalc(Math.max(principal, 0), v.rate, v.term);
-      return [
+      const nn = (x: number) => (Number.isFinite(x) ? Math.max(0, x) : 0);
+      const price = nn(v.price);
+      const downPayment = nn(v.downPayment);
+      const tradeIn = nn(v.tradeIn);
+      const tradePayoff = nn(v.tradePayoff);
+      const rebates = nn(v.rebates);
+      const salesTax = price * (nn(v.salesTaxPct) / 100);
+      const fees = nn(v.fees);
+      const rate = nn(v.rate);
+      const term = Math.max(1, Math.round(nn(v.term)));
+      const amountDue = price + salesTax + fees;
+      const principal = Math.max(0, amountDue - downPayment - (tradeIn - tradePayoff) - rebates);
+      const r = loanCalc(principal, rate, term);
+      // Total cost = purchase price + tax + fees − rebates + interest. This
+      // stays consistent even when down payment + trade equity cover the
+      // whole amount due (loan $0) instead of double-counting the credits.
+      const totalCost = Math.max(0, amountDue - rebates) + r.totalInterest;
+      const payoffDate = new Date();
+      payoffDate.setMonth(payoffDate.getMonth() + term);
+      const results = [
         { label: "Monthly Payment", value: fmt(r.monthly), highlight: true },
-        { label: "Loan Amount", value: fmt0(Math.max(principal, 0)) },
+        { label: "Loan Amount", value: fmt0(principal) },
         { label: "Total Interest", value: fmt0(r.totalInterest) },
-        { label: "Total Cost", value: fmt0(r.totalPayment + v.downPayment + v.tradeIn) },
+        { label: "Total Cost", value: fmt0(totalCost) },
+        { label: "Payoff Date", value: principal > 0 ? payoffDate.toLocaleDateString("en-US", { month: "short", year: "numeric" }) : "No loan needed" },
       ];
+      if (salesTax + fees > 0) {
+        results.splice(2, 0, { label: "Sales Tax & Fees Included", value: fmt0(salesTax + fees) });
+      }
+      return results;
     },
-    formula: { expression: "M = (Price − Down − Trade) × [r(1+r)^n] / [(1+r)^n − 1]", variables: ["M = Monthly Payment", "r = Monthly Interest Rate", "n = Number of Payments"] },
-    howToUse: "Enter the vehicle price, your down payment, any trade-in value, interest rate, and loan term. The calculator computes your monthly payment and total loan cost.",
+    formula: { expression: "Loan = Price + Tax + Fees − Down − (Trade − Payoff) − Rebates; M = Loan × [r(1+r)^n] / [(1+r)^n − 1]", variables: ["M = Monthly Payment", "r = Monthly Rate (APR ÷ 12)", "n = Number of Payments"] },
+    howToUse: "Enter the vehicle price, down payment, APR, and loan term. The optional fields default to $0: add your trade-in value and any amount still owed on it, rebates, sales tax rate (applied to the vehicle price — some states tax the price minus trade-in, so adjust if needed), and title/registration/dealer fees to see the true amount financed and monthly car payment.",
     faqs: [
-      { question: "What is a good auto loan rate?", answer: "Good rates depend on your credit score and market conditions. As of 2024-2025, rates between 4-7% are typical for new cars with good credit. Used car rates tend to be 1-2% higher." },
+      { question: "What is a good auto loan rate?", answer: "It depends on your credit score, the loan term, and whether the car is new or used — stronger credit and shorter terms usually earn a lower APR, and used-car loans typically carry higher rates than new-car loans. Compare APR quotes (not just monthly payments) from banks, credit unions, and the dealer before you sign, since rates change with market conditions." },
       { question: "Should I make a larger down payment?", answer: "A larger down payment reduces your loan amount, monthly payments, and total interest. Aim for at least 20% to avoid being upside-down on the loan." },
+      { question: "How do sales tax, fees, and a trade-in payoff affect my payment?", answer: "They change the amount financed. Sales tax and dealer/title fees add to the loan, rebates and trade-in equity (trade-in value minus what you still owe) reduce it, and if you owe more on your trade-in than it is worth, that negative equity is rolled into the new loan. For example, a $35,000 car with 6% tax ($2,100), $500 in fees, a $5,000 down payment, a $3,000 trade-in with $4,000 still owed, and a $1,000 rebate finances $32,600 — at 6.5% APR over 60 months that is $637.86 a month." },
     ],
     relatedCalcs: financeRelated("auto-loan-calculator"),
   },
@@ -131,33 +159,111 @@ const _financeCalculators: CalculatorConfig[] = [
   {
     slug: "student-loan-calculator",
     name: "Student Loan Calculator",
+    seoTitle: "Student Loan Calculator & Repayment Plans",
     category: "Finance",
     categorySlug: "finance",
-    description: "Estimate your monthly student loan payments and see how different repayment plans affect your total cost. Plan your education debt payoff strategy.",
-    metaDescription: "Free student loan calculator. Estimate monthly payments, total interest, and repayment timelines for federal and private student loans.",
+    description: "Estimate your monthly student loan payment, compare standard, extended, and graduated repayment plan estimates, and see how extra payments change your payoff date and total interest.",
+    metaDescription: "Free student loan calculator. Compare standard, extended, and graduated repayment plan estimates, plus extra payments, total interest, and payoff date.",
     icon: "dollar",
     inputs: [
       { id: "balance", label: "Loan Balance", type: "number", defaultValue: 35000, prefix: "$" },
       { id: "rate", label: "Interest Rate (%)", type: "number", defaultValue: 5.5, suffix: "%", step: 0.1 },
       { id: "term", label: "Repayment Term (years)", type: "number", defaultValue: 10 },
+      { id: "extraMonthly", label: "Extra Monthly Payment (optional)", type: "number", defaultValue: 0, prefix: "$" },
     ],
     calculate: (v) => {
-      const months = v.term * 12;
-      const r = loanCalc(v.balance, v.rate, months);
+      const nn = (x: number) => (Number.isFinite(x) ? Math.max(0, x) : 0);
+      const balance = nn(v.balance);
+      const rate = nn(v.rate);
+      const termYears = Math.max(1, nn(v.term));
+      const months = Math.max(12, Math.round(termYears * 12));
+      const extra = nn(v.extraMonthly);
+      const r = loanCalc(balance, rate, months);
+      const payoffLabel = (m: number) => {
+        const d = new Date();
+        d.setMonth(d.getMonth() + m);
+        return d.toLocaleDateString("en-US", { month: "short", year: "numeric" });
+      };
+      // Extra-payment simulation on the chosen term.
+      const mr = rate / 100 / 12;
+      let bal = balance;
+      let extraInterest = 0;
+      let extraMonths = 0;
+      while (bal > 0.005 && extraMonths < 1200) {
+        const interest = bal * mr;
+        extraInterest += interest;
+        const principalPaid = Math.min(bal, r.monthly + extra - interest);
+        if (principalPaid <= 0) break;
+        bal -= principalPaid;
+        extraMonths++;
+      }
+      if (balance <= 0) { extraMonths = 0; extraInterest = 0; }
+      // Repayment plan estimates (federal-style schedules; actual plan
+      // eligibility and rules vary by loan type and servicer).
+      const standard = loanCalc(balance, rate, 120);
+      const extended = loanCalc(balance, rate, 300);
+      // Graduated: 10 years, payment steps up every 2 years. Assumes each
+      // step is 15% higher than the last; if that starting payment would not
+      // cover the first month's interest, the starting payment is raised to
+      // cover interest and the step size is solved instead.
+      const graduated = (() => {
+        if (balance <= 0) return { first: 0, last: 0, totalInterest: 0 };
+        const stepMonths = 24;
+        const steps = 5;
+        const aStep = mr === 0 ? stepMonths : (1 - Math.pow(1 + mr, -stepMonths)) / mr;
+        const pvFactor = (g: number) => {
+          let f = 0;
+          for (let k = 0; k < steps; k++) f += Math.pow(g, k) * aStep * Math.pow(1 + mr, -stepMonths * k);
+          return f;
+        };
+        let growth = 1.15;
+        let first = balance / pvFactor(growth);
+        const interestCover = balance * mr;
+        if (first < interestCover) {
+          first = interestCover;
+          let lo = 1;
+          let hi = 2;
+          for (let i = 0; i < 80; i++) {
+            const mid = (lo + hi) / 2;
+            if (first * pvFactor(mid) < balance) lo = mid; else hi = mid;
+          }
+          growth = (lo + hi) / 2;
+        }
+        let gBal = balance;
+        let totalInterest = 0;
+        let last = 0;
+        for (let m = 0; m < 120 && gBal > 0.005; m++) {
+          const interest = gBal * mr;
+          totalInterest += interest;
+          const scheduled = first * Math.pow(growth, Math.floor(m / stepMonths));
+          const payment = Math.min(scheduled, gBal + interest);
+          last = payment;
+          gBal -= payment - interest;
+        }
+        return { first, last, totalInterest };
+      })();
+      const monthsSaved = Math.max(0, months - extraMonths);
       return [
         { label: "Monthly Payment", value: fmt(r.monthly), highlight: true },
         { label: "Total Interest", value: fmt0(r.totalInterest) },
         { label: "Total Repayment", value: fmt0(r.totalPayment) },
-        { label: "Payoff Date", value: new Date(Date.now() + months * 30.44 * 24 * 3600 * 1000).toLocaleDateString("en-US", { month: "short", year: "numeric" }) },
+        { label: "Payoff Date", value: balance > 0 ? payoffLabel(months) : "No balance" },
+        { label: "Standard Plan (10 years)", value: `${fmt(standard.monthly)}/mo · ${fmt0(standard.totalInterest)} interest` },
+        { label: "Extended Plan (25 years)", value: `${fmt(extended.monthly)}/mo · ${fmt0(extended.totalInterest)} interest` },
+        { label: "Graduated Plan (10 years)", value: `${fmt(graduated.first)}–${fmt(graduated.last)}/mo · ${fmt0(graduated.totalInterest)} interest` },
+        { label: "Payoff with Extra Payment", value: balance > 0 ? `${payoffLabel(extraMonths)} (${extraMonths} months${monthsSaved > 0 ? `, ${monthsSaved} sooner` : ""})` : "No balance" },
+        { label: "Interest Saved (extra payments)", value: fmt0(Math.max(0, r.totalInterest - extraInterest)) },
       ];
     },
-    formula: { expression: "M = P × [r(1+r)^n] / [(1+r)^n − 1]", variables: ["P = Loan Balance", "r = Monthly Interest Rate", "n = Total Payments"] },
-    howToUse: "Enter your total student loan balance, interest rate, and desired repayment term. See your monthly payment and how much interest you'll pay over the life of the loan.",
+    formula: { expression: "M = P × [r(1+r)^n] / [(1+r)^n − 1]", variables: ["P = Loan Balance", "r = Monthly Interest Rate", "n = Total Payments", "Graduated plan: payment steps up every 2 years over 10 years"] },
+    howToUse: "Enter your loan balance, interest rate, and repayment term, plus any extra amount you can pay each month. You will see your payment and payoff date, estimates for the standard (10-year), extended (25-year), and graduated (payments rising every two years) repayment plans, and how much interest extra payments save. Plan figures are estimates — federal plan eligibility and rules vary, and income-driven plans are not modeled here.",
     faqs: [
       { question: "Should I refinance my student loans?", answer: "Refinancing can lower your interest rate and monthly payment, but you may lose federal loan benefits like income-driven repayment and loan forgiveness. Consider carefully." },
-      { question: "What is income-driven repayment?", answer: "Income-driven plans cap your monthly payment at a percentage of your discretionary income (typically 10-20%). After 20-25 years of payments, the remaining balance may be forgiven." },
+      { question: "What is income-driven repayment?", answer: "Income-driven plans cap your monthly payment at a percentage of your discretionary income (typically 10-20%). After 20-25 years of payments, the remaining balance may be forgiven. Because payments depend on your income, this calculator does not model income-driven plans — it compares the standard, extended, and graduated fixed schedules instead." },
       { question: "What is the monthly payment on a $35,000 student loan?", answer: "At 5.5% interest over the standard 10-year term, the payment is $379.84 a month, with $10,581.04 in total interest and $45,581.04 repaid overall." },
+      { question: "How do the standard, extended, and graduated plans compare?", answer: "On a $35,000 loan at 5.5%: the standard 10-year plan is $379.84 a month and $10,581 in interest; the extended 25-year plan drops to $214.93 a month but costs $29,479 in interest; the graduated 10-year plan starts at about $290.42 a month, rises every two years to about $507.95, and costs about $11,996 in interest. These are estimates — actual federal plan terms depend on your loan type, balance, and servicer." },
       { question: "How much does a longer repayment term cost?", answer: "Stretching a $35,000 loan at 5.5% from 10 years to 20 years drops the payment from $379.84 to $240.76 a month — but total interest rises from $10,581.04 to $22,782.53, an extra $12,201.50. A longer term buys a lower payment at a steep price." },
+      { question: "How much do extra payments save?", answer: "Adding $100 a month to the $379.84 standard payment on a $35,000 loan at 5.5% pays it off in 89 months instead of 120 and cuts total interest from $10,581.04 to $7,700.56 — saving $2,880.48. Enter your own extra amount above to run your numbers, and ask your servicer to apply extra payments to principal." },
     ],
     relatedCalcs: financeRelated("student-loan-calculator"),
   },

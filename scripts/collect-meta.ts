@@ -138,8 +138,8 @@ for (const c of allConfigs) {
 // structured data always matches the visible content.
 const customOverrides: Record<string, { title: string; description: string; faqs?: { question: string; answer: string }[] }> = {
   "mortgage-calculator": {
-    title: "Mortgage Calculator",
-    description: "Free mortgage calculator with amortization schedule. Estimate monthly PITI payments including PMI, total interest and total cost, and see how extra monthly payments cut interest and pay the loan off sooner.",
+    title: "Mortgage Calculator with Taxes & Insurance",
+    description: "Free mortgage calculator with taxes, insurance, PMI and HOA. See your monthly PITI payment, full amortization schedule, and how extra or biweekly payments save interest.",
     faqs: [
       {
         question: "What is included in PITI?",
@@ -156,6 +156,10 @@ const customOverrides: Record<string, { title: string; description: string; faqs
       {
         question: "Is a 15-year or 30-year loan better?",
         answer: "A 30-year loan keeps mandatory monthly payments lower, providing flexibility. A 15-year loan dramatically cuts total interest paid over the life of the loan.",
+      },
+      {
+        question: "Do biweekly mortgage payments save money?",
+        answer: "Yes. Paying half your monthly principal-and-interest amount every two weeks means 26 half-payments a year — the equivalent of 13 monthly payments instead of 12. On a $320,000 loan at 6.5% over 30 years, biweekly payments of about $1,011 pay the loan off roughly 5 years 10 months early and save about $94,000 in interest. The Biweekly Payments section under the calculator runs the numbers for your loan; check that your lender applies each payment when received.",
       },
     ],
   },
@@ -446,7 +450,7 @@ for (const p of blogPosts) {
       datePublished: p.publishDate,
       // Keep in sync with src/data/site-trust.ts CONTENT_UPDATED_ISO and
       // the visible byline in src/pages/BlogPost.tsx.
-      dateModified: "2026-12-19",
+      dateModified: "2026-12-30",
       author: { "@type": "Person", name: "Yousuf Safi" },
       publisher: { "@type": "Organization", name: "TheCalculator.us" },
       mainEntityOfPage: `https://thecalculator.us/blog/${p.slug}`,

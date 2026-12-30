@@ -263,7 +263,7 @@ export const calculatorGuides: Record<string, GuideSection[]> = {
     {
       heading: "How auto loan payments work",
       paragraphs: [
-        "An auto loan is a fixed installment loan: you borrow a lump sum and repay it in equal monthly payments over a set term, usually 36 to 72 months. Each payment covers that month's interest plus a slice of principal, so the balance falls to exactly zero with the final payment.",
+        "An auto loan is a fixed installment loan: you borrow a lump sum and repay it in equal monthly payments over a set term, usually 36 to 72 months. Each payment covers that month's interest plus a slice of principal, so the balance falls to exactly zero with the final payment. The amount financed is not just the sticker price — sales tax and title/dealer fees add to it, while your down payment, rebates, and trade-in equity (trade-in value minus anything you still owe on it) reduce it. This calculator includes all of those optional fields so the payment matches the real deal.",
         "The payment formula is **PMT = P × r(1+r)ⁿ / ((1+r)ⁿ − 1)**, where P is the amount financed, r the monthly rate (APR ÷ 12), and n the number of months. A longer term lowers the payment but raises total interest — the trade-off every car buyer should price before signing.",
       ],
     },
@@ -503,7 +503,7 @@ export const calculatorGuides: Record<string, GuideSection[]> = {
     {
       heading: "What a date calculator does",
       paragraphs: [
-        "A date calculator answers three everyday questions: **how many days between two dates**, what date falls **N days from today**, and what **day of the week** a date was or will be. Businesses use it for project timelines and contract terms; everyone else uses it for countdowns, anniversaries, and age-in-days curiosities.",
+        "A date calculator answers three everyday questions: **how many days between two dates**, what date falls **N days, weeks, months or years after (or before) a start date** — enter today as the start date for 'from today' questions — and what **day of the week** a date was or will be. Businesses use it for project timelines and contract terms; everyone else uses it for countdowns, anniversaries, and age-in-days curiosities.",
         "The core operation is **date duration**: subtract the earlier date from the later one. Leap years make mental math treacherous — a span crossing February 29 has an extra day hiding in it — which is exactly why the tool exists.",
       ],
     },
@@ -1376,13 +1376,13 @@ export const calculatorGuides: Record<string, GuideSection[]> = {
       heading: "What standard deviation measures",
       paragraphs: [
         "Standard deviation (SD) tells you how spread out a set of numbers is around its mean. A small SD means values cluster tightly; a large SD means they scatter widely. The calculation: find the **mean**, subtract it from every value and square the result, average those squares to get the **variance**, then take the square root.",
-        "This calculator uses the **population** formula (dividing by N), which is the right choice when your values are the complete set you care about — all exam scores in a class, every day of a month — rather than a sample of something bigger.",
+        "This calculator reports both the **population** result (dividing by N), for a complete set such as all exam scores in a class, and the **sample** result (dividing by N−1), for values meant to represent something bigger.",
       ],
     },
     {
       heading: "Worked example: 10, 12, 23, 23, 16",
       paragraphs: [
-        "Using this page's starting values: the mean is (10 + 12 + 23 + 23 + 16) / 5 = **16.8000**. The squared differences from the mean — 46.24, 23.04, 38.44, 38.44, 0.64 — add up to 146.8, so the variance is 146.8 / 5 = **29.3600** and the standard deviation is the square root of that: **5.4185**.",
+        "Using this page's starting values: the mean is (10 + 12 + 23 + 23 + 16) / 5 = **16.8000**. The squared differences from the mean — 46.24, 23.04, 38.44, 38.44, 0.64 — add up to 146.8, so the population variance is 146.8 / 5 = **29.3600** and the population standard deviation is the square root of that: **5.4185**.",
         "In plain terms, a typical value in this set sits about 5.4 points away from the mean of 16.8. The two 23s do most of the pulling — remove them and the spread collapses.",
       ],
     },
@@ -1789,7 +1789,7 @@ export const calculatorGuides: Record<string, GuideSection[]> = {
       paragraphs: [
         "Most student loans are amortizing loans with fixed monthly payments, calculated with the standard formula **M = P × r(1+r)ⁿ / ((1+r)ⁿ − 1)**, where P is the balance, r is the monthly interest rate (annual rate ÷ 12), and n is the number of payments. The federal standard repayment plan uses a 10-year term, which is this calculator's default.",
         "As with any amortizing loan, your early payments are mostly interest: interest is charged on the remaining balance, so the principal shrinks slowly at first and faster later. That structure is what makes the **term** so powerful — stretching the loan lowers the monthly payment but greatly increases the total interest, because you pay interest on a large balance for many more years.",
-        "This calculator covers the standard fixed-payment case for federal and private loans alike. Income-driven repayment plans, which cap payments as a percentage of your income, work differently and are covered in the FAQs below.",
+        "This calculator models the fixed-schedule repayment plans for federal and private loans alike: the standard 10-year plan, the extended 25-year plan, and the graduated plan (payments starting low and rising every two years over 10 years), plus the effect of extra monthly payments. Figures are estimates — actual plan eligibility and rules vary. Income-driven repayment plans, which cap payments as a percentage of your income, work differently, are not modeled here, and are covered in the FAQs below.",
       ],
     },
     {
@@ -2811,22 +2811,22 @@ export const calculatorGuides: Record<string, GuideSection[]> = {
       heading: "How business days are counted",
       paragraphs: [
         "A **business day** is a weekday — Monday to Friday. This calculator walks day by day from your start date to your end date, counting weekdays as business days and Saturdays and Sundays as weekend days.",
-        "Two details matter. First, **both the start and end dates are counted** if they fall on weekdays, so a Monday-to-Friday span counts 5 business days, not 4. Second, **public holidays are not excluded** — they vary by country and are not part of the count, so subtract them yourself if your deadline crosses one.",
+        "Two details matter. First, **both the start and end dates are counted** if they fall on weekdays, so a Monday-to-Friday span counts 5 business days, not 4. Second, **US federal holidays are excluded only if you switch that option on** — with it off, only weekends are skipped; with it on, the 11 federal holidays (using their observed dates when they fall on a weekend) come out of the count too.",
       ],
     },
     {
       heading: "Worked example",
       paragraphs: [
-        // Verified by re-running the tool's loop: Jan 6 2025 (Mon) → Jan 31 2025 (Fri): 20 biz, 6 weekend, totalDays diff 25, work weeks 4.0.
+        // Verified: Jan 6 2025 (Mon) → Jan 31 2025 (Fri): 20 biz, 6 weekend, 26 calendar days inclusive, work weeks 4.0. Reverse order identical.
         "Take **Monday, January 6 to Friday, January 31, 2025**. The span covers four full working weeks, and the calculator counts **20 business days** and **6 weekend days** — the three Saturdays and Sundays in between — which converts to **4.0 work weeks** (20 ÷ 5).",
-        "The **total calendar days** figure shows **25**, which is the difference between the two dates. The business and weekend counts add to 26 because both endpoints are included in the day-by-day count — the difference is the inclusive counting, not an error in the weekday tally.",
+        "The **total calendar days** figure shows **26** — the whole span including both endpoints — so business days plus weekend days (plus any excluded holidays) always adds up to the total. Entering the dates in reverse order gives exactly the same numbers.",
       ],
     },
     {
       heading: "Planning with business days",
       paragraphs: [
         "Business-day counts are the currency of **deadlines, notice periods, delivery estimates, and leave planning**. A '10 business day' turnaround starting on a Monday lands two Fridays later, not ten calendar days later — the distinction is worth two weekend days every week.",
-        "For anything official, remember the two gaps: **add back any public holidays** in the span, and check whether your contract or employer counts the start day. This calculator counts it; some agreements do not, and that one day is the most common source of off-by-one deadline disputes.",
+        "For anything official, remember two things: the holiday option covers **US federal holidays only** (state and company holidays still count as business days), and check whether your contract or employer counts the start day. This calculator counts it in count mode; some agreements do not, and that one day is the most common source of off-by-one deadline disputes. The add/subtract mode answers the reverse question — which date is N business days from a start date.",
       ],
     },
   ],
@@ -6071,7 +6071,7 @@ export const calculatorGuides: Record<string, GuideSection[]> = {
       heading: "How do you find the midpoint of two points?",
       paragraphs: [
         "The midpoint of two points is the point exactly halfway between them: average the x-coordinates and average the y-coordinates. For points (x₁, y₁) and (x₂, y₂), the midpoint is ((x₁+x₂)/2, (y₁+y₂)/2).",
-        "This calculator also shows the distance between the two points, from the distance formula: the square root of (x₂−x₁)² + (y₂−y₁)².",
+        "This calculator also shows the distance between the two points, from the distance formula: the square root of (x₂−x₁)² + (y₂−y₁)². Its missing-endpoint mode reverses the midpoint formula when you know the midpoint and one endpoint.",
         "Midpoints come up wherever a centre is needed — the centre of a line segment, the middle of a shape, or the point halfway along a path in graphics and mapping.",
       ],
     },
@@ -7365,7 +7365,7 @@ export const calculatorGuides: Record<string, GuideSection[]> = {
     {
       heading: "How long to cook meat: minutes per pound",
       paragraphs: [
-        "Roasting time is mostly **weight × minutes per pound**, but the rate depends on the meat and the oven temperature. The presets in this calculator come from USDA FSIS roasting guidance: a whole unstuffed turkey at 325°F takes about **15 min/lb** (FSIS gives 3–3¾ hours for 12–14 lb), a bone-in beef rib roast **23–25 min/lb** at 325°F, a whole chicken about **20 min/lb** at 350°F, and a fresh ham leg **22–26 min/lb** at 325°F. Choose Custom to use your own rate.",
+        "Roasting time rises with **weight**, but not at one flat minutes-per-pound rate for every size. This calculator interpolates USDA FSIS weight bands for whole turkey, turkey breast and whole chicken (for example, FSIS gives 3–3¾ hours for a 12–14 lb unstuffed turkey and 4½–5 hours for 20–24 lb), and uses USDA rate ranges for roasts such as beef rib at **23–25 min/lb** and fresh ham leg at **22–26 min/lb**. Choose Custom to use your own rate.",
         "Treat every time as an estimate for planning when to start. Ovens run hot or cold, birds and roasts vary in shape, and a stuffed turkey takes longer than an unstuffed one of the same weight. The thermometer, not the clock, decides when meat is done.",
       ],
       table: {
@@ -7388,7 +7388,7 @@ export const calculatorGuides: Record<string, GuideSection[]> = {
     {
       heading: "Worked example",
       paragraphs: [
-        "A **12 lb turkey**, unstuffed, at 325°F: 12 × 15 min/lb = **180 minutes = 3 hours**. FSIS gives 3–3¾ hours for that size, so start checking the temperature at 3 hours and keep roasting until the thickest part of the breast and the innermost thigh reach **165°F**. Then let the bird stand **20 minutes** before carving.",
+        "A **12 lb turkey**, unstuffed, at 325°F: interpolating the USDA weight bands gives **about 190 minutes = 3 hours 10 minutes**. FSIS gives 3–3¾ hours for that size, so start checking the temperature at 3 hours and keep roasting until the thickest part of the breast and the innermost thigh reach **165°F**. Then let the bird stand **20 minutes** before carving.",
         "A **5 lb bone-in beef rib roast** at 325°F: 5 × 24 min/lb = **120 minutes = 2 hours** to reach **145°F** in the centre, followed by at least **3 minutes** of rest (10–20 minutes is better for a roast).",
       ],
     },
@@ -8180,11 +8180,11 @@ export const calculatorGuides: Record<string, GuideSection[]> = {
     {
       heading: "Dimensional weight: why box size sets the price",
       paragraphs: [
-        "Carriers charge for space as well as weight. **Dimensional (DIM) weight = length × width × height ÷ divisor**, and you pay for whichever is greater: the actual weight or the DIM weight. USPS applies DIM weight to packages over 1 cubic foot (1,728 cubic inches) and divides by **139**; UPS uses **139 for Daily Rates** and **166 for Retail Rates**. Dimensions round up to the next whole inch, and the billable weight rounds up to the next whole pound.",
+        "Carriers charge for space as well as weight. **Dimensional (DIM) weight = length × width × height ÷ divisor**. USPS applies DIM weight only to packages over 1 cubic foot (1,728 cubic inches) and divides by **139**; this calculator's UPS Daily Rates and FedEx options also divide by **139** and compare DIM with actual weight. Dimensions round up to the next whole inch, and the billable weight rounds up to the next whole pound.",
         "That is why a smaller box is often the cheapest shipping upgrade: every inch you trim cuts the DIM weight, while the actual weight stays the same.",
       ],
       table: {
-        caption: "DIM weight examples (divisor 139, 5 lb actual weight)",
+        caption: "DIM weight examples (divisor 139, 5 lb actual weight; first row bills at 5 lb with USPS because it is under 1 ft³)",
         headers: ["Box (in)", "Volume", "DIM weight", "Bills at"],
         rows: [
           ["12 × 10 × 8", "960 in³", "6.91 lb", "7 lb"],
@@ -8197,7 +8197,7 @@ export const calculatorGuides: Record<string, GuideSection[]> = {
     {
       heading: "Worked example",
       paragraphs: [
-        "USPS's own example: a **16 × 12 × 10 inch** box weighing **5 lb**. Volume is 1,920 cubic inches, so DIM weight is 1,920 ÷ 139 = **13.81 lb**, and the package bills at **14 lb** — nearly three times its actual weight. At this calculator's illustrative rates that is ground 14 × $1.50 + $5 = **$26.00** and express 14 × $3.50 + $15 = **$64.00**. The same item in a 12 × 10 × 8 box bills at 7 lb: ground **$15.50**.",
+        "USPS's own example: a **16 × 12 × 10 inch** box weighing **5 lb**. Volume is 1,920 cubic inches, so DIM weight is 1,920 ÷ 139 = **13.81 lb**, and the package bills at **14 lb** — nearly three times its actual weight. At this calculator's illustrative rates that is ground 14 × $1.50 + $5 = **$26.00** and express 14 × $3.50 + $15 = **$64.00**. The same item in a 12 × 10 × 8 box is under 1 ft³, so USPS bills its actual **5 lb** (ground **$12.50** at the illustrative rate); under this calculator's UPS/FedEx divisor-139 assumption it would bill **7 lb**.",
         "The ground and express figures use flat illustrative rates so you can compare packaging choices. Real prices depend on the carrier, destination zone, and service — use the billable weight here, then get a live quote.",
       ],
     },

@@ -63,32 +63,46 @@ const _conversionCalculators: CalculatorConfig[] = [
   },
   {
     slug: "weight-converter", name: "Weight Converter", category: "Units", categorySlug: "conversions",
-    description: "Convert between kilograms, pounds, ounces, grams, milligrams, metric tons, and stones — weight and mass units in one converter.",
-    metaDescription: "Free weight and mass converter. Convert kg, lbs, oz, grams, milligrams, metric tons, and stones instantly.",
+    description: "Convert lbs to kg, kg to lbs, and between ounces, grams, stones and pounds, US short tons, troy ounces, carats, milligrams and metric tons.",
+    metaDescription: "Convert lbs to kg and kg to lbs instantly, plus ounces, grams, stones and pounds, US short tons, troy ounces, carats and metric tons.",
+    seoTitle: "Weight Converter — lbs to kg & kg to lbs",
     icon: "convert",
     inputs: [
-      { id: "value", label: "Value", type: "number", defaultValue: 70, step: 0.01 },
-      { id: "from", label: "From", type: "select", defaultValue: 0, options: [{ value: 0, label: "Kilograms" }, { value: 1, label: "Pounds" }, { value: 2, label: "Ounces" }, { value: 3, label: "Grams" }, { value: 4, label: "Stones" }, { value: 5, label: "Milligrams" }, { value: 6, label: "Metric Tons" }] },
+      { id: "value", label: "Value", type: "number", defaultValue: 70, step: 0.01, min: 0 },
+      { id: "from", label: "From", type: "select", defaultValue: 0, options: [{ value: 0, label: "Kilograms" }, { value: 1, label: "Pounds" }, { value: 2, label: "Ounces" }, { value: 3, label: "Grams" }, { value: 4, label: "Stones" }, { value: 5, label: "Milligrams" }, { value: 6, label: "Metric Tons" }, { value: 7, label: "US Short Tons" }, { value: 8, label: "Troy Ounces" }, { value: 9, label: "Carats" }] },
     ],
     calculate: (v) => {
-      const toKg = [1, 0.453592, 0.0283495, 0.001, 6.35029, 0.000001, 1000];
+      if (!(v.value >= 0)) return [{ label: "Error", value: "Enter a weight of zero or more", highlight: true }];
+      // Exact definitions where available: 1 lb = 0.45359237 kg,
+      // 1 stone = 14 lb, 1 US short ton = 2,000 lb,
+      // 1 troy ounce = 31.1034768 g, 1 carat = 0.2 g.
+      const toKg = [1, 0.45359237, 0.028349523125, 0.001, 6.35029318, 0.000001, 1000, 907.18474, 0.0311034768, 0.0002];
       const kg = v.value * toKg[v.from];
+      const pounds = kg / 0.45359237;
+      const wholeStones = Math.floor(pounds / 14);
+      const remainingPounds = pounds - wholeStones * 14;
+      const format = (n: number, digits = 4) => n.toLocaleString(undefined, { maximumFractionDigits: digits });
       return [
-        { label: "Kilograms", value: kg.toFixed(4), highlight: true },
-        { label: "Pounds", value: (kg / 0.453592).toFixed(4) },
-        { label: "Ounces", value: (kg / 0.0283495).toFixed(4) },
-        { label: "Grams", value: (kg * 1000).toFixed(2) },
-        { label: "Stones", value: (kg / 6.35029).toFixed(4) },
-        { label: "Milligrams", value: (kg * 1000000).toFixed(2) },
-        { label: "Metric Tons", value: (kg / 1000).toFixed(6) },
+        { label: "Kilograms (kg)", value: format(kg), highlight: v.from !== 0 },
+        { label: "Pounds (lbs)", value: format(pounds), highlight: v.from === 0 },
+        { label: "Stones and Pounds", value: `${wholeStones} st ${remainingPounds.toFixed(1)} lb` },
+        { label: "Ounces", value: format(kg / 0.028349523125) },
+        { label: "Grams", value: format(kg * 1000, 2) },
+        { label: "Stones", value: format(kg / 6.35029318) },
+        { label: "US Short Tons", value: format(kg / 907.18474, 6) },
+        { label: "Troy Ounces", value: format(kg / 0.0311034768) },
+        { label: "Carats", value: format(kg / 0.0002, 2) },
+        { label: "Milligrams", value: format(kg * 1000000, 2) },
+        { label: "Metric Tons", value: format(kg / 1000, 6) },
       ];
     },
-    formula: { expression: "Convert to base (kg), then to target", variables: ["1 lb = 0.4536 kg", "1 stone = 6.35 kg"] },
-    howToUse: "Enter a weight and source unit to see all conversions.",
+    formula: { expression: "Convert to base (kg), then to target", variables: ["1 lb = 0.45359237 kg exactly", "1 stone = 14 lb; 1 US short ton = 2,000 lb", "1 troy ounce = 31.1034768 g; 1 carat = 0.2 g"] },
+    howToUse: "Enter a weight and source unit. Kilograms and pounds are shown first, with the likely target highlighted; stones-and-pounds and all other units follow.",
     faqs: [
-      { question: "How many pounds in a kilogram?", answer: "1 kg = 2.20462 lb (from the exact definition 1 lb = 0.45359237 kg). So 70 kg is about 154.32 lb. This converter uses the rounded factor 0.453592, which agrees with the exact value to four decimal places." },
+      { question: "How many pounds in a kilogram?", answer: "1 kg = 2.20462262 lb, from the exact definition 1 lb = 0.45359237 kg. So 70 kg is about 154.3236 lb. To convert lbs to kg, multiply pounds by 0.45359237." },
       { question: "Mass vs weight?", answer: "Mass is constant everywhere; weight is the force gravity exerts on that mass, so it changes with gravity - you would weigh less on the Moon but your mass would be unchanged. On Earth's surface the two are used interchangeably, and this converter treats them as the same thing." },
-      { question: "How many kilograms are in a metric ton?", answer: "1 metric ton = 1,000 kg = 1,000,000 grams. A small car weighs roughly 1 to 1.5 metric tons. Note that a US short ton is different: 2,000 lb, or about 907.18 kg." },
+      { question: "How many kilograms are in a metric ton?", answer: "1 metric ton = 1,000 kg = 1,000,000 grams. A small car weighs roughly 1 to 1.5 metric tons. A US short ton is different: 2,000 lb, or exactly 907.18474 kg." },
+      { question: "How do stones and pounds work?", answer: "One stone is 14 pounds. This converter also splits the total into whole stones plus remaining pounds, the format commonly used for body weight in the UK and Ireland." },
     ],
     relatedCalcs: convRelated("weight-converter"),
   },

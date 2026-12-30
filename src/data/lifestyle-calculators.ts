@@ -323,33 +323,50 @@ const _lifestyleCalculators: CalculatorConfig[] = [
   },
   {
     slug: "gas-mileage-calculator", name: "MPG Calculator", category: "Lifestyle", categorySlug: "lifestyle",
-    description: "Calculate your car's gas mileage in MPG (miles per gallon) from distance driven and fuel used — plus cost per mile, annual fuel cost, and km/L and L/100km conversions.",
-    metaDescription: "Free MPG calculator: miles per gallon from distance and fuel used, plus cost per mile, annual fuel cost, and km/L and L/100km conversions.",
-    seoTitle: "MPG Calculator — Gas Mileage, Cost per Mile & Annual Fuel Cost",
+    description: "Calculate your car's gas mileage in MPG (miles per gallon) from distance or odometer readings and fuel used — imperial or metric — plus cost per mile and annual fuel cost.",
+    metaDescription: "Gas mileage calculator for MPG from distance or odometer readings, with metric km/litres option, cost per mile, annual fuel cost and L/100km.",
+    seoTitle: "Gas Mileage Calculator — MPG & Cost/Mile",
     icon: "smile",
     inputs: [
-      { id: "distance", label: "Distance Driven (miles)", type: "number", defaultValue: 300, step: 0.1 },
-      { id: "fuel", label: "Fuel Used (gallons)", type: "number", defaultValue: 10, step: 0.1 },
-      { id: "fuelPrice", label: "Fuel Price ($/gal)", type: "number", defaultValue: 3.5, step: 0.01 },
-      { id: "annualMiles", label: "Miles Driven per Year", type: "number", defaultValue: 12000, step: 100 },
+      { id: "units", label: "Units", type: "select", defaultValue: 1, options: [
+        { value: 1, label: "Imperial (miles and US gallons)" },
+        { value: 2, label: "Metric (km and litres)" },
+      ]},
+      { id: "distance", label: "Distance Driven (mi or km)", type: "number", defaultValue: 300, step: 0.1, min: 0 },
+      { id: "odometerStart", label: "Odometer Start (optional; overrides distance)", type: "number", defaultValue: 0, step: 0.1, min: 0 },
+      { id: "odometerEnd", label: "Odometer End (optional; overrides distance)", type: "number", defaultValue: 0, step: 0.1, min: 0 },
+      { id: "fuel", label: "Fuel Used (gal or litres)", type: "number", defaultValue: 10, step: 0.1, min: 0 },
+      { id: "fuelPrice", label: "Fuel Price ($/gal or $/litre)", type: "number", defaultValue: 3.5, step: 0.01, min: 0 },
+      { id: "annualDistance", label: "Distance Driven per Year (mi or km)", type: "number", defaultValue: 12000, step: 100, min: 0 },
     ],
     calculate: (v) => {
-      if (v.fuel === 0) return [{ label: "Error", value: "Fuel cannot be zero" }];
-      const mpg = v.distance / v.fuel;
-      const costPerMile = (v.fuel * v.fuelPrice) / v.distance;
-      const kml = mpg * 0.425144;
-      const annualGallons = mpg > 0 ? v.annualMiles / mpg : 0;
+      const odometerDistance = v.odometerEnd - v.odometerStart;
+      const useOdometer = v.odometerStart > 0 && v.odometerEnd > v.odometerStart;
+      const enteredDistance = useOdometer ? odometerDistance : v.distance;
+      if (!(enteredDistance > 0) || !(v.fuel > 0) || v.fuelPrice < 0 || v.annualDistance < 0) {
+        return [{ label: "Error", value: "Enter distance and fuel above zero; prices and annual distance cannot be negative", highlight: true }];
+      }
+      const metric = Math.round(v.units) === 2;
+      const distanceMiles = metric ? enteredDistance / 1.609344 : enteredDistance;
+      const fuelGallons = metric ? v.fuel / 3.785411784 : v.fuel;
+      const pricePerGallon = metric ? v.fuelPrice * 3.785411784 : v.fuelPrice;
+      const annualMiles = metric ? v.annualDistance / 1.609344 : v.annualDistance;
+      const mpg = distanceMiles / fuelGallons;
+      const costPerMile = (fuelGallons * pricePerGallon) / distanceMiles;
+      const kml = mpg * 0.425143707;
+      const annualGallons = annualMiles / mpg;
       return [
         { label: "Fuel Economy", value: `${mpg.toFixed(1)} MPG`, highlight: true },
+        { label: "Distance Used", value: `${enteredDistance.toLocaleString(undefined, { maximumFractionDigits: 1 })} ${metric ? "km" : "miles"}${useOdometer ? " (odometer difference)" : ""}` },
         { label: "km/L", value: kml.toFixed(1) },
-        { label: "L/100km", value: kml > 0 ? (100 / kml).toFixed(1) : "—" },
+        { label: "L/100km", value: (100 / kml).toFixed(1) },
         { label: "Cost per Mile", value: `$${costPerMile.toFixed(3)}` },
-        { label: "Fuel Cost for This Distance", value: `$${(v.fuel * v.fuelPrice).toFixed(2)}` },
-        { label: "Annual Fuel Cost", value: `$${(annualGallons * v.fuelPrice).toLocaleString(undefined, { maximumFractionDigits: 0 })} (${annualGallons.toFixed(0)} gal/yr)` },
+        { label: "Fuel Cost for This Distance", value: `$${(fuelGallons * pricePerGallon).toFixed(2)}` },
+        { label: "Annual Fuel Cost", value: `$${(annualGallons * pricePerGallon).toLocaleString(undefined, { maximumFractionDigits: 0 })} (${annualGallons.toFixed(0)} gal/yr)` },
       ];
     },
-    formula: { expression: "MPG = Distance ÷ Fuel", variables: ["Miles per gallon (US gallon)", "Cost per mile = fuel price ÷ MPG", "Annual cost = miles per year ÷ MPG × fuel price"] },
-    howToUse: "Fill your tank completely and note the odometer. Drive as usual, then fill completely again: the gallons added are the fuel used, and the odometer difference is the distance. Enter both, plus your fuel price, to get MPG, cost per mile, and what a year of driving costs at that mileage.",
+    formula: { expression: "MPG = Distance ÷ Fuel", variables: ["Odometer end − start overrides the distance field when both readings are entered", "Metric mode converts km and litres to miles and US gallons first", "Cost per mile = fuel price per gallon ÷ MPG"] },
+    howToUse: "Fill your tank completely and note the odometer. Drive as usual, then fill completely again: enter the start and end odometer readings (their difference overrides the distance field), or enter the distance directly. Add the fuel used and price in imperial or metric units to get MPG, cost per mile, and annual fuel cost.",
     faqs: [{ question: "How do I calculate MPG accurately?", answer: "Use the fill-up method FuelEconomy.gov recommends: fill the tank completely and record the odometer, drive, then fill completely again and record the gallons added and new odometer reading. MPG = miles driven ÷ gallons added. Their example: 356.2 miles on 13.5 gallons = 26.4 MPG. One tank can mislead, so average over several fill-ups." }, { question: "What is good MPG?", answer: "For gasoline cars, around 25 MPG in city driving and 30+ MPG on the highway is good; hybrids commonly achieve 40–60+ MPG. What matters for your wallet is cost per mile: at $3.50/gallon, 25 MPG costs 14.0¢/mile while 35 MPG costs 10.0¢/mile." }, { question: "How do I convert MPG to km/L and L/100km?", answer: "Multiply MPG by 0.425144 for km/L: 30 MPG is about 12.8 km/L. For litres per 100 km, divide 100 by km/L: 100 ÷ 12.8 = 7.8 L/100km. Higher MPG and km/L are better; lower L/100km is better." }, { question: "How much does 10 MPG difference cost per year?", answer: "At 12,000 miles a year and $3.50/gallon: a 25 MPG car burns 480 gallons ($1,680), while a 35 MPG car burns about 343 gallons ($1,200) — roughly $480 a year saved. Enter your own miles and price above to see your figure." }],
     relatedCalcs: lifeRelated("gas-mileage-calculator"),
   },

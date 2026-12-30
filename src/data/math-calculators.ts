@@ -361,35 +361,44 @@ const _mathCalculators: CalculatorConfig[] = [
     name: "Standard Deviation Calculator",
     category: "Math",
     categorySlug: "math",
-    description: "Calculate the mean, variance, and standard deviation of a data set.",
-    metaDescription: "Free standard deviation calculator. Compute mean, variance, and standard deviation for any data set.",
+    description: "Calculate count, sum, mean, population and sample variance, and population and sample standard deviation for any data set.",
+    metaDescription: "Free standard deviation calculator for any data set: paste numbers to get count, sum, mean, population and sample variance and standard deviation.",
+    seoTitle: "Standard Deviation Calculator — Sample/Pop.",
     icon: "hash",
     inputs: [
-      { id: "v1", label: "Value 1", type: "number", defaultValue: 10 },
-      { id: "v2", label: "Value 2", type: "number", defaultValue: 12 },
-      { id: "v3", label: "Value 3", type: "number", defaultValue: 23 },
-      { id: "v4", label: "Value 4", type: "number", defaultValue: 23 },
-      { id: "v5", label: "Value 5", type: "number", defaultValue: 16 },
+      { id: "values", label: "Values (separate with commas, spaces, or new lines)", type: "textarea", defaultValue: "10, 12, 23, 23, 16" },
     ],
     calculate: (v) => {
-      const data = [v.v1, v.v2, v.v3, v.v4, v.v5].filter(x => !isNaN(x));
+      const data = String(v.values ?? "")
+        .split(/[\s,;]+/)
+        .map((token) => token.trim())
+        .filter((token) => /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(token))
+        .map(Number)
+        .filter(Number.isFinite);
       const n = data.length;
-      if (n === 0) return [{ label: "Error", value: "Enter values" }];
-      const mean = data.reduce((a, b) => a + b, 0) / n;
-      const variance = data.reduce((sum, x) => sum + (x - mean) ** 2, 0) / n;
-      const sd = Math.sqrt(variance);
+      if (n === 0) return [{ label: "Error", value: "Enter at least one number" }];
+      const sum = data.reduce((a, b) => a + b, 0);
+      const mean = sum / n;
+      const squaredDifferences = data.reduce((total, x) => total + (x - mean) ** 2, 0);
+      const populationVariance = squaredDifferences / n;
+      const populationSd = Math.sqrt(populationVariance);
+      const sampleVariance = n > 1 ? squaredDifferences / (n - 1) : null;
+      const sampleSd = sampleVariance === null ? null : Math.sqrt(sampleVariance);
       return [
-        { label: "Standard Deviation", value: sd.toFixed(4), highlight: true },
-        { label: "Mean", value: mean.toFixed(4) },
-        { label: "Variance", value: variance.toFixed(4) },
         { label: "Count", value: `${n}` },
+        { label: "Sum", value: sum.toLocaleString(undefined, { maximumFractionDigits: 10 }) },
+        { label: "Mean", value: mean.toFixed(4) },
+        { label: "Population Variance", value: populationVariance.toFixed(4) },
+        { label: "Population Standard Deviation", value: populationSd.toFixed(4), highlight: true },
+        { label: "Sample Variance", value: sampleVariance === null ? "— (needs at least 2 values)" : sampleVariance.toFixed(4) },
+        { label: "Sample Standard Deviation", value: sampleSd === null ? "— (needs at least 2 values)" : sampleSd.toFixed(4) },
       ];
     },
-    formula: { expression: "σ = √(Σ(xᵢ − μ)² / N)", variables: ["μ = Mean", "N = Count", "Population SD"] },
-    howToUse: "Enter up to 5 values. The calculator computes mean, variance, and standard deviation.",
-    faqs: [{ question: "Population vs Sample SD?", answer: "This calculator uses population SD (÷N). For sample SD, divide by N−1. Sample SD is used when your data is a subset of a larger population." },
+    formula: { expression: "Population σ = √(Σ(xᵢ − μ)² / N); Sample s = √(Σ(xᵢ − x̄)² / (N−1))", variables: ["μ/x̄ = Mean", "N = Count", "Use population for a complete set; sample for a subset"] },
+    howToUse: "Paste or type any number of values, separated by commas, spaces, semicolons, or new lines. Blank entries and non-numeric text are ignored. The calculator reports count, sum, mean, and both population and sample variance and standard deviation.",
+    faqs: [{ question: "Population vs Sample SD?", answer: "This calculator reports both. Population SD divides by N and fits a complete set of values. Sample SD divides by N−1 and is used when your data is a subset meant to represent a larger population." },
       { question: "What does a standard deviation of 0 mean?", answer: "All values in the set are identical, so there is no spread at all. Any variation between values produces an SD greater than 0." },
-      { question: "How many numbers can I enter?", answer: "Up to 5 values, matching the five input fields. For the sample above (10, 12, 23, 23, 16), the mean is 16.8 and the standard deviation is 5.4185." }],
+      { question: "How many numbers can I enter?", answer: "As many as you need — paste them into the values box separated by commas, spaces, or new lines. For the starting values (10, 12, 23, 23, 16), the mean is 16.8, population SD is 5.4185, and sample SD is 6.0581." }],
     relatedCalcs: mathRelated("standard-deviation-calculator"),
   },
   // 9. Mean Median Mode
@@ -1034,17 +1043,34 @@ const _mathCalculators: CalculatorConfig[] = [
     name: "Midpoint Calculator",
     category: "Math",
     categorySlug: "math",
-    description: "Find the midpoint between two points (x₁, y₁) and (x₂, y₂) on a coordinate plane — with the distance between the points and the slope of the segment.",
-    metaDescription: "Free midpoint calculator: find the midpoint between two coordinate points, plus the distance and slope. Formula and worked examples included.",
-    seoTitle: "Midpoint Calculator — Midpoint Formula, Distance & Slope",
+    description: "Find the midpoint between two points, or find a missing endpoint from a midpoint and one endpoint — with distance and slope.",
+    metaDescription: "Free midpoint calculator: find a midpoint or missing endpoint from coordinate points, plus distance and slope. Formula and examples included.",
+    seoTitle: "Midpoint Calculator — Formula & Endpoint",
     icon: "hash",
     inputs: [
-      { id: "x1", label: "x₁", type: "number", defaultValue: 2, step: 0.1 },
-      { id: "y1", label: "y₁", type: "number", defaultValue: 3, step: 0.1 },
-      { id: "x2", label: "x₂", type: "number", defaultValue: 8, step: 0.1 },
-      { id: "y2", label: "y₂", type: "number", defaultValue: 7, step: 0.1 },
+      { id: "mode", label: "Mode", type: "select", defaultValue: 0, options: [
+        { value: 0, label: "Find midpoint from two endpoints" },
+        { value: 1, label: "Find missing endpoint from midpoint + endpoint" },
+      ]},
+      { id: "x1", label: "Known endpoint x₁", type: "number", defaultValue: 2, step: 0.1 },
+      { id: "y1", label: "Known endpoint y₁", type: "number", defaultValue: 3, step: 0.1 },
+      { id: "x2", label: "Second endpoint x₂ / Midpoint x in endpoint mode", type: "number", defaultValue: 8, step: 0.1 },
+      { id: "y2", label: "Second endpoint y₂ / Midpoint y in endpoint mode", type: "number", defaultValue: 7, step: 0.1 },
     ],
     calculate: (v) => {
+      if (Math.round(v.mode ?? 0) === 1) {
+        const missingX = 2 * v.x2 - v.x1;
+        const missingY = 2 * v.y2 - v.y1;
+        const dist = Math.sqrt((missingX - v.x1) ** 2 + (missingY - v.y1) ** 2);
+        const slope = missingX === v.x1 ? "undefined (vertical line)" : ((missingY - v.y1) / (missingX - v.x1)).toFixed(4);
+        return [
+          { label: "Missing Endpoint", value: `(${missingX.toFixed(2)}, ${missingY.toFixed(2)})`, highlight: true },
+          { label: "Midpoint Used", value: `(${v.x2.toFixed(2)}, ${v.y2.toFixed(2)})` },
+          { label: "Distance Between Endpoints", value: dist.toFixed(4) },
+          { label: "Slope of Segment", value: slope },
+          { label: "Half-Length (midpoint to each end)", value: (dist / 2).toFixed(4) },
+        ];
+      }
       const mx = (v.x1 + v.x2) / 2;
       const my = (v.y1 + v.y2) / 2;
       const dist = Math.sqrt((v.x2 - v.x1) ** 2 + (v.y2 - v.y1) ** 2);
@@ -1056,9 +1082,9 @@ const _mathCalculators: CalculatorConfig[] = [
         { label: "Half-Length (midpoint to each end)", value: (dist / 2).toFixed(4) },
       ];
     },
-    formula: { expression: "M = ((x₁+x₂)/2, (y₁+y₂)/2)", variables: ["Average of x's and y's"] },
-    howToUse: "Enter the coordinates of the two endpoints, (x₁, y₁) and (x₂, y₂). The calculator averages the x-coordinates and the y-coordinates to give the midpoint, and also shows the distance between the points and the slope of the segment.",
-    faqs: [{ question: "What is the midpoint formula?", answer: "M = ((x₁+x₂)/2, (y₁+y₂)/2) — average the x-coordinates, then average the y-coordinates. For points (2, 3) and (8, 7), the midpoint is ((2+8)/2, (3+7)/2) = (5, 5)." }, { question: "How do I find the other endpoint from the midpoint?", answer: "Rearrange the formula: x₂ = 2×midpoint x − x₁, and the same for y. If the midpoint is (5, 5) and one endpoint is (2, 3), the other is (2×5−2, 2×5−3) = (8, 7)." }, { question: "Does this calculator also find the distance and slope?", answer: "Yes. Distance uses the distance formula, √((x₂−x₁)² + (y₂−y₁)²): for (2, 3) and (8, 7) that is √52 = 7.2111, so the midpoint sits 3.6056 from each end. Slope is (y₂−y₁)/(x₂−x₁) = 4/6 = 0.6667; a vertical segment has undefined slope." }, { question: "What is the midpoint used for?", answer: "Finding centers of line segments and shapes, perpendicular bisectors, and halfway points in geometry, graphics, and mapping — anywhere the exact centre between two points is needed." }],
+    formula: { expression: "M = ((x₁+x₂)/2, (y₁+y₂)/2); missing endpoint = (2Mx−x₁, 2My−y₁)", variables: ["Average the coordinates for a midpoint", "Double the midpoint and subtract the known endpoint to recover the other endpoint"] },
+    howToUse: "Choose a mode. In midpoint mode, enter both endpoints as (x₁, y₁) and (x₂, y₂). In missing-endpoint mode, enter the known endpoint in x₁/y₁ and the midpoint in the x₂/y₂ fields. Distance and slope are shown in both modes.",
+    faqs: [{ question: "What is the midpoint formula?", answer: "M = ((x₁+x₂)/2, (y₁+y₂)/2) — average the x-coordinates, then average the y-coordinates. For points (2, 3) and (8, 7), the midpoint is ((2+8)/2, (3+7)/2) = (5, 5)." }, { question: "How do I find the other endpoint from the midpoint?", answer: "Choose 'Find missing endpoint from midpoint + endpoint', enter the known endpoint in x₁/y₁ and the midpoint in the x₂/y₂ fields. The calculator uses x₂ = 2×midpoint x − x₁, and the same for y. If the midpoint is (5, 5) and one endpoint is (2, 3), the other is (2×5−2, 2×5−3) = (8, 7)." }, { question: "Does this calculator also find the distance and slope?", answer: "Yes. Distance uses the distance formula, √((x₂−x₁)² + (y₂−y₁)²): for (2, 3) and (8, 7) that is √52 = 7.2111, so the midpoint sits 3.6056 from each end. Slope is (y₂−y₁)/(x₂−x₁) = 4/6 = 0.6667; a vertical segment has undefined slope." }, { question: "What is the midpoint used for?", answer: "Finding centers of line segments and shapes, perpendicular bisectors, and halfway points in geometry, graphics, and mapping — anywhere the exact centre between two points is needed." }],
     relatedCalcs: [
       { name: "Distance Formula Calculator", slug: "distance-formula-calculator", icon: "hash", category: "math" },
       { name: "Slope Calculator", slug: "slope-calculator", icon: "hash", category: "math" },
@@ -1341,9 +1367,9 @@ const _mathCalculators: CalculatorConfig[] = [
   // 38. Scientific Notation Calculator
   {
     slug: "scientific-notation-calculator", name: "Scientific Notation Calculator", category: "Math", categorySlug: "math",
-    description: "Convert numbers to scientific notation (a × 10ⁿ), E notation, and engineering notation — or add, subtract, multiply, and divide two numbers already in scientific notation.",
-    metaDescription: "Free scientific notation calculator: convert numbers to and from a × 10ⁿ, E and engineering notation, and add, subtract, multiply or divide in scientific notation.",
-    seoTitle: "Scientific Notation Calculator — Convert, Add, Multiply & Divide",
+    description: "Convert numbers to and from scientific notation (a × 10ⁿ), E notation, and engineering notation — or add, subtract, multiply, and divide two numbers already in scientific notation.",
+    metaDescription: "Free scientific notation calculator: convert to and from a × 10ⁿ, use E/engineering notation, and add, subtract, multiply or divide values.",
+    seoTitle: "Scientific Notation Calculator & Converter",
     icon: "hash",
     inputs: [
       { id: "mode", label: "Mode", type: "select", defaultValue: 0, options: [
@@ -1352,11 +1378,12 @@ const _mathCalculators: CalculatorConfig[] = [
         { value: 2, label: "Subtract (a × 10^b) − (c × 10^d)" },
         { value: 3, label: "Multiply (a × 10^b) × (c × 10^d)" },
         { value: 4, label: "Divide (a × 10^b) ÷ (c × 10^d)" },
+        { value: 5, label: "Convert a × 10^b to decimal" },
       ]},
       { id: "value", label: "Number to convert", type: "number", defaultValue: 9460000000000000, step: 1 },
       { id: "decimals", label: "Decimal places (precision)", type: "number", defaultValue: 4, min: 0, max: 12, step: 1 },
-      { id: "a", label: "Coefficient a", type: "number", defaultValue: 6.022, step: 0.001 },
-      { id: "b", label: "Exponent b", type: "number", defaultValue: 23, step: 1 },
+      { id: "a", label: "Coefficient a (operations / from-notation)", type: "number", defaultValue: 6.022, step: 0.001 },
+      { id: "b", label: "Exponent b (operations / from-notation)", type: "number", defaultValue: 23, step: 1 },
       { id: "c", label: "Coefficient c", type: "number", defaultValue: 1.6, step: 0.001 },
       { id: "d", label: "Exponent d", type: "number", defaultValue: 19, step: 1 },
     ],
@@ -1365,15 +1392,61 @@ const _mathCalculators: CalculatorConfig[] = [
       const fmtSci = (n: number) => {
         if (!isFinite(n)) return "—";
         if (n === 0) return `0 × 10^0`;
-        const exp = Math.floor(Math.log10(Math.abs(n)));
-        const coeff = n / Math.pow(10, exp);
+        let exp = Math.floor(Math.log10(Math.abs(n)));
+        let coeff = Number((n / Math.pow(10, exp)).toFixed(dp));
+        // Rounding can push 9.9999… up to 10; carry it into the exponent
+        // so the coefficient stays normalized (1 ≤ |a| < 10).
+        while (Math.abs(coeff) >= 10) {
+          coeff = Number((coeff / 10).toFixed(dp));
+          exp += 1;
+        }
+        while (coeff !== 0 && Math.abs(coeff) < 1) {
+          coeff = Number((coeff * 10).toFixed(dp));
+          exp -= 1;
+        }
         return `${coeff.toFixed(dp)} × 10^${exp}`;
       };
       const fmtEng = (n: number) => {
         if (!isFinite(n) || n === 0) return n === 0 ? "0 × 10^0" : "—";
-        const exp = Math.floor(Math.log10(Math.abs(n)) / 3) * 3;
-        const coeff = n / Math.pow(10, exp);
+        let exp = Math.floor(Math.log10(Math.abs(n)) / 3) * 3;
+        let coeff = Number((n / Math.pow(10, exp)).toFixed(dp));
+        // Same carry for engineering notation: 999.9999… rounds to 1000,
+        // which must become 1 × 10^(exp+3).
+        while (Math.abs(coeff) >= 1000) {
+          coeff = Number((coeff / 1000).toFixed(dp));
+          exp += 3;
+        }
+        while (coeff !== 0 && Math.abs(coeff) < 1) {
+          coeff = Number((coeff * 1000).toFixed(dp));
+          exp -= 3;
+        }
         return `${coeff.toFixed(dp)} × 10^${exp}`;
+      };
+      const fmtDecimal = (n: number) => {
+        if (!isFinite(n)) return "—";
+        if (n === 0) return "0";
+        if (Math.abs(n) < 1e21 && Math.abs(n) >= 1e-6) {
+          return n.toLocaleString(undefined, { maximumFractionDigits: 20 });
+        }
+        // Expand JavaScript's exponential string so extreme values still
+        // display as decimal form instead of rounding to 0 at 20 places.
+        const [mantissa, exponentText] = n.toString().split("e");
+        const exponent = Number(exponentText);
+        const sign = mantissa.startsWith("-") ? "-" : "";
+        const digits = mantissa.replace("-", "").replace(".", "");
+        const integerDigits = mantissa.replace("-", "").split(".")[0].length;
+        const decimalPosition = integerDigits + exponent;
+        let expanded: string;
+        if (decimalPosition <= 0) {
+          expanded = `0.${"0".repeat(-decimalPosition)}${digits}`;
+        } else if (decimalPosition >= digits.length) {
+          expanded = `${digits}${"0".repeat(decimalPosition - digits.length)}`;
+        } else {
+          expanded = `${digits.slice(0, decimalPosition)}.${digits.slice(decimalPosition)}`;
+        }
+        const [integerPart, fractionPart] = expanded.split(".");
+        const groupedInteger = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        return sign + groupedInteger + (fractionPart ? `.${fractionPart}` : "");
       };
       const mode = Math.round(v.mode ?? 0);
       if (mode === 0) {
@@ -1382,8 +1455,18 @@ const _mathCalculators: CalculatorConfig[] = [
           { label: "Scientific Notation", value: fmtSci(x), highlight: true },
           { label: "E Notation", value: isFinite(x) ? x.toExponential(dp) : "—" },
           { label: "Engineering Notation", value: fmtEng(x) },
-          { label: "Standard (Decimal) Form", value: isFinite(x) ? x.toLocaleString(undefined, { maximumFractionDigits: 20 }) : "—" },
+          { label: "Standard (Decimal) Form", value: fmtDecimal(x) },
           { label: "Order of Magnitude", value: x === 0 ? "0" : `10^${Math.floor(Math.log10(Math.abs(x)))}` },
+        ];
+      }
+      if (mode === 5) {
+        const x = v.a * Math.pow(10, v.b);
+        return [
+          { label: "Decimal Form", value: fmtDecimal(x), highlight: true },
+          { label: "Scientific Notation", value: fmtSci(x) },
+          { label: "E Notation", value: isFinite(x) ? x.toExponential(dp) : "—" },
+          { label: "Engineering Notation", value: fmtEng(x) },
+          { label: "Input", value: `${v.a} × 10^${v.b}` },
         ];
       }
       const x = v.a * Math.pow(10, v.b);
@@ -1397,12 +1480,12 @@ const _mathCalculators: CalculatorConfig[] = [
         { label: "Result (Scientific)", value: fmtSci(r), highlight: true },
         { label: "Result (E Notation)", value: isFinite(r) ? r.toExponential(dp) : "—" },
         { label: "Result (Engineering)", value: fmtEng(r) },
-        { label: "Result (Decimal)", value: isFinite(r) ? r.toLocaleString(undefined, { maximumFractionDigits: 20 }) : "Undefined" },
+        { label: "Result (Decimal)", value: isFinite(r) ? fmtDecimal(r) : "Undefined" },
         { label: "Operation", value: `(${v.a} × 10^${v.b}) ${symbol} (${v.c} × 10^${v.d})` },
       ];
     },
     formula: { expression: "a × 10ⁿ where 1 ≤ |a| < 10 and n is an integer", variables: ["n = floor(log₁₀|x|)", "Engineering: n is a multiple of 3"] },
-    howToUse: "Choose a mode. To convert a number, enter it in the 'Number to convert' field. To perform an operation, pick Add/Subtract/Multiply/Divide and enter the coefficients and exponents for both numbers. Use the precision field to control how many decimal places appear in the coefficient.",
+    howToUse: "Choose a mode. To convert a decimal number, enter it in the 'Number to convert' field. To convert back from scientific notation, choose 'Convert a × 10^b to decimal' and enter coefficient a and exponent b. To perform an operation, pick Add/Subtract/Multiply/Divide and enter the coefficients and exponents for both numbers. Use the precision field to control how many decimal places appear in the coefficient.",
     longExplanation: "scientific-notation",
     faqs: [
       { question: "How do I write a number in scientific notation on a calculator?", answer: "Most calculators use the EE or EXP key. To enter 6.022 × 10²³, press 6.022, then EE (or EXP), then 23. The display usually shows it as 6.022E23 or 6.022 23. On phone calculators, switch to scientific mode and use the same EE button." },
@@ -1410,6 +1493,7 @@ const _mathCalculators: CalculatorConfig[] = [
       { question: "How do I write 60,500 in scientific notation?", answer: "Move the decimal 4 places to the left: 60,500 = 6.05 × 10⁴." },
       { question: "How do I write 16,900,000 in scientific notation?", answer: "Move the decimal 7 places to the left: 16,900,000 = 1.69 × 10⁷." },
       { question: "How do you do operations with scientific notation?", answer: "For × and ÷, multiply/divide the coefficients and add/subtract the exponents. For + and −, first rewrite both numbers with the same exponent, then add or subtract the coefficients." },
+      { question: "How do I convert scientific notation to decimal form?", answer: "Choose 'Convert a × 10^b to decimal', then enter the coefficient as a and the exponent as b. For example, a = 6.05 and b = 4 gives 6.05 × 10⁴ = 60,500. A positive exponent moves the decimal point right; a negative exponent moves it left." },
       { question: "How do you work out force using a calculator?", answer: "Use Newton's second law F = m × a. Multiply the mass (kg) by the acceleration (m/s²). For example, 1500 kg × 9.8 m/s² = 14,700 N. Our Force Calculator does this automatically." },
       { question: "What is E notation?", answer: "E notation is a calculator-friendly form of scientific notation. 6.022 × 10²³ is written as 6.022E23 or 6.022e23." },
       { question: "When is scientific notation used?", answer: "It is used for very large numbers (speed of light: 3 × 10⁸ m/s) and very small numbers (electron mass: 9.1 × 10⁻³¹ kg) common in science, engineering, and finance." },

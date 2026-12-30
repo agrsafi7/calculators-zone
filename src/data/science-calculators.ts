@@ -206,8 +206,9 @@ const _scienceCalculators: CalculatorConfig[] = [
   },
   {
     slug: "voltage-calculator", name: "Voltage Calculator", category: "Science", categorySlug: "science",
-    description: "Calculate voltage from current and resistance using Ohm's law (V = IR).",
-    metaDescription: "Free voltage calculator. Calculate voltage, current, or resistance with Ohm's law (V = I × R) — full unit support and step-by-step working.",
+    description: "Calculate voltage, current, or resistance using Ohm's law (V = I × R), with power P = V × I in the working.",
+    metaDescription: "Free voltage calculator. Calculate voltage, current, or resistance with Ohm's law (V = I × R), μV to kV units, power, and step-by-step working.",
+    seoTitle: "Voltage Calculator — Ohm's Law",
     icon: "flask",
     inputs: [
       { id: "current", label: "Current (A)", type: "number", defaultValue: 2, step: 0.01 },
@@ -221,8 +222,8 @@ const _scienceCalculators: CalculatorConfig[] = [
         { label: "Power", value: `${power.toFixed(2)} W` },
       ];
     },
-    formula: { expression: "V = I × R", variables: ["I = Current (Amps)", "R = Resistance (Ohms)"] },
-    howToUse: "Enter current and resistance to calculate voltage.",
+    formula: { expression: "V = I × R; P = V × I", variables: ["I = Current (Amps)", "R = Resistance (Ohms)", "P = Power (Watts)"] },
+    howToUse: "Enter current and resistance to calculate voltage and power, or use the Solve For control on the live calculator for current or resistance.",
     faqs: [
       { question: "What is Ohm's law?", answer: "Ohm's law states that voltage across a conductor is proportional to the current through it: V = I × R." },
       { question: "What is the unit of voltage?", answer: "The volt (V), equal to one joule per coulomb." },
@@ -230,7 +231,7 @@ const _scienceCalculators: CalculatorConfig[] = [
       { question: "Does Ohm's law apply to AC circuits?", answer: "It applies in instantaneous form. For AC analysis you usually use impedance Z instead of plain resistance R." },
       { question: "How do I size an LED resistor?", answer: "Use R = (Vsupply − Vled) ÷ Iled. For a 5 V supply, 2 V LED, 20 mA: R = (5 − 2) ÷ 0.02 = 150 Ω." },
       { question: "What if my component is non-ohmic?", answer: "Diodes, transistors, and some sensors have nonlinear V–I curves. Use their datasheet rather than Ohm's law alone." },
-      { question: "Why is power not in this calculator?", answer: "Power is a separate but related formula: P = V × I, or P = I²R, or P = V²/R. Use a power calculator for that." },
+      { question: "Is power included?", answer: "Yes. The working also calculates power with P = V × I (equivalently P = I²R or P = V²/R)." },
       { question: "What ranges does this support?", answer: "Voltage μV to kV, current μA to A, resistance Ω to MΩ — switch units inline." },
     ],
     relatedCalcs: sciRelated("voltage-calculator"),

@@ -746,39 +746,63 @@ export const otherCalculatorsExtended: CalculatorConfig[] = [
   },
   {
     slug: "shipping-cost-calculator", name: "Shipping Cost Calculator", category: "Other Calculators", categorySlug: "other",
-    description: "Estimate shipping costs from package weight and dimensions, including dimensional (DIM) weight — the charge carriers apply to large, light boxes — with ground and express estimates.",
-    metaDescription: "Free shipping cost calculator with dimensional weight: enter weight and box dimensions to estimate ground and express shipping and see your billable weight.",
-    seoTitle: "Shipping Cost Calculator — Dimensional Weight & Billable Weight",
+    description: "Estimate shipping costs by carrier from package weight and dimensions, including dimensional (DIM) weight — the charge carriers apply to large, light boxes — with ground and express estimates.",
+    metaDescription: "Shipping cost estimator with carrier DIM-weight rules for USPS, UPS and FedEx. Enter lb/in or kg/cm to see billable weight and rough ground/express costs.",
+    seoTitle: "Shipping Cost Calculator — DIM Weight",
     icon: "layers",
     inputs: [
-      { id: "weight", label: "Weight (lbs)", type: "number", defaultValue: 5, step: 0.5 },
-      { id: "length", label: "Length (in)", type: "number", defaultValue: 16 },
-      { id: "width", label: "Width (in)", type: "number", defaultValue: 12 },
-      { id: "height", label: "Height (in)", type: "number", defaultValue: 10 },
-      { id: "divisor", label: "DIM Divisor", type: "select", defaultValue: 139, options: [
-        { value: 139, label: "139 — USPS & UPS Daily Rates" },
-        { value: 166, label: "166 — UPS Retail Rates" },
+      { id: "carrier", label: "Carrier", type: "select", defaultValue: 1, options: [
+        { value: 1, label: "USPS (DIM only over 1 ft³, divisor 139)" },
+        { value: 2, label: "UPS Daily Rates (divisor 139)" },
+        { value: 3, label: "FedEx (divisor 139)" },
       ]},
+      { id: "units", label: "Units", type: "select", defaultValue: 1, options: [
+        { value: 1, label: "Imperial (lb and inches)" },
+        { value: 2, label: "Metric (kg and cm)" },
+      ]},
+      { id: "weight", label: "Weight (lb or kg)", type: "number", defaultValue: 5, step: 0.5, min: 0 },
+      { id: "length", label: "Length (in or cm)", type: "number", defaultValue: 16, min: 0 },
+      { id: "width", label: "Width (in or cm)", type: "number", defaultValue: 12, min: 0 },
+      { id: "height", label: "Height (in or cm)", type: "number", defaultValue: 10, min: 0 },
     ],
     calculate: (v) => {
-      const divisor = v.divisor === 166 ? 166 : 139;
-      // Carriers round each dimension up to the next whole inch (USPS).
-      const volume = Math.ceil(v.length) * Math.ceil(v.width) * Math.ceil(v.height);
+      if (!(v.weight > 0) || !(v.length > 0) || !(v.width > 0) || !(v.height > 0)) {
+        return [{ label: "Error", value: "Enter weight and dimensions above zero", highlight: true }];
+      }
+      const metric = Math.round(v.units) === 2;
+      const actualWeight = metric ? v.weight / 0.45359237 : v.weight;
+      const lengthIn = metric ? v.length / 2.54 : v.length;
+      const widthIn = metric ? v.width / 2.54 : v.width;
+      const heightIn = metric ? v.height / 2.54 : v.height;
+      // Carriers round each dimension up to the next whole inch.
+      const volume = Math.ceil(lengthIn) * Math.ceil(widthIn) * Math.ceil(heightIn);
+      const divisor = 139;
       const dimWeight = volume / divisor;
-      const billableWeight = Math.ceil(Math.max(v.weight, dimWeight));
+      const carrier = Math.round(v.carrier);
+      const dimApplies = carrier !== 1 || volume > 1728;
+      const appliedDimWeight = dimApplies ? dimWeight : 0;
+      const billableWeight = Math.ceil(Math.max(actualWeight, appliedDimWeight));
       const groundCost = billableWeight * 1.5 + 5;
       const expressCost = billableWeight * 3.5 + 15;
+      const carrierRule = carrier === 1
+        ? (dimApplies ? "USPS: DIM applies because volume is over 1,728 in³; divisor 139" : "USPS: DIM does not apply at or below 1,728 in³")
+        : carrier === 2
+          ? "UPS Daily Rates assumption: divisor 139; DIM compared with actual weight"
+          : "FedEx assumption: divisor 139; DIM compared with actual weight";
       return [
-        { label: "Ground (est)", value: fmt(groundCost), highlight: true },
-        { label: "Express (est)", value: fmt(expressCost) },
+        { label: "Ground Estimate (illustrative rate)", value: fmt(groundCost), highlight: true },
+        { label: "Express Estimate (illustrative rate)", value: fmt(expressCost) },
         { label: "Billable Weight", value: billableWeight + " lbs (rounded up)" },
-        { label: "Dimensional Weight", value: dimWeight.toFixed(2) + " lbs" },
+        { label: "Actual Weight", value: actualWeight.toFixed(2) + " lbs" },
+        { label: "Dimensional Weight", value: dimWeight.toFixed(2) + " lbs" + (dimApplies ? "" : " (not applied)") },
         { label: "Package Volume", value: volume.toLocaleString() + " in³ (" + (volume / 1728).toFixed(2) + " ft³)" },
+        { label: "Carrier Rule Used", value: carrierRule },
+        { label: "Price Basis", value: "Rough comparison only — flat illustrative $/lb rates, not a carrier quote" },
       ];
     },
-    formula: { expression: "Dim Weight = L×W×H ÷ Divisor", variables: ["Divisor 139 (USPS, UPS Daily) or 166 (UPS Retail)", "Billable = greater of actual and dimensional weight, rounded up to the next lb", "Cost rates are illustrative estimates"] },
-    howToUse: "Weigh your package and measure its length, width, and height in inches (fractions round up). Pick the DIM divisor for your carrier rate, and the calculator shows the dimensional weight, the billable weight carriers will charge for, and estimated ground and express costs.",
-    faqs: [{ question: "What is dimensional weight?", answer: "Dimensional (DIM) weight prices the space a package takes up: length × width × height ÷ divisor. Carriers charge whichever is greater, actual weight or DIM weight. USPS applies DIM weight to packages over 1 cubic foot (1,728 cubic inches) and divides by 139; UPS uses 139 for Daily Rates and 166 for Retail Rates." }, { question: "How is billable weight rounded?", answer: "Dimensions round up to the next whole inch and the billable weight rounds up to the next whole pound. USPS's own example: a 16 × 12 × 10 inch box weighing 5 lb has a DIM weight of 1,920 ÷ 139 = 13.81 lb, so it bills at 14 lb." }, { question: "Why does a light box sometimes cost more than a heavy one?", answer: "Because space costs money in a truck or plane. A 5 lb box measuring 24 × 18 × 18 inches has a dimensional weight of 7,776 ÷ 139 = 55.9 lb, so it bills at 56 lb — more than ten times its actual weight. A smaller box is the cheapest fix." }, { question: "Are these real carrier prices?", answer: "No. The cost figures use flat illustrative rates — ground $1.50/lb + $5, express $3.50/lb + $15 — so you can compare box sizes. The DIM and billable weights follow carrier rules, but real prices depend on carrier, destination zone, and service; always get a live quote before shipping." }],
+    formula: { expression: "DIM Weight = L×W×H ÷ 139; Billable = greater applicable weight", variables: ["USPS: DIM applies only over 1,728 in³ (1 ft³), divisor 139", "UPS Daily Rates and FedEx assumption here: divisor 139", "Billable weight rounds up to the next lb; dollar rates are illustrative estimates"] },
+    howToUse: "Choose the carrier and units, weigh your package, and measure length, width and height (fractions round up to whole inches after conversion). USPS dimensional weight is applied only when the rounded volume is over 1 cubic foot; the UPS Daily Rates and FedEx options use divisor 139 and compare DIM with actual weight. Dollar figures are rough illustrative estimates for comparing box sizes, not live carrier prices.",
+    faqs: [{ question: "What is dimensional weight?", answer: "Dimensional (DIM) weight prices the space a package takes up: length × width × height ÷ divisor. USPS applies DIM weight only to packages over 1 cubic foot (1,728 cubic inches) and divides by 139, so a 12 × 10 × 8 inch, 5 lb box bills at its 5 lb actual weight with USPS. This calculator's UPS Daily Rates and FedEx options divide by 139 and charge the greater of actual or DIM weight, so that same box bills at 7 lb there." }, { question: "How is billable weight rounded?", answer: "Dimensions round up to the next whole inch and the billable weight rounds up to the next whole pound. USPS's own example: a 16 × 12 × 10 inch box weighing 5 lb has a DIM weight of 1,920 ÷ 139 = 13.81 lb, so it bills at 14 lb." }, { question: "Why does a light box sometimes cost more than a heavy one?", answer: "Because space costs money in a truck or plane. A 5 lb box measuring 24 × 18 × 18 inches has a dimensional weight of 7,776 ÷ 139 = 55.9 lb, so it bills at 56 lb — more than ten times its actual weight. A smaller box is the cheapest fix." }, { question: "Are these real carrier prices?", answer: "No. The cost figures use flat illustrative rates — ground $1.50/lb + $5, express $3.50/lb + $15 — so you can compare box sizes. The DIM and billable weights follow the carrier rules stated above, but real prices depend on carrier, destination zone, and service; always get a live quote before shipping." }],
     relatedCalcs: [
       { name: "Discount Calculator", slug: "discount-calculator", icon: "layers", category: "other" },
       { name: "Profit Margin Calculator", slug: "profit-margin-calculator", icon: "layers", category: "finance" },

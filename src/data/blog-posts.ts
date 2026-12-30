@@ -22,6 +22,7 @@ export interface BlogPost {
   publishDate: string; // ISO date the post becomes visible on /blog
   category: string;
   readMinutes: number;
+  image?: string; // featured image path under /images/blog/
   related: BlogRelatedTool[];
   sections: BlogSection[];
 }
@@ -35,6 +36,7 @@ export const blogPosts: BlogPost[] = [
     publishDate: "2026-12-30",
     category: "Finance",
     readMinutes: 6,
+    image: "/images/blog/how-much-house-can-i-afford.svg",
     related: [{ name: "Mortgage Calculator", path: "/finance/mortgage-calculator" }],
     sections: [
       {
@@ -120,6 +122,7 @@ export const blogPosts: BlogPost[] = [
     publishDate: "2026-12-30",
     category: "Finance",
     readMinutes: 6,
+    image: "/images/blog/what-is-pmi-private-mortgage-insurance.svg",
     related: [{ name: "Mortgage Calculator", path: "/finance/mortgage-calculator" }],
     sections: [
       {
@@ -202,6 +205,7 @@ export const blogPosts: BlogPost[] = [
     publishDate: "2026-12-30",
     category: "Finance",
     readMinutes: 6,
+    image: "/images/blog/15-year-vs-30-year-mortgage.svg",
     related: [{ name: "Mortgage Calculator", path: "/finance/mortgage-calculator" }],
     sections: [
       {
@@ -292,6 +296,7 @@ export const blogPosts: BlogPost[] = [
     publishDate: "2026-12-30",
     category: "Finance",
     readMinutes: 6,
+    image: "/images/blog/student-loan-repayment-plans-explained.svg",
     related: [{ name: "Student Loan Calculator", path: "/finance/student-loan-calculator" }],
     sections: [
       {
@@ -380,6 +385,7 @@ export const blogPosts: BlogPost[] = [
   publishDate: "2026-12-30",
   category: "Math",
   readMinutes: 6,
+    image: "/images/blog/scientific-notation-explained.svg",
   related: [{ name: "Scientific Notation Calculator", path: "/math/scientific-notation-calculator" }],
   sections: [
     {
@@ -468,6 +474,7 @@ export const blogPosts: BlogPost[] = [
   publishDate: "2026-12-30",
   category: "Math",
   readMinutes: 6,
+    image: "/images/blog/midpoint-formula-explained.svg",
   related: [{ name: "Midpoint Calculator", path: "/math/midpoint-calculator" }],
   sections: [
     {
@@ -542,6 +549,7 @@ export const blogPosts: BlogPost[] = [
   publishDate: "2026-12-30",
   category: "Datetime",
   readMinutes: 6,
+    image: "/images/blog/how-to-count-business-days.svg",
   related: [{ name: "Business Days Calculator", path: "/datetime/business-days-calculator" }, { name: "Date Calculator", path: "/datetime/date-calculator" }],
   sections: [
     {
@@ -613,6 +621,7 @@ export const blogPosts: BlogPost[] = [
   publishDate: "2026-12-30",
   category: "Conversions",
   readMinutes: 5,
+    image: "/images/blog/pounds-to-kilograms-conversion-chart.svg",
   related: [{ name: "Weight Converter", path: "/conversions/weight-converter" }],
   sections: [
     {
@@ -688,6 +697,7 @@ export const blogPosts: BlogPost[] = [
     publishDate: "2026-12-30",
     category: "Finance",
     readMinutes: 5,
+    image: "/images/blog/car-loan-payment-explained.svg",
     related: [{ name: "Auto Loan Calculator", path: "/finance/auto-loan-calculator" }],
     sections: [
       {
@@ -766,6 +776,7 @@ export const blogPosts: BlogPost[] = [
     publishDate: "2026-12-30",
     category: "Math",
     readMinutes: 5,
+    image: "/images/blog/population-vs-sample-standard-deviation.svg",
     related: [{ name: "Standard Deviation Calculator", path: "/math/standard-deviation-calculator" }],
     sections: [
       {
@@ -852,6 +863,7 @@ export const blogPosts: BlogPost[] = [
     publishDate: "2026-12-30",
     category: "Lifestyle",
     readMinutes: 5,
+    image: "/images/blog/cooking-time-per-pound-roasting-chart.svg",
     related: [{ name: "Cooking Time Calculator", path: "/other/cooking-time-calculator" }],
     sections: [
       {
@@ -931,6 +943,7 @@ export const blogPosts: BlogPost[] = [
     publishDate: "2026-12-30",
     category: "Lifestyle",
     readMinutes: 5,
+    image: "/images/blog/how-to-calculate-mpg-gas-mileage.svg",
     related: [{ name: "Gas Mileage Calculator", path: "/lifestyle/gas-mileage-calculator" }],
     sections: [
       {

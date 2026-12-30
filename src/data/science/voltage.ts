@@ -1,8 +1,9 @@
 import type { ScienceCalculatorConfig } from "./types";
 
 const voltUnits = [
-  { label: "V", toBase: 1 },
+  { label: "μV", toBase: 0.000001 },
   { label: "mV", toBase: 0.001 },
+  { label: "V", toBase: 1 },
   { label: "kV", toBase: 1000 },
 ];
 const currentUnits = [
@@ -22,14 +23,14 @@ export const voltageConfig: ScienceCalculatorConfig = {
   subCategory: "Electricity",
   title: "Voltage Calculator (Ohm's Law)",
   shortDescription:
-    "Calculate voltage, current, or resistance using Ohm's law V = I × R. Switch between V/mV/kV, A/mA/μA, Ω/kΩ/MΩ with one click.",
-  metaTitle: "Voltage Calculator — Ohm's Law V = I × R",
+    "Calculate voltage, current, or resistance using Ohm's law V = I × R, with power P = V × I in the working. Switch between μV/mV/V/kV, A/mA/μA, Ω/kΩ/MΩ with one click.",
+  metaTitle: "Voltage Calculator — Ohm's Law",
   metaDescription:
-    "Free voltage calculator. Calculate voltage, current, or resistance with Ohm's law (V = I × R) — full unit support and step-by-step working.",
+    "Free voltage calculator. Calculate voltage, current, or resistance with Ohm's law (V = I × R), μV to kV units, power, and step-by-step working.",
   keywords: "voltage calculator, ohms law calculator, V = IR, current resistance, electrical calculator",
   formulaPreview: "V = I × R",
   variables: [
-    { key: "V", label: "Voltage", symbol: "V", baseUnit: "V", units: voltUnits, defaultValue: 12, placeholder: "e.g. 12" },
+    { key: "V", label: "Voltage", symbol: "V", baseUnit: "V", units: voltUnits, defaultUnit: "V", defaultValue: 12, placeholder: "e.g. 12" },
     { key: "I", label: "Current", symbol: "I", baseUnit: "A", units: currentUnits, defaultValue: 2, placeholder: "e.g. 2" },
     { key: "R", label: "Resistance", symbol: "R", baseUnit: "Ω", units: resistanceUnits, defaultValue: 6, placeholder: "e.g. 6" },
   ],
@@ -37,35 +38,47 @@ export const voltageConfig: ScienceCalculatorConfig = {
   defaultTarget: "V",
   resultUnit: { V: "V", I: "A", R: "Ω" },
   solve: (target, b) => {
+    const formatPower = (watts: number) => {
+      const abs = Math.abs(watts);
+      if (abs >= 1000) return `${(watts / 1000).toFixed(4)} kW`;
+      if (abs > 0 && abs < 0.001) return `${(watts * 1000).toFixed(4)} mW`;
+      return `${watts.toFixed(4)} W`;
+    };
     if (target === "V") {
       const value = b.I * b.R;
+      const power = value * b.I;
       return {
         value, unit: "V", formula: "V = I × R",
         steps: [
           { line: `I = ${b.I} A, R = ${b.R} Ω` },
           { line: `V = I × R = ${b.I} × ${b.R}` },
           { line: `V = ${value.toFixed(4)} V` },
+          { line: `Power: P = V × I = ${value} × ${b.I} = ${formatPower(power)}` },
         ],
       };
     }
     if (target === "I") {
       const value = b.V / b.R;
+      const power = b.V * value;
       return {
         value, unit: "A", formula: "I = V ÷ R",
         steps: [
           { line: `V = ${b.V} V, R = ${b.R} Ω` },
           { line: `I = V ÷ R = ${b.V} ÷ ${b.R}` },
           { line: `I = ${value.toFixed(6)} A` },
+          { line: `Power: P = V × I = ${b.V} × ${value} = ${formatPower(power)}` },
         ],
       };
     }
     const value = b.V / b.I;
+    const power = b.V * b.I;
     return {
       value, unit: "Ω", formula: "R = V ÷ I",
       steps: [
         { line: `V = ${b.V} V, I = ${b.I} A` },
         { line: `R = V ÷ I = ${b.V} ÷ ${b.I}` },
         { line: `R = ${value.toFixed(4)} Ω` },
+        { line: `Power: P = V × I = ${b.V} × ${b.I} = ${formatPower(power)}` },
       ],
     };
   },
@@ -105,7 +118,7 @@ export const voltageConfig: ScienceCalculatorConfig = {
     { q: "Does Ohm's law apply to AC circuits?", a: "It applies in instantaneous form. For AC analysis you usually use impedance Z instead of plain resistance R." },
     { q: "How do I size an LED resistor?", a: "Use R = (Vsupply − Vled) ÷ Iled. For a 5 V supply, 2 V LED, 20 mA: R = (5 − 2) ÷ 0.02 = 150 Ω." },
     { q: "What if my component is non-ohmic?", a: "Diodes, transistors, and some sensors have nonlinear V–I curves. Use their datasheet rather than Ohm's law alone." },
-    { q: "Why is power not in this calculator?", a: "Power is a separate but related formula: P = V × I, or P = I²R, or P = V²/R. Use a power calculator for that." },
+    { q: "Is power included?", a: "Yes. After solving for voltage, current, or resistance, the step-by-step working also calculates power with P = V × I (equivalently P = I²R or P = V²/R)." },
     { q: "What ranges does this support?", a: "Voltage μV to kV, current μA to A, resistance Ω to MΩ — switch units inline." },
   ],
   related: [
@@ -118,7 +131,7 @@ Ohm's law is the workhorse of every electronics course. It says voltage across a
 
 ## Units that actually match the bench
 
-Bench measurements rarely give you tidy SI numbers. Currents come in milliamps or microamps; voltages in millivolts or kilovolts; resistors in kilo- or megaohms. The unit selectors next to each input let you stay in whatever scale you're working in, and the calculator converts to volts, amperes, and ohms internally before applying the formula.
+Bench measurements rarely give you tidy SI numbers. Currents come in milliamps or microamps; voltages in microvolts, millivolts or kilovolts; resistors in kilo- or megaohms. The unit selectors next to each input let you stay in whatever scale you're working in, and the calculator converts to volts, amperes, and ohms internally before applying the formula. The working also reports power, P = V × I.
 
 ## When Ohm's law isn't enough
 

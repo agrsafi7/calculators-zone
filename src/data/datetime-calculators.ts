@@ -25,6 +25,71 @@ const dtRelated = (exclude: string) => [
   { name: "Countdown", slug: "countdown-calculator", icon: "clock", category: "datetime" },
 ].filter((c) => c.slug !== exclude);
 
+
+// --- UTC calendar helpers (DST-proof: all maths on whole day numbers) ---
+const DAY_MS = 86400000;
+const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const isLeapYear = (y: number) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+const daysInMonth = (y: number, m: number) =>
+  [31, isLeapYear(y) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1];
+const isValidYMD = (y: number, m: number, d: number) =>
+  Number.isInteger(y) && Number.isInteger(m) && Number.isInteger(d) &&
+  y >= 1 && y <= 9999 && m >= 1 && m <= 12 && d >= 1 && d <= daysInMonth(y, m);
+const dayNum = (y: number, m: number, d: number) => Math.round(Date.UTC(y, m - 1, d) / DAY_MS);
+const fromDayNum = (n: number) => {
+  const dt = new Date(n * DAY_MS);
+  return { y: dt.getUTCFullYear(), m: dt.getUTCMonth() + 1, d: dt.getUTCDate(), dow: dt.getUTCDay() };
+};
+const fmtDayNum = (n: number) => {
+  const p = fromDayNum(n);
+  return `${DAY_NAMES[p.dow]}, ${MONTH_NAMES[p.m - 1]} ${p.d}, ${p.y}`;
+};
+const invalidDateResult = [
+  { label: "Error", value: "Invalid date \u2014 please check the day, month and year", highlight: true },
+];
+const nthWeekdayOfMonth = (y: number, m: number, dow: number, nth: number) => {
+  const first = dayNum(y, m, 1);
+  return first + ((dow - fromDayNum(first).dow + 7) % 7) + (nth - 1) * 7;
+};
+const lastWeekdayOfMonth = (y: number, m: number, dow: number) => {
+  const last = dayNum(y, m, daysInMonth(y, m));
+  return last - ((fromDayNum(last).dow - dow + 7) % 7);
+};
+// US federal holidays as observed day numbers (fixed-date holidays falling
+// on a weekend shift to the nearest weekday: Saturday -> Friday before,
+// Sunday -> Monday after).
+const federalHolidaySet = (fromYear: number, toYear: number) => {
+  const set = new Set<number>();
+  for (let y = fromYear; y <= toYear; y++) {
+    const fixed: [number, number][] = [[1, 1], [7, 4], [11, 11], [12, 25]];
+    if (y >= 2021) fixed.push([6, 19]); // Juneteenth, federal since 2021
+    for (const [m, d] of fixed) {
+      let n = dayNum(y, m, d);
+      const dow = fromDayNum(n).dow;
+      if (dow === 6) n -= 1;
+      else if (dow === 0) n += 1;
+      set.add(n);
+    }
+    set.add(nthWeekdayOfMonth(y, 1, 1, 3)); // Martin Luther King Jr. Day
+    set.add(nthWeekdayOfMonth(y, 2, 1, 3)); // Presidents Day
+    set.add(lastWeekdayOfMonth(y, 5, 1)); // Memorial Day
+    set.add(nthWeekdayOfMonth(y, 9, 1, 1)); // Labor Day
+    set.add(nthWeekdayOfMonth(y, 10, 1, 2)); // Columbus Day
+    set.add(nthWeekdayOfMonth(y, 11, 4, 4)); // Thanksgiving
+  }
+  return set;
+};
+// Add calendar months to a day number, clamping the day to the target
+// month's length (Jan 31 + 1 month = Feb 28/29).
+const addMonthsToDayNum = (n: number, months: number) => {
+  const p = fromDayNum(n);
+  const total = p.y * 12 + (p.m - 1) + months;
+  const y = Math.floor(total / 12);
+  const m = (total % 12) + 1;
+  return dayNum(y, m, Math.min(p.d, daysInMonth(y, m)));
+};
+
 const _datetimeCalculators: CalculatorConfig[] = [
   {
     slug: "age-calculator", name: "Age Calculator", category: "Date & Time", categorySlug: "datetime",
@@ -157,42 +222,102 @@ const _datetimeCalculators: CalculatorConfig[] = [
   },
   {
     slug: "business-days-calculator", name: "Business Days Calculator", category: "Date & Time", categorySlug: "datetime",
-    description: "Calculate the number of business days (weekdays) between two dates, excluding weekends.",
-    metaDescription: "Free business days calculator. Count weekdays between two dates, excluding weekends.",
+    description: "Count business days between two dates excluding weekends and optionally US federal holidays, or add and subtract business days from a start date.",
+    metaDescription: "Free business days calculator. Count weekdays between two dates, exclude US federal holidays, or add and subtract business days from any start date.",
+    seoTitle: "Business Days Calculator \u2014 Add Days & Holidays",
     icon: "clock",
     inputs: [
-      { id: "y1", label: "Start Year", type: "number", defaultValue: 2025, min: 1900 },
+      { id: "mode", label: "Mode", type: "select", defaultValue: 0, options: [
+        { value: 0, label: "Count business days between two dates" },
+        { value: 1, label: "Add / subtract business days" },
+      ]},
+      { id: "y1", label: "Start Year", type: "number", defaultValue: 2025, min: 1900, max: 2100 },
       { id: "m1", label: "Start Month", type: "number", defaultValue: 1, min: 1, max: 12 },
       { id: "d1", label: "Start Day", type: "number", defaultValue: 6, min: 1, max: 31 },
-      { id: "y2", label: "End Year", type: "number", defaultValue: 2025, min: 1900 },
-      { id: "m2", label: "End Month", type: "number", defaultValue: 1, min: 1, max: 12 },
-      { id: "d2", label: "End Day", type: "number", defaultValue: 31, min: 1, max: 31 },
+      { id: "y2", label: "End Year (count mode)", type: "number", defaultValue: 2025, min: 1900, max: 2100 },
+      { id: "m2", label: "End Month (count mode)", type: "number", defaultValue: 1, min: 1, max: 12 },
+      { id: "d2", label: "End Day (count mode)", type: "number", defaultValue: 31, min: 1, max: 31 },
+      { id: "excludeHolidays", label: "Exclude US federal holidays?", type: "select", defaultValue: 0, options: [
+        { value: 0, label: "No \u2014 weekends only" },
+        { value: 1, label: "Yes \u2014 weekends + federal holidays" },
+      ]},
+      { id: "direction", label: "Direction (add mode)", type: "select", defaultValue: 0, options: [
+        { value: 0, label: "Add business days" },
+        { value: 1, label: "Subtract business days" },
+      ]},
+      { id: "n", label: "Business days to add/subtract (add mode)", type: "number", defaultValue: 10, min: 0, max: 26000 },
     ],
     calculate: (v) => {
-      const start = new Date(v.y1, v.m1 - 1, v.d1);
-      const end = new Date(v.y2, v.m2 - 1, v.d2);
+      const y1 = Math.round(v.y1), m1 = Math.round(v.m1), d1 = Math.round(v.d1);
+      if (!isValidYMD(y1, m1, d1)) return invalidDateResult;
+      const start = dayNum(y1, m1, d1);
+      const excludeHolidays = v.excludeHolidays === 1;
+      const isBusinessDay = (n: number, holidays: Set<number> | null) => {
+        const dow = fromDayNum(n).dow;
+        return dow !== 0 && dow !== 6 && !(holidays && holidays.has(n));
+      };
+      if (v.mode === 1) {
+        const count = Math.round(Math.abs(v.n));
+        if (count > 26000) {
+          return [{ label: "Error", value: "Range too large \u2014 keep it under 26,000 business days (about 100 years)", highlight: true }];
+        }
+        const dir = v.direction === 1 ? -1 : 1;
+        const yearSpan = Math.ceil(count / 260) + 2;
+        const holidays = excludeHolidays ? federalHolidaySet(y1 - yearSpan, y1 + yearSpan) : null;
+        let cur = start;
+        let remaining = count;
+        while (remaining > 0) {
+          cur += dir;
+          if (isBusinessDay(cur, holidays)) remaining--;
+        }
+        return [
+          { label: "Result Date", value: fmtDayNum(cur), highlight: true },
+          { label: "Day of Week", value: DAY_NAMES[fromDayNum(cur).dow] },
+          { label: dir > 0 ? "Business Days Added" : "Business Days Subtracted", value: `${count}` },
+          { label: "Calendar Days Moved", value: `${Math.abs(cur - start)}` },
+        ];
+      }
+      const y2 = Math.round(v.y2), m2 = Math.round(v.m2), d2 = Math.round(v.d2);
+      if (!isValidYMD(y2, m2, d2)) return invalidDateResult;
+      const end = dayNum(y2, m2, d2);
+      const lo = Math.min(start, end);
+      const hi = Math.max(start, end);
+      const total = hi - lo + 1; // inclusive of both endpoints
+      if (total > 36600) {
+        return [{ label: "Error", value: "Range too large \u2014 keep it under 100 years", highlight: true }];
+      }
+      const holidays = excludeHolidays
+        ? federalHolidaySet(fromDayNum(lo).y - 1, fromDayNum(hi).y + 1)
+        : null;
       let bizDays = 0;
       let weekendDays = 0;
-      const totalDays = Math.round((end.getTime() - start.getTime()) / 86400000);
-      const cur = new Date(start);
-      for (let i = 0; i <= Math.abs(totalDays); i++) {
-        const day = cur.getDay();
-        if (day !== 0 && day !== 6) bizDays++;
-        else weekendDays++;
-        cur.setDate(cur.getDate() + 1);
+      let holidayDays = 0;
+      const loDow = fromDayNum(lo).dow;
+      for (let i = 0; i < total; i++) {
+        const dow = (loDow + i) % 7;
+        if (dow === 0 || dow === 6) weekendDays++;
+        else if (holidays && holidays.has(lo + i)) holidayDays++;
+        else bizDays++;
       }
-      return [
+      const rows = [
         { label: "Business Days", value: `${bizDays}`, highlight: true },
-        { label: "Weekend Days", value: `${weekendDays}` },
-        { label: "Total Calendar Days", value: `${Math.abs(totalDays)}` },
-        { label: "Work Weeks", value: `${(bizDays / 5).toFixed(1)}` },
+        { label: "Weekend Days", value: `${weekendDays}`, highlight: false },
       ];
+      if (excludeHolidays) {
+        rows.push({ label: "US Federal Holidays Excluded", value: `${holidayDays}`, highlight: false });
+      }
+      rows.push(
+        { label: "Total Calendar Days (inclusive)", value: `${total}`, highlight: false },
+        { label: "Work Weeks", value: `${(bizDays / 5).toFixed(1)}`, highlight: false },
+      );
+      return rows;
     },
-    formula: { expression: "Count weekdays (Mon-Fri) between dates", variables: ["Excludes Saturday and Sunday"] },
-    howToUse: "Enter start and end dates. The calculator counts only Mon-Fri as business days.",
+    formula: { expression: "Count Mon-Fri days, optionally minus US federal holidays", variables: ["Both endpoints counted (inclusive)", "Observed-date rule applied to fixed-date holidays"] },
+    howToUse: "Count mode: enter start and end dates (order does not matter) and choose whether to exclude US federal holidays. Add mode: enter a start date, direction, and how many business days to move.",
     faqs: [
-      { question: "Does it exclude holidays?", answer: "No, only weekends. Public holidays vary by country and are not excluded." },
-      { question: "Does the count include the start and end dates?", answer: "Yes — both endpoints count if they fall on weekdays. From Monday January 6 to Friday January 31, 2025, the calculator counts 20 business days and 6 weekend days, covering the whole span inclusive." },
+      { question: "Does it exclude holidays?", answer: "Only if you choose \u2018Yes \u2014 weekends + federal holidays\u2019. It then excludes the 11 US federal holidays, using the observed date when a fixed-date holiday falls on a weekend (for example, Independence Day on a Saturday is observed on Friday July 3). State and company holidays are not included." },
+      { question: "Does the count include the start and end dates?", answer: "Yes \u2014 both endpoints count if they are business days, and the total calendar days figure is inclusive too, so business + weekend + excluded holidays always adds up to the total. From Monday January 6 to Friday January 31, 2025, that is 20 business days, 6 weekend days, and 26 calendar days in total. Entering the dates in reverse order gives the same result." },
+      { question: "How does add/subtract mode work?", answer: "It steps forward or backward from the start date counting only business days, so adding 10 business days to Monday January 6, 2025 lands on Monday January 20, 2025 \u2014 or Tuesday January 21 if federal holidays are excluded, because January 20 is Martin Luther King Jr. Day. The start date itself is not counted." },
       { question: "How are work weeks calculated?", answer: "Work weeks are business days divided by 5. Twenty business days equals 4.0 work weeks. It is a simple conversion, not a count of calendar weeks, so a span starting mid-week still converts cleanly." },
     ],
     relatedCalcs: dtRelated("business-days-calculator"),
@@ -337,13 +462,14 @@ const _datetimeCalculators: CalculatorConfig[] = [
   },
   {
     slug: "date-calculator", name: "Date Calculator", category: "Date & Time", categorySlug: "datetime",
-    description: "Calculate the days between two dates, or add/subtract days from any date.",
-    metaDescription: "Free date calculator. Find days between two dates or add/subtract days from a date.",
+    description: "Calculate the days between two dates with a years-months-days breakdown, or add and subtract days, weeks, months and years from any date.",
+    metaDescription: "Free date calculator. Count days between two dates with a years-months-days breakdown, or add and subtract days, weeks, months and years from any date.",
+    seoTitle: "Date Calculator \u2014 Days Between & Add Days",
     icon: "calendar",
     inputs: [
       { id: "mode", label: "Mode", type: "select", defaultValue: 0, options: [
         { value: 0, label: "Days between two dates" },
-        { value: 1, label: "Add / subtract days" },
+        { value: 1, label: "Add / subtract from a date" },
       ]},
       { id: "sy", label: "Start Year", type: "number", defaultValue: 2026, min: 1900, max: 2100 },
       { id: "sm", label: "Start Month", type: "select", defaultValue: 1, options: [
@@ -353,47 +479,86 @@ const _datetimeCalculators: CalculatorConfig[] = [
         { value: 10, label: "October" }, { value: 11, label: "November" }, { value: 12, label: "December" },
       ]},
       { id: "sd", label: "Start Day", type: "number", defaultValue: 19, min: 1, max: 31 },
-      { id: "ey", label: "End Year", type: "number", defaultValue: 2026, min: 1900, max: 2100 },
-      { id: "em", label: "End Month", type: "select", defaultValue: 12, options: [
+      { id: "ey", label: "End Year (between mode)", type: "number", defaultValue: 2026, min: 1900, max: 2100 },
+      { id: "em", label: "End Month (between mode)", type: "select", defaultValue: 12, options: [
         { value: 1, label: "January" }, { value: 2, label: "February" }, { value: 3, label: "March" },
         { value: 4, label: "April" }, { value: 5, label: "May" }, { value: 6, label: "June" },
         { value: 7, label: "July" }, { value: 8, label: "August" }, { value: 9, label: "September" },
         { value: 10, label: "October" }, { value: 11, label: "November" }, { value: 12, label: "December" },
       ]},
-      { id: "ed", label: "End Day", type: "number", defaultValue: 31, min: 1, max: 31 },
-      { id: "op", label: "Operation", type: "select", defaultValue: 0, options: [
-        { value: 0, label: "Add days" },
-        { value: 1, label: "Subtract days" },
+      { id: "ed", label: "End Day (between mode)", type: "number", defaultValue: 31, min: 1, max: 31 },
+      { id: "op", label: "Operation (add mode)", type: "select", defaultValue: 0, options: [
+        { value: 0, label: "Add" },
+        { value: 1, label: "Subtract" },
       ]},
-      { id: "n", label: "Number of days", type: "number", defaultValue: 30, min: 0, max: 36500 },
+      { id: "unit", label: "Unit (add mode)", type: "select", defaultValue: 0, options: [
+        { value: 0, label: "Days" },
+        { value: 1, label: "Weeks" },
+        { value: 2, label: "Months" },
+        { value: 3, label: "Years" },
+      ]},
+      { id: "n", label: "Number to add/subtract (add mode)", type: "number", defaultValue: 30, min: 0, max: 36500 },
     ],
     calculate: (v) => {
-      const d1 = new Date(v.sy, v.sm - 1, v.sd);
+      const sy = Math.round(v.sy), sm = Math.round(v.sm), sd = Math.round(v.sd);
+      if (!isValidYMD(sy, sm, sd)) return invalidDateResult;
+      const start = dayNum(sy, sm, sd);
       if (v.mode === 0) {
-        const d2 = new Date(v.ey, v.em - 1, v.ed);
-        const days = Math.round((d2.getTime() - d1.getTime()) / 86400000);
+        const ey = Math.round(v.ey), em = Math.round(v.em), ed = Math.round(v.ed);
+        if (!isValidYMD(ey, em, ed)) return invalidDateResult;
+        const end = dayNum(ey, em, ed);
+        const days = end - start;
         const a = Math.abs(days);
-        return [
+        // Calendar duration breakdown (earlier -> later), using clamped
+        // month addition so month-end dates behave sensibly.
+        const lo = Math.min(start, end);
+        const hi = Math.max(start, end);
+        const p = fromDayNum(lo);
+        const q = fromDayNum(hi);
+        let totalMonths = (q.y - p.y) * 12 + (q.m - p.m);
+        if (addMonthsToDayNum(lo, totalMonths) > hi) totalMonths--;
+        const anchor = addMonthsToDayNum(lo, totalMonths);
+        const durYears = Math.floor(totalMonths / 12);
+        const durMonths = totalMonths % 12;
+        const durDays = hi - anchor;
+        const rows = [
           { label: "Days Between", value: `${a}`, highlight: true },
-          { label: "Weeks", value: `${(a / 7).toFixed(1)}` },
-          { label: "Months (avg)", value: `${(a / 30.44).toFixed(1)}` },
-          { label: "Years (avg)", value: `${(a / 365.25).toFixed(2)}` },
+          { label: "Duration", value: `${durYears} years, ${durMonths} months, ${durDays} days`, highlight: false },
+          { label: "Weeks", value: `${(a / 7).toFixed(1)}`, highlight: false },
+          { label: "Start Day of Week", value: DAY_NAMES[fromDayNum(start).dow], highlight: false },
+          { label: "End Day of Week", value: DAY_NAMES[fromDayNum(end).dow], highlight: false },
         ];
+        if (days < 0) {
+          rows.push({ label: "Note", value: "End date is before the start date", highlight: false });
+        }
+        return rows;
       }
-      const result = new Date(d1);
-      result.setDate(result.getDate() + (v.op === 1 ? -Math.abs(v.n) : Math.abs(v.n)));
-      const fmt = result.toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
-      const doy = Math.floor((result.getTime() - new Date(result.getFullYear(), 0, 0).getTime()) / 86400000);
+      const count = Math.round(Math.abs(v.n));
+      const sign = v.op === 1 ? -1 : 1;
+      let result: number;
+      if (v.unit === 1) result = start + sign * count * 7;
+      else if (v.unit === 2) result = addMonthsToDayNum(start, sign * count);
+      else if (v.unit === 3) result = addMonthsToDayNum(start, sign * count * 12);
+      else result = start + sign * count;
+      const rp = fromDayNum(result);
+      if (rp.y < 1 || rp.y > 9999) {
+        return [{ label: "Error", value: "Result date is out of range \u2014 use a smaller number", highlight: true }];
+      }
+      const dayOfYear = result - dayNum(rp.y, 1, 1) + 1;
       return [
-        { label: "Result Date", value: fmt, highlight: true },
-        { label: "Day of Year", value: `${doy}` },
+        { label: "Result Date", value: fmtDayNum(result), highlight: true },
+        { label: "Day of Week", value: DAY_NAMES[rp.dow] },
+        { label: "Day of Year", value: `${dayOfYear}` },
+        { label: "Days from Start Date", value: `${result - start}` },
       ];
     },
-    formula: { expression: "Days = (Date₂ − Date₁) ÷ 86,400,000", variables: ["Difference in milliseconds ÷ ms per day"] },
-    howToUse: "Pick a mode: count the days between two dates, or add/subtract days from a start date.",
+    formula: { expression: "Days = End Date \u2212 Start Date (whole calendar days, UTC)", variables: ["Duration broken into calendar years, months and days", "Month/year addition clamps to month-end (Jan 31 + 1 month = Feb 28)"] },
+    howToUse: "Pick a mode: count the days between two dates (with a years-months-days duration and both weekdays), or add/subtract days, weeks, months or years from a start date. Enter today's date as the start date for 'N days from today' questions.",
     faqs: [
-      { question: "Does it count the end date?", answer: "No — it counts the days between the two dates, not including the end date." },
-      { question: "Does it handle leap years?", answer: "Yes. The calculation uses real calendar dates, so leap years like 2024 and 2028 are counted correctly." },
+      { question: "Does it count the end date?", answer: "No \u2014 it counts the days between the two dates, not including the end date. January 1 to January 2 is 1 day. The duration row restates the same span in calendar years, months and days." },
+      { question: "Does it handle leap years?", answer: "Yes. The calculation uses real calendar dates in UTC, so leap years like 2024 and 2028 are counted correctly and daylight saving time never shifts the result by a day." },
+      { question: "What happens when adding months lands on a shorter month?", answer: "The day clamps to the end of the target month: January 31 plus 1 month is February 28 (February 29 in a leap year), not March 3. The same rule applies when adding years to February 29." },
+      { question: "What if I enter a date that does not exist?", answer: "The calculator shows an error instead of silently rolling over \u2014 31 February is rejected rather than treated as 3 March." },
     ],
     relatedCalcs: dtRelated("date-calculator"),
   },

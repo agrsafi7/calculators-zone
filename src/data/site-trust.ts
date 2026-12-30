@@ -21,8 +21,8 @@ export const SITE_AUTHOR = {
 // Date of the last site-wide content review (duplicate-page consolidation,
 // guide linking, and source checks). Update this when the next review
 // actually happens — do not bump it on unrelated deploys.
-export const CONTENT_UPDATED_ISO = "2026-12-19";
-export const CONTENT_UPDATED_LABEL = "December 19, 2026";
+export const CONTENT_UPDATED_ISO = "2026-12-30";
+export const CONTENT_UPDATED_LABEL = "December 30, 2026";
 
 export interface TrustSource {
   label: string;
