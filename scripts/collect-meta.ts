@@ -366,6 +366,27 @@ const statics: Entry[] = [
     title: "Free Online Calculators | TheCalculator.us",
     description:
       "Free online calculators for finance, health, math, science, unit conversions, and everyday life. Fast, accurate, and mobile-friendly — no sign-up required.",
+    // Organization + WebSite JSON-LD — keep in sync with the jsonLd prop in
+    // src/pages/Index.tsx so prerendered and hydrated schema match.
+    articleLd: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://thecalculator.us/#organization",
+          name: "TheCalculator.us",
+          url: "https://thecalculator.us/",
+          logo: "https://thecalculator.us/favicon.png",
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://thecalculator.us/#website",
+          name: "TheCalculator.us",
+          url: "https://thecalculator.us/",
+          publisher: { "@id": "https://thecalculator.us/#organization" },
+        },
+      ],
+    },
     // Homepage FAQPage JSON-LD — copied verbatim from HOME_FAQS in
     // src/pages/Index.tsx so the structured data matches the visible FAQ
     // section on the homepage. Keep both in sync.
