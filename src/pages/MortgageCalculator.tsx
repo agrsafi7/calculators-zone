@@ -17,7 +17,7 @@ const RELATED = [
   { name: "Compound Interest Calculator", slug: "compound-interest-calculator" },
 ];
 
-const FAQS = [
+const FAQS = [{ question: "How do I calculate my monthly mortgage payment and total interest?", answer: "Enter home price, down payment, rate and term above: monthly principal and interest uses M = P × r(1+r)^n ÷ ((1+r)^n − 1), and total interest is all monthly payments minus the amount borrowed. Taxes, insurance, PMI and HOA are added separately for the full monthly cost." },{ question: "How to calculate a mortgage payment with PMI", answer: "Add PMI on top of principal, interest, taxes and insurance. PMI is typically required with under 20% down and often costs about 0.5%–1% of the loan per year, divided by 12 for the monthly amount." },
   {
     question: "What is included in PITI?",
     answer: "PITI stands for Principal, Interest, Taxes, and Insurance. Most lenders bundle local property taxes and hazard insurance into your monthly escrow payment.",

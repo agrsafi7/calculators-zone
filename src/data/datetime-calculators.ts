@@ -123,7 +123,7 @@ const _datetimeCalculators: CalculatorConfig[] = [
     },
     formula: { expression: "Age = Current Date − Birth Date", variables: ["Accounts for month/day differences"] },
     howToUse: "Enter your birth date to find your exact age and time until your next birthday.",
-    faqs: [{ question: "Is this exact?", answer: "Yes, it accounts for varying month lengths and leap years." }],
+    faqs: [{ question: "How many days until June 6th without weekends?", answer: "Count only Monday to Friday between today and June 6, excluding Saturdays and Sundays. Enter today as the start date and June 6 as the end date above; the result is the weekday count, and you can also exclude US federal holidays." },{ question: "Is this exact?", answer: "Yes, it accounts for varying month lengths and leap years." }],
     relatedCalcs: dtRelated("age-calculator"),
   },
   {
