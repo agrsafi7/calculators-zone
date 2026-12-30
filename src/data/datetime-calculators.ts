@@ -123,7 +123,7 @@ const _datetimeCalculators: CalculatorConfig[] = [
     },
     formula: { expression: "Age = Current Date − Birth Date", variables: ["Accounts for month/day differences"] },
     howToUse: "Enter your birth date to find your exact age and time until your next birthday.",
-    faqs: [{ question: "How many days until June 6th without weekends?", answer: "Count only Monday to Friday between today and June 6, excluding Saturdays and Sundays. Enter today as the start date and June 6 as the end date above; the result is the weekday count, and you can also exclude US federal holidays." },{ question: "Is this exact?", answer: "Yes, it accounts for varying month lengths and leap years." }],
+    faqs: [{ question: "Is this exact?", answer: "Yes, it accounts for varying month lengths and leap years." }],
     relatedCalcs: dtRelated("age-calculator"),
   },
   {
@@ -314,7 +314,7 @@ const _datetimeCalculators: CalculatorConfig[] = [
     },
     formula: { expression: "Count Mon-Fri days, optionally minus US federal holidays", variables: ["Both endpoints counted (inclusive)", "Observed-date rule applied to fixed-date holidays"] },
     howToUse: "Count mode: enter start and end dates (order does not matter) and choose whether to exclude US federal holidays. Add mode: enter a start date, direction, and how many business days to move.",
-    faqs: [
+    faqs: [{ question: "How many days until June 6th without weekends?", answer: "Count only Monday to Friday between today and June 6, excluding Saturdays and Sundays. Enter today as the start date and June 6 as the end date above; the result is the weekday count, and you can also exclude US federal holidays." },
       { question: "Does it exclude holidays?", answer: "Only if you choose \u2018Yes \u2014 weekends + federal holidays\u2019. It then excludes the 11 US federal holidays, using the observed date when a fixed-date holiday falls on a weekend (for example, Independence Day on a Saturday is observed on Friday July 3). State and company holidays are not included." },
       { question: "Does the count include the start and end dates?", answer: "Yes \u2014 both endpoints count if they are business days, and the total calendar days figure is inclusive too, so business + weekend + excluded holidays always adds up to the total. From Monday January 6 to Friday January 31, 2025, that is 20 business days, 6 weekend days, and 26 calendar days in total. Entering the dates in reverse order gives the same result." },
       { question: "How does add/subtract mode work?", answer: "It steps forward or backward from the start date counting only business days, so adding 10 business days to Monday January 6, 2025 lands on Monday January 20, 2025 \u2014 or Tuesday January 21 if federal holidays are excluded, because January 20 is Martin Luther King Jr. Day. The start date itself is not counted." },
